@@ -1,16 +1,26 @@
-// Mimpi Bulan Raksasa: satire pendek, gaya annotated collage. Satu kalimat per beat, *kata* = kata yang ditekankan.
-// Konsep "jurus mimpi bulan" sengaja dibuat orisinal: tanpa nama, simbol, mata, atau karakter dari anime mana pun.
+// Mimpi Bulan Raksasa: satire pendek sekitar 1 menit, gaya annotated collage. Satu kalimat per beat, *kata* = kata yang ditekankan.
+// Nama "Mugen Tsukuyomi" disebut di suara dan caption atas permintaan pemilik video. Gambarnya orisinal: tanpa mata, simbol,
+// karakter atau desain dari anime mana pun. Panjang beat masih perkiraan sampai suara Ardi masuk.
 globalThis.STORY = {
   id: 'mimpi-bulan', title: 'Mimpi Bulan Raksasa', size: [720, 1280], fps: 30, beat: 3.6,
   beats: [
-    {"id": "derita", "line": "Mau semua derita rakyat *hilang* dalam semalam?", "seconds": 2.5, "words": [{"word": "Mau", "key": false, "start": 0.05, "end": 0.25}, {"word": "semua", "key": false, "start": 0.25, "end": 0.55}, {"word": "derita", "key": false, "start": 0.55, "end": 0.9}, {"word": "rakyat", "key": false, "start": 0.9, "end": 1.25}, {"word": "hilang", "key": true, "start": 1.25, "end": 1.6}, {"word": "dalam", "key": false, "start": 1.6, "end": 1.9}, {"word": "semalam?", "key": false, "start": 1.9, "end": 2.35}]},
-    {"id": "jurus", "line": "Kata anime, pakai jurus mimpi *bulan* raksasa.", "seconds": 3.27, "words": [{"word": "Kata", "key": false, "start": 2.75, "end": 3.083}, {"word": "anime,", "key": false, "start": 3.083, "end": 3.55}, {"word": "pakai", "key": false, "start": 3.78, "end": 4.118}, {"word": "jurus", "key": false, "start": 4.118, "end": 4.456}, {"word": "mimpi", "key": false, "start": 4.456, "end": 4.795}, {"word": "bulan", "key": true, "start": 4.795, "end": 5.133}, {"word": "raksasa.", "key": false, "start": 5.133, "end": 5.64}]},
-    {"id": "purnama", "line": "Langkah satu: tunggu bulan purnama *penuh.*", "seconds": 2.85, "words": [{"word": "Langkah", "key": false, "start": 6.02, "end": 6.483}, {"word": "satu:", "key": false, "start": 6.483, "end": 6.83}, {"word": "tunggu", "key": false, "start": 7.1, "end": 7.438}, {"word": "bulan", "key": false, "start": 7.438, "end": 7.727}, {"word": "purnama", "key": false, "start": 7.727, "end": 8.113}, {"word": "penuh.", "key": true, "start": 8.113, "end": 8.45}]},
-    {"id": "sinari", "line": "Langkah dua: sinari *280 juta* orang sekaligus.", "seconds": 4.56, "words": [{"word": "Langkah", "key": false, "start": 8.87, "end": 9.325}, {"word": "dua:", "key": false, "start": 9.325, "end": 9.61}, {"word": "sinari", "key": false, "start": 9.85, "end": 10.285}, {"word": "280", "key": true, "start": 10.285, "end": 11.592}, {"word": "juta", "key": true, "start": 11.592, "end": 11.903}, {"word": "orang", "key": false, "start": 11.903, "end": 12.276}, {"word": "sekaligus.", "key": false, "start": 12.276, "end": 12.96}]},
-    {"id": "mimpi", "line": "Semua tertidur, mimpi harga *murah,* gaji naik.", "seconds": 3.67, "words": [{"word": "Semua", "key": false, "start": 13.43, "end": 13.809}, {"word": "tertidur,", "key": false, "start": 13.809, "end": 14.44}, {"word": "mimpi", "key": false, "start": 14.67, "end": 14.998}, {"word": "harga", "key": false, "start": 14.998, "end": 15.327}, {"word": "murah,", "key": true, "start": 15.327, "end": 15.71}, {"word": "gaji", "key": false, "start": 15.96, "end": 16.274}, {"word": "naik.", "key": false, "start": 16.274, "end": 16.65}]},
-    {"id": "masalah", "line": "Masalahnya, orang tidur nggak bisa *panen.*", "seconds": 2.85, "words": [{"word": "Masalahnya,", "key": false, "start": 17.1, "end": 17.87}, {"word": "orang", "key": false, "start": 18.14, "end": 18.432}, {"word": "tidur", "key": false, "start": 18.432, "end": 18.724}, {"word": "nggak", "key": false, "start": 18.724, "end": 19.016}, {"word": "bisa", "key": false, "start": 19.016, "end": 19.259}, {"word": "panen.", "key": true, "start": 19.259, "end": 19.6}]},
-    {"id": "bangun", "line": "Jadi jangan tidur. Bangun, dan *kerja bareng.*", "seconds": 4.1, "words": [{"word": "Jadi", "key": false, "start": 19.95, "end": 20.239}, {"word": "jangan", "key": false, "start": 20.239, "end": 20.645}, {"word": "tidur.", "key": false, "start": 20.645, "end": 21.05}, {"word": "Bangun,", "key": false, "start": 21.31, "end": 21.82}, {"word": "dan", "key": false, "start": 22.03, "end": 22.217}, {"word": "kerja", "key": true, "start": 22.217, "end": 22.497}, {"word": "bareng.", "key": true, "start": 22.497, "end": 22.87}]},
+    {"id": "derita", "line": "Mau semua derita rakyat Indonesia *hilang* dalam semalam?", "seconds": 3.6},
+    {"id": "jurus", "line": "Kata anime, caranya cuma satu: *Mugen Tsukuyomi.*", "seconds": 3.6},
+    {"id": "panduan", "line": "Ini panduan versi kita, *langkah* demi langkah.", "seconds": 3.2},
+    {"id": "purnama", "line": "Langkah satu: tunggu bulan purnama *penuh.*", "seconds": 3.2},
+    {"id": "naikkan", "line": "Langkah dua: naikkan bulan, biar kelihatan dari *Sabang* sampai *Merauke.*", "seconds": 4.6},
+    {"id": "sinari", "line": "Langkah tiga: sinari *280 juta* orang sekaligus.", "seconds": 4.4},
+    {"id": "tertidur", "line": "Satu per satu, semua orang mulai *tertidur.*", "seconds": 3.4},
+    {"id": "beras", "line": "Dalam mimpi, harga beras *turun,* gaji naik.", "seconds": 3.6},
+    {"id": "macet", "line": "Jalanan nggak macet, dan cicilan *lunas* sendiri.", "seconds": 3.6},
+    {"id": "senyum", "line": "Semua orang tersenyum. Derita rakyat: *nol.*", "seconds": 3.6},
+    {"id": "tunggu", "line": "Tapi tunggu dulu. Ada *masalah* kecil.", "seconds": 3.2},
+    {"id": "nggakbisa", "line": "Orang tidur nggak bisa *panen,* nggak bisa *masak,* nggak bisa *kerja.*", "seconds": 4.6},
+    {"id": "lapar", "line": "Sawah kosong, dapur dingin, perut mulai *keroncongan.*", "seconds": 4.0},
+    {"id": "kenyang", "line": "Ternyata mimpi indah nggak bikin *kenyang.*", "seconds": 3.2},
+    {"id": "bangun", "line": "Jadi, matikan bulannya. *Bangun.*", "seconds": 3.0},
+    {"id": "bareng", "line": "Derita nggak hilang dengan tidur, tapi dengan *kerja bareng.*", "seconds": 4.2},
+    {"id": "komentar", "line": "Kamu pilih mana: *bangun* atau *tidur?* Tulis di komentar.", "seconds": 4.6},
   ],
-  voice: { file: "ardi.mp3", voice: "id-ID-ArdiNeural (Microsoft), via ttsfree.com", note: "word times spread over phrases found with ffmpeg silencedetect" },
   facts: [{ claim: 'Penduduk Indonesia sekitar 280 juta (281,6 juta pada pertengahan 2024).', source: 'BPS, Jumlah Penduduk Pertengahan Tahun 2024', checked: '2026-12-16' }],
 };

@@ -73,9 +73,6 @@
     if (ring > 0) { g.strokeStyle = C.ink; g.lineWidth = 3; for (const d of [-1, 1]) for (let i = 1; i <= 2; i++) { g.beginPath(); g.arc(x, y, r + 18 * i + Math.sin(ring * 30) * 4, d < 0 ? Math.PI * 1.05 : -0.35, d < 0 ? Math.PI * 1.35 : -0.05); g.stroke(); } } };
 
   const crowd = (g, k, y0, n, s, f) => { for (let i = 0; i < n; i++) { const o = f(i); person(g, 92 + i * (536 / (n - 1)), y0 + (i % 2) * 14, s, { col: COLS[i % COLS.length], ...o }); } };
-  const BX = [[0, 0.5], [0, 1.2], [1, 0.6], [1, 1.6], [2, 0.4], [2, 0.9], [3, 0.7], [3, 1.4], [4, 1.0], [4, 1.6], [4, 2.2], [5, 0.5], [5, 1.0], [6, 0.4], [6, 1.4], [6, 2.2]];   // [scene, at] of every box, for the blip as it locks
-  const at = (i, a) => a;
-
   /** caption card that grows with the spoken words. Same line layout as RS.caption, which then draws the words on top */
   const CAP = { font: S, style: 'italic', size: 46, weight: 700, y: 1000, color: C.ink, hi: C.red, maxw: 600 }, BOXC = { px: 24, py: 12, sw: 2, grow: 0.1, lead: 0.1 };
   const growBox = (g, k, o) => {
@@ -95,48 +92,117 @@
     g.restore();
   };
 
+  const BX = [[11, 0.8], [11, 2.0], [11, 3.2], [0, 0.5], [0, 1.3], [1, 0.6], [1, 1.7], [2, 0.4], [3, 0.4], [3, 0.9], [4, 0.5], [4, 1.9], [5, 0.7], [5, 1.4], [6, 0.3], [6, 2.2], [7, 1.0], [7, 1.8], [7, 2.4], [8, 0.4], [8, 1.2], [9, 0.6], [9, 1.2], [10, 0.6], [10, 1.6], [12, 0.3], [12, 0.9], [12, 1.6], [13, 0.5], [14, 0.3], [14, 1.2], [15, 0.6], [15, 1.6], [16, 0.5], [16, 1.2], [16, 2.4]];   // [scene, at] of every box, for the blip as it locks
+  const at = (i, a) => a;
+
+  // ===== more cut-outs for the long version ======================================================================================
+  const dream = (g, x, y, sc, burst = 0) => { if (sc <= 0) return; g.save(); g.translate(x, y); g.scale(sc, sc);
+    [[-110, 0, 105, 1], [0, -50, 125, 2], [110, 0, 105, 4], [0, 60, 110, 5]].forEach(([dx, dy, r, i], j) => { const a = j * 1.7 + 0.6, d = burst * 260; g.save(); g.globalAlpha = clamp(1 - burst * 1.4); puff(g, dx + Math.cos(a) * d, dy + Math.sin(a) * d, r * (1 - burst * 0.5), i); g.restore(); }); g.restore(); };
+  const sleeper = (g, k, x, y, s = 60, col = C.teal) => { person(g, x, y, s, { col, sleep: 1, lie: 1, mood: 0.8 }); zz(g, x - 120 * (s / 60), y - 120 * (s / 60), k); };
+  const card = (g, x, y, w, h, fill, rot = 0) => { g.save(); g.translate(x, y); g.rotate(rot); const p = RS.wobble([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], 2, 5, true, 6); cut(g, p, fill, [-w * 0.1, w / 2, -h / 2, h / 2], 11); g.restore(); };
+  const island = (g, x, y, w, h, seed) => { const p = RS.wobble(RS.circlePts(x, y, w, 30).map(([a, b]) => [a, y + (b - y) * (h / w)]), 4, seed, true, 3); cut(g, p, seed % 2 ? '#b99a64' : '#a3925e', [x - w * 0.2, x + w, y - h, y + h], 8); };
+  const cross = (g, x, y, r, q) => { if (q <= 0) return; g.save(); g.strokeStyle = C.red; g.lineWidth = 14; g.lineCap = 'round'; const a = clamp(q * 2), b = clamp(q * 2 - 1); g.beginPath(); g.moveTo(x - r, y - r); g.lineTo(x - r + 2 * r * a, y - r + 2 * r * a); if (b > 0) { g.moveTo(x + r, y - r); g.lineTo(x + r - 2 * r * b, y - r + 2 * r * b); } g.stroke(); g.restore(); };
+  const sheaf = (g, x, y) => { g.strokeStyle = '#6f7a3a'; g.lineWidth = 5; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(x + i * 4, y + 70); g.quadraticCurveTo(x + i * 8, y, x + i * 18, y - 60); g.stroke(); disc(g, x + i * 18, y - 62, 7, C.ochre); } const band = new Path2D(); band.rect(x - 26, y + 18, 52, 16); cut(g, band, C.red, [x - 26, x + 26, y + 18, y + 34], 6); };
+  const pot = (g, x, y) => { const p = new Path2D(); p.roundRect(x - 70, y - 30, 140, 90, 18); cut(g, p, '#7a6a55', [x - 50, x + 70, y - 30, y + 60], 9); const lid = new Path2D(); lid.ellipse(x, y - 34, 80, 16, 0, 0, 7); cut(g, lid, '#9b8a70', [x - 60, x + 80, y - 50, y - 18], 8); disc(g, x, y - 52, 10, C.ink); };
+  const hoe = (g, x, y) => { g.strokeStyle = '#6b4a2c'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 50, y + 70); g.lineTo(x + 40, y - 60); g.stroke(); const b = RS.poly([[x + 20, y - 80], [x + 80, y - 50], [x + 70, y - 30], [x + 26, y - 52]]); cut(g, b, '#8a8a80', [x + 20, x + 80, y - 80, y - 30], 6); };
+  const bowl = (g, x, y, steam) => { const b = new Path2D(); b.moveTo(x - 110, y); b.quadraticCurveTo(x - 100, y + 110, x, y + 110); b.quadraticCurveTo(x + 100, y + 110, x + 110, y); b.closePath(); cut(g, b, C.cream, [x - 30, x + 110, y, y + 110], 9); const rim = new Path2D(); rim.ellipse(x, y, 110, 22, 0, 0, 7); g.fillStyle = '#3d2f22'; g.fill(rim); g.strokeStyle = C.ink; g.lineWidth = 2.4; g.stroke(rim); };
+  const car = (g, x, y, col) => { RS.rr(g, x - 40, y - 22, 80, 30, 8, col); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke(); RS.rr(g, x - 22, y - 38, 44, 20, 6, C.cream); g.stroke(); disc(g, x - 24, y + 10, 9, C.ink); disc(g, x + 24, y + 10, 9, C.ink); };
+  const stamp = (g, s, x, y, q, rot = -0.2) => { if (q <= 0) return; g.save(); g.translate(x, y); g.rotate(rot); g.scale(lerp(1.6, 1, q), lerp(1.6, 1, q)); g.globalAlpha = clamp(q * 1.5); g.strokeStyle = C.red; g.lineWidth = 5; g.strokeRect(-110, -38, 220, 76); text(g, s, 0, 18, { font: S, weight: 700, size: 52, align: 'center', color: C.red, ls: 4 }); g.restore(); };
+  const sky = (g, seed) => g.drawImage(chart(seed), 0, 0), land = (g, seed, top) => g.drawImage(hills(seed, top), 0, 0);
+
   RS.define({
     open: 0.3,
     scenes: [
-      // 1. tired people under a grey sky: derita trembles near 1
-      (g, k) => { g.drawImage(chart(3), 0, 0); g.drawImage(hills(1), 0, 0); for (let i = 0; i < 3; i++) puff(g, 180 + i * 170, 330 + (i % 2) * 30 + Math.sin(k.t + i) * 4, 62, i + 1);
-        const d = 0.95 + Math.sin(k.t * 7) * 0.02; crowd(g, k, 820, 5, 46, (i) => ({ mood: -0.9, slump: 1 }));
-        box(g, k, at(0, 0.5), 360, 730, 600, 210, `rakyat.derita ${f2(d)}`); box(g, k, at(0, 1.2), 360, 340, 520, 170, 'langit.cerah false', 'bottom'); },
-      // 2. the moon rises behind the hills
-      (g, k) => { g.drawImage(chart(5), 0, 0); const q = seg(k.u, 0.2, 2.6, 'io'), y = lerp(860, 420, q); moon(g, 360, y, 130, 1, q); g.drawImage(hills(2), 0, 0); crowd(g, k, 830, 5, 40, () => ({ mood: lerp(-0.9, 0, q), slump: 1 - q }));
-        box(g, k, at(1, 0.6), 360, y, 290, 290, `bulan.y -${Math.round(q * 440)}`); box(g, k, at(1, 1.6), 360, y, 120, 70, 'jurus: mimpi', 'bottom'); },
-      // 3. the phase fills to full
-      (g, k) => { g.drawImage(chart(7), 0, 0); const p = seg(k.u, 0.2, 1.7, 'io'); moon(g, 360, 520, 190, p, p);
-        box(g, k, at(2, 0.4), 360, 520, 420, 420, `bulan.phase ${f2(p)}`); const full = seg(k.u, 1.75, 2.05, 'back'); if (full > 0) text(g, 'PURNAMA', 360, 822, { font: S, weight: 700, size: 58, align: 'center', color: C.red, alpha: clamp(full), ls: 6 });
-        box(g, k, at(2, 0.9), 360, 802, 330, 72, `purnama: ${p >= 0.999 ? 'true' : 'false'}`, 'bottom'); },
-      // 4. one beam over everybody, the counter runs to 280 juta
-      (g, k) => { g.drawImage(chart(9), 0, 0); const b = seg(k.u, 0.3, 1.2, 'out3'), c = seg(k.u, 0.6, 3.0, 'out3'), n = Math.round(280e6 * c);
+      // 1. derita: tired people under grey clouds
+      (g, k) => { sky(g, 3); land(g, 1, 760); for (let i = 0; i < 3; i++) puff(g, 180 + i * 170, 330 + (i % 2) * 30 + Math.sin(k.t + i) * 4, 62, i + 1); crowd(g, k, 820, 5, 46, () => ({ mood: -0.9, slump: 1 }));
+        box(g, k, at(0, 0.5), 360, 730, 600, 210, `rakyat.derita ${f2(0.95 + Math.sin(k.t * 7) * 0.02)}`); box(g, k, at(0, 1.3), 360, 340, 520, 170, 'langit.cerah false', 'bottom'); },
+      // 2. Mugen Tsukuyomi: the moon rises, the name lands as a title
+      (g, k) => { sky(g, 5); const q = seg(k.u, 0.2, 2.4, 'io'), y = lerp(860, 470, q); moon(g, 360, y, 130, 1, q); land(g, 2, 760); crowd(g, k, 830, 5, 40, () => ({ mood: lerp(-0.9, 0, q), slump: 1 - q }));
+        const n = seg(k.u, 1.5, 1.9, 'back'); if (n > 0) { g.save(); SH(g, 0.35); text(g, 'MUGEN', 360, 250, { font: S, weight: 700, size: 76, align: 'center', color: C.red, ls: 8, alpha: clamp(n) }); text(g, 'TSUKUYOMI', 360, 316, { font: S, weight: 700, size: 52, align: 'center', color: C.ink, ls: 6, alpha: clamp(n) }); g.restore(); }
+        box(g, k, at(1, 0.6), 360, y, 290, 290, `bulan.y -${Math.round(q * 390)}`, 'bottom'); box(g, k, at(1, 1.7), 360, 268, 460, 140, 'jurus: "mugen tsukuyomi"'); },
+      // 3. panduan: a paper guide with three steps
+      (g, k) => { sky(g, 17); card(g, 360, 540, 470, 560, C.cream, -0.03); text(g, 'PANDUAN', 360, 340, { font: S, weight: 700, size: 54, align: 'center', color: C.red, ls: 6 }); text(g, 'versi kita', 360, 382, { font: S, style: 'italic', weight: 400, size: 30, align: 'center', color: C.ink });
+        const items = ['1. tunggu purnama', '2. naikkan bulan', '3. sinari semua'], n = Math.min(3, Math.floor(seg(k.u, 0.6, 2.4) * 3.999));
+        items.forEach((s, i) => { const q = seg(k.u, 0.6 + i * 0.6, 0.9 + i * 0.6, 'out3'); if (q > 0) { g.strokeStyle = C.ink; g.lineWidth = 3; g.strokeRect(170, 450 + i * 90, 34, 34); text(g, s, 226, 478 + i * 90, { font: S, style: 'italic', size: 38, color: C.ink, alpha: q }); } });
+        box(g, k, at(2, 0.4), 360, 540, 490, 580, `panduan.langkah ${n}/3`); },
+      // 4. purnama: the phase fills to full
+      (g, k) => { sky(g, 7); const p = seg(k.u, 0.2, 1.7, 'io'); moon(g, 360, 520, 190, p, p); const full = seg(k.u, 1.75, 2.05, 'back'); if (full > 0) text(g, 'PURNAMA', 360, 822, { font: S, weight: 700, size: 58, align: 'center', color: C.red, alpha: clamp(full), ls: 6 });
+        box(g, k, at(3, 0.4), 360, 520, 420, 420, `bulan.phase ${f2(p)}`); box(g, k, at(3, 0.9), 360, 802, 330, 72, `purnama: ${p >= 0.999 ? 'true' : 'false'}`, 'bottom'); },
+      // 5. naikkan: the moon climbs until one beam covers Sabang to Merauke
+      (g, k) => { sky(g, 19); const q = seg(k.u, 0.3, 2.6, 'io'), y = lerp(700, 300, q) + Math.sin(k.t * 1.6) * 8 * q, cov = seg(k.u, 1.8, 3.2, 'out3');
+        if (cov > 0) { g.save(); g.globalAlpha = 0.5 * cov; g.fillStyle = 'rgba(240,200,120,1)'; g.beginPath(); g.moveTo(330, y + 60); g.lineTo(390, y + 60); g.lineTo(lerp(390, 700, cov), 860); g.lineTo(lerp(330, 20, cov), 860); g.closePath(); g.fill(); g.restore(); }
+        moon(g, 360, y, 80, 1, 0.6 + q * 0.4);
+        [[80, 810, 46, 22], [190, 840, 70, 26], [300, 800, 44, 30], [390, 845, 60, 20], [480, 815, 38, 18], [560, 830, 30, 14], [640, 815, 62, 30]].forEach(([x, yy, w, h], i) => island(g, x, yy, w, h, i + 1));
+        text(g, 'Sabang', 60, 900, { font: S, style: 'italic', size: 30, color: C.ink, alpha: seg(k.u, 1.6, 2.0) }); text(g, 'Merauke', 660, 900, { font: S, style: 'italic', size: 30, color: C.ink, align: 'right', alpha: seg(k.u, 2.4, 2.8) });
+        box(g, k, at(4, 0.5), 360, y, 200, 200, `bulan.y -${Math.round(q * 400)}`); box(g, k, at(4, 1.9), 360, 830, 660, 110, `jangkauan ${Math.round(cov * 100)}%`, 'top'); },
+      // 6. sinari: one beam over everybody, the counter runs to 280 juta
+      (g, k) => { sky(g, 9); const b = seg(k.u, 0.3, 1.2, 'out3'), c = seg(k.u, 0.6, 3.2, 'out3'), n = Math.round(280e6 * c);
         if (b > 0) { const gr = g.createLinearGradient(0, 330, 0, 900); gr.addColorStop(0, `rgba(240,200,120,${0.55 * b})`); gr.addColorStop(1, `rgba(240,200,120,${0.15 * b})`); g.fillStyle = gr; g.beginPath(); g.moveTo(300, 330); g.lineTo(420, 330); g.lineTo(700, 900); g.lineTo(20, 900); g.closePath(); g.fill(); }
-        moon(g, 360, 300, 90, 1, 1); g.drawImage(hills(4, 800), 0, 0);
-        for (let row = 0; row < 2; row++) for (let i = 0; i < 9; i++) { const j = row * 9 + i, s = seg(k.u, 0.8 + j * 0.1, 1.1 + j * 0.1); person(g, 70 + i * 72 + row * 36, 830 + row * 50, 22, { col: COLS[j % 7], sleep: s, mood: 0.4 * s }); }
+        moon(g, 360, 300, 90, 1, 1); land(g, 4, 800);
+        for (let row = 0; row < 2; row++) for (let i = 0; i < 9; i++) { const j = row * 9 + i; person(g, 70 + i * 72 + row * 36, 830 + row * 50, 22, { col: COLS[j % 7], mood: 0.2 }); }
         text(g, dots(n), 360, 560, { font: S, size: 78, align: 'center', color: C.red, alpha: seg(k.u, 0.5, 0.8) });
-        box(g, k, at(3, 0.7), 360, 534, 470, 104, `orang.tidur ${dots(n)}`); box(g, k, at(3, 1.4), 360, 850, 650, 130, `sinar.lebar ${f2(b)}`, 'top'); },
-      // 5. asleep, dreaming of cheap rice and a raise
-      (g, k) => { g.drawImage(chart(11), 0, 0); g.drawImage(hills(6, 820), 0, 0); person(g, 270, 880, 60, { col: C.teal, sleep: 1, lie: 1, mood: 0.8 }); zz(g, 150, 760, k);
-        const q = seg(k.u, 0.5, 2.8, 'out3'); for (const [x, y, r] of [[230, 720, 16], [280, 650, 24]]) puff(g, x, y, r, 4);
-        const bub = seg(k.u, 0.2, 0.7, 'back'); if (bub > 0) { g.save(); g.translate(440, 430); g.scale(bub, bub); for (const [x, y, r, i] of [[-110, 0, 105, 1], [0, -50, 125, 2], [110, 0, 105, 4], [0, 60, 110, 5]]) puff(g, x, y, r, i); g.restore(); }
+        box(g, k, at(5, 0.7), 360, 534, 470, 104, `orang.disinari ${dots(n)}`); box(g, k, at(5, 1.4), 360, 850, 650, 130, `sinar.lebar ${f2(b)}`, 'top'); },
+      // 7. tertidur: five people nod off one by one
+      (g, k) => { sky(g, 21); moon(g, 590, 280, 70, 1, 0.8); land(g, 12, 740); let n = 0;
+        for (let i = 0; i < 5; i++) { const s = seg(k.u, 0.4 + i * 0.4, 0.7 + i * 0.4); if (s > 0.5) n++; person(g, 110 + i * 125, 880, 52, { col: COLS[i], sleep: s, slump: s, mood: 0.5 * s }); if (s > 0.5) zz(g, 90 + i * 125, 720, k, 0.8); }
+        box(g, k, at(6, 0.3), 360, 800, 660, 220, `orang.tidur ${n}/5`); box(g, k, at(6, 2.2), 590, 280, 170, 170, 'bulan.sinar 1.00', 'bottom'); },
+      // 8. beras: asleep, dreaming of cheap rice and a raise
+      (g, k) => { sky(g, 11); land(g, 6, 820); sleeper(g, k, 270, 880); const q = seg(k.u, 0.5, 2.8, 'out3'); for (const [x, y, r] of [[230, 720, 16], [280, 650, 24]]) puff(g, x, y, r, 4);
+        const bub = seg(k.u, 0.2, 0.7, 'back'); dream(g, 440, 430, bub);
         if (bub > 0.9) { const sack = RS.wobble([[360, 500], [350, 420], [372, 380], [440, 372], [508, 380], [530, 420], [520, 500]], 3, 8); cut(g, sack, '#e7d3a5', [380, 520, 370, 500], 9); text(g, 'BERAS', 440, 455, { font: S, weight: 700, size: 26, align: 'center', color: C.ink });
           RS.arrow(g, 580, 380, 580, 380 + 90 * q, C.red, 10, 30); RS.arrow(g, 300, 470, 300, 470 - 90 * q, C.teal, 10, 30); }
-        box(g, k, at(4, 1.0), 440, 440, 200, 150, `harga.beras -${Math.round(q * 70)}%`); box(g, k, at(4, 1.6), 300, 425, 60, 110, `gaji +${Math.round(q * 200)}%`, 'bottom'); box(g, k, at(4, 2.2), 200, 840, 260, 110, 'mimpi: true', 'bottom'); },
-      // 6. but nobody harvests: an empty field and a ringing clock
-      (g, k) => { g.drawImage(chart(13), 0, 0); g.drawImage(hills(8, 700), 0, 0); field(g, 760, 0); const ring = k.u > 0.6 ? k.u : 0; clock(g, 380, 440, 100, ring);
-        person(g, 620, 900, 40, { col: C.red, sleep: 1, lie: 1 }); zz(g, 590, 820, k);
-        box(g, k, at(5, 0.5), 360, 820, 640, 170, 'sawah.panen 0.00', 'top'); box(g, k, at(5, 1.0), 380, 410, 280, 300, `alarm.bunyi ${ring ? 'true' : 'false'}`); },
-      // 7. moon off, everybody up, the field grows
-      (g, k) => { g.drawImage(chart(15), 0, 0); const off = seg(k.u, 0.2, 1.2, 'io'), up = seg(k.u, 0.8, 1.8, 'back'), grow = seg(k.u, 1.6, 3.6, 'out3'); moon(g, 590, 300, 70, 1 - off, 1 - off); g.drawImage(hills(10, 720), 0, 0); field(g, 800, grow);
+        box(g, k, at(7, 1.0), 440, 440, 200, 150, `harga.beras -${Math.round(q * 70)}%`); box(g, k, at(7, 1.8), 300, 425, 60, 110, `gaji +${Math.round(q * 200)}%`, 'bottom'); box(g, k, at(7, 2.4), 200, 840, 260, 110, 'mimpi: true', 'bottom'); },
+      // 9. macet: cars glide on an empty road, the loan gets stamped LUNAS
+      (g, k) => { sky(g, 23); land(g, 14, 820); sleeper(g, k, 270, 880, 60, C.red); dream(g, 400, 470, seg(k.u, 0.1, 0.5, 'back')); const go = seg(k.u, 0.3, 3.4), left = Math.round(lerp(25e6, 0, seg(k.u, 1.2, 2.4, 'io')));
+        g.fillStyle = '#5a4a3a'; g.fillRect(290, 390, 240, 44); g.strokeStyle = C.cream; g.lineWidth = 3; g.setLineDash([16, 14]); g.beginPath(); g.moveTo(290, 412); g.lineTo(530, 412); g.stroke(); g.setLineDash([]);
+        g.save(); g.beginPath(); g.rect(290, 330, 240, 110); g.clip(); for (const [i, c] of [C.teal, C.ochre, C.red].entries()) car(g, 290 + ((go * 520 + i * 90) % 330) - 40, 404, c); g.restore();
+        card(g, 400, 530, 200, 76, C.cream, 0.05); text(g, 'CICILAN', 400, 542, { font: S, weight: 700, size: 34, align: 'center', color: C.ink }); stamp(g, 'LUNAS', 410, 534, seg(k.u, 2.4, 2.65, 'out3'), -0.18);
+        box(g, k, at(8, 0.4), 410, 400, 270, 110, 'jalan.macet 0.00'); box(g, k, at(8, 1.2), 400, 530, 240, 110, `cicilan.sisa Rp${dots(left)}`, 'bottom'); },
+      // 10. senyum: everybody asleep and smiling, derita counts down to zero
+      (g, k) => { sky(g, 25); moon(g, 590, 270, 64, 1, 0.8); land(g, 16, 760); crowd(g, k, 840, 5, 46, () => ({ sleep: 1, mood: 0.95, slump: 0.6 })); zz(g, 300, 690, k);
+        const d = lerp(0.97, 0, seg(k.u, 0.8, 2.6, 'io')); g.save(); SH(g); text(g, f2(d), 330, 500, { font: S, size: 150, align: 'center', color: C.red }); g.restore();
+        box(g, k, at(9, 0.6), 330, 455, 360, 170, `rakyat.derita ${f2(d)}`); box(g, k, at(9, 1.2), 360, 790, 640, 170, 'rakyat.senyum 5/5', 'top'); },
+      // 11. tunggu: the page jolts, a TAPI... sticker slaps on
+      (g, k) => { const j = seg(k.u, 0.15, 0.6), sh = (1 - j) * (k.u > 0.15 ? 1 : 0); g.save(); g.translate(360, 640); g.rotate(Math.sin(k.u * 50) * 0.02 * sh); g.translate(-360, -640);
+        sky(g, 25); moon(g, 590, 270, 64, 1, 0.8); land(g, 16, 760); crowd(g, k, 840, 5, 46, () => ({ sleep: 1, mood: 0.95, slump: 0.6 })); g.restore();
+        const t = seg(k.u, 0.2, 0.45, 'back'); if (t > 0) { g.save(); g.translate(360, 460); g.rotate(-0.08); g.scale(t, t); card(g, 0, 0, 420, 170, C.cream, 0); text(g, 'TAPI...', 0, 30, { font: S, weight: 700, size: 92, align: 'center', color: C.ink }); g.restore(); }
+        box(g, k, at(10, 0.6), 360, 460, 460, 220, 'plot.twist true'); box(g, k, at(10, 1.6), 360, 800, 640, 160, 'masalah.kecil 1', 'top'); },
+      // 12. nggak bisa: panen, masak, kerja, each crossed out as it is said
+      (g, k) => { sky(g, 27); land(g, 18, 800); sleeper(g, k, 330, 900, 48, C.ochre); const X = [1.0, 2.2, 3.4];
+        sheaf(g, 140, 520); pot(g, 360, 540); hoe(g, 580, 530); [140, 360, 580].forEach((x, i) => cross(g, x, 530, 80, seg(k.u, X[i], X[i] + 0.3)));
+        ['panen', 'masak', 'kerja'].forEach((s, i) => box(g, k, at(11, [0.8, 2.0, 3.2][i]), [140, 360, 580][i], 530, 190, 230, `${s}: ${k.u > X[i] + 0.15 ? 'false' : 'true'}`, i % 2 ? 'top' : 'bottom')); },
+      // 13. lapar: empty field, empty bowl, the hunger meter rises
+      (g, k) => { sky(g, 13); land(g, 8, 700); field(g, 760, 0); bowl(g, 360 + Math.sin(k.t * 31) * 3 * seg(k.u, 2.0, 2.3), 450); const h = seg(k.u, 1.4, 3.6, 'in2'), kr = seg(k.u, 2.0, 2.4, 'back'); if (kr > 0) text(g, 'kruuuk...', 360 + Math.sin(k.t * 23) * 5, 320, { font: S, style: 'italic', weight: 700, size: 54, align: 'center', color: C.red, alpha: clamp(kr), rot: -0.06 + Math.sin(k.t * 3) * 0.04 });
+        box(g, k, at(12, 0.3), 360, 820, 640, 170, 'sawah.panen 0.00', 'top'); box(g, k, at(12, 0.9), 360, 500, 260, 150, 'mangkuk.isi 0.00'); box(g, k, at(12, 1.6), 360, 500, 300, 190, `perut.lapar ${f2(h)}`, 'bottom'); },
+      // 14. kenyang: the dream bubble bursts
+      (g, k) => { sky(g, 29); land(g, 20, 820); sleeper(g, k, 270, 880); const sw = seg(k.u, 0.2, 1.4, 'in2'), br = seg(k.u, 1.4, 2.3, 'out3'); dream(g, 420, 460, 1 + sw * 0.15, br);
+        if (br < 0.2) { const sack = RS.wobble([[360, 520], [350, 440], [372, 400], [440, 392], [508, 400], [530, 440], [520, 520]], 3, 8); cut(g, sack, '#e7d3a5', [380, 520, 390, 520], 9); text(g, 'BERAS', 440, 475, { font: S, weight: 700, size: 26, align: 'center', color: C.ink }); }
+        if (br > 0.5) text(g, 'pop!', 420, 480, { font: S, style: 'italic', weight: 700, size: 70, align: 'center', color: C.red, alpha: seg(k.u, 1.6, 1.9) });
+        box(g, k, at(13, 0.5), 420, 460, 380, 300, `mimpi.kenyang ${f2(0)}`); },
+      // 15. bangun: the moon goes out, the alarm rings
+      (g, k) => { sky(g, 31); land(g, 22, 760); const off = seg(k.u, 0.2, 1.1, 'io'), ring = k.u > 1.2 ? k.u : 0; moon(g, 580, 290, 76, 1 - off, 1 - off); clock(g, 330, 540, 100, ring); crowd(g, k, 860, 5, 36, () => ({ sleep: k.u > 2.0 ? 0 : 1, mood: 0.2 }));
+        box(g, k, at(14, 0.3), 580, 290, 180, 180, `bulan.aktif ${off > 0.5 ? 'false' : 'true'}`, 'bottom'); box(g, k, at(14, 1.2), 330, 510, 280, 300, `alarm.bunyi ${ring ? 'true' : 'false'}`); },
+      // 16. bareng: everybody up, the field grows
+      (g, k) => { sky(g, 15); const up = seg(k.u, 0.3, 1.3, 'back'), grow = seg(k.u, 1.2, 3.6, 'out3'); land(g, 10, 720); field(g, 800, grow);
         crowd(g, k, 780, 5, 44, () => ({ mood: lerp(0, 0.9, up), arms: up, hoe: true }));
-        box(g, k, at(6, 0.4), 590, 300, 170, 170, `bulan.aktif ${off > 0.5 ? 'false' : 'true'}`, 'bottom'); box(g, k, at(6, 1.4), 360, 660, 620, 220, `kerja.bareng ${Math.round(up * 5)}/5`); box(g, k, at(6, 2.2), 360, 870, 640, 130, `panen ${f2(grow)}`, 'top'); },
+        box(g, k, at(15, 0.6), 360, 660, 620, 220, `kerja.bareng ${Math.round(up * 5)}/5`); box(g, k, at(15, 1.6), 360, 870, 640, 130, `panen ${f2(grow)}`, 'top'); },
+      // 17. komentar: pick one, tell us below
+      (g, k) => { sky(g, 33); const a = seg(k.u, 0.3, 0.6, 'back'), b = seg(k.u, 1.0, 1.3, 'back'), c = seg(k.u, 2.0, 2.4, 'back');
+        if (a > 0) { g.save(); g.translate(200, 480); g.scale(a, a); card(g, 0, 0, 250, 150, C.teal, -0.04); text(g, 'BANGUN', 0, 16, { font: S, weight: 700, size: 44, align: 'center', color: C.cream }); g.restore(); }
+        if (b > 0) { g.save(); g.translate(520, 480); g.scale(b, b); card(g, 0, 0, 250, 150, C.ochre, 0.05); text(g, 'TIDUR', 0, 16, { font: S, weight: 700, size: 44, align: 'center', color: C.ink }); g.restore(); }
+        text(g, 'atau', 360, 495, { font: S, style: 'italic', size: 36, align: 'center', color: C.ink, alpha: seg(k.u, 0.8, 1.0) });
+        if (c > 0) { g.save(); g.translate(360, 720); g.scale(c, c); const p = new Path2D(); p.roundRect(-170, -60, 340, 110, 26); p.moveTo(-40, 50); p.lineTo(-80, 100); p.lineTo(0, 50); cut(g, p, C.cream, [-60, 170, -60, 100], 11); text(g, 'tulis di komentar', 0, 8, { font: S, style: 'italic', weight: 700, size: 34, align: 'center', color: C.red }); g.restore(); }
+        box(g, k, at(16, 0.5), 200, 480, 270, 170, 'pilihan[0] "bangun"'); box(g, k, at(16, 1.2), 520, 480, 270, 170, 'pilihan[1] "tidur"', 'bottom'); box(g, k, at(16, 2.4), 360, 730, 380, 170, 'komentar.kamu ?', 'bottom'); },
     ],
     transition: 'page', transDur: 0.5,
     caption: (g, k) => { growBox(g, k, CAP); RS.caption(g, k, CAP); },
     sound: { music: 'lofi', bpm: 92, ui: 'snap', cut: 'swish', bed: 0.22,
       extra: [...BX.map(([i, a]) => ({ t: STORY.beats[i].t + a, k: 'blip', f: 1320, dur: 0.05, vol: 0.16 })),
-        { t: STORY.beats[2].t + 1.75, k: 'chime', notes: [72, 76, 79], vol: 0.3 }, { t: STORY.beats[4].t + 0.3, k: 'sparkle', vol: 0.3 },
-        ...[0.6, 1.0, 1.4, 1.8, 2.2].map((a) => ({ t: STORY.beats[5].t + a, k: 'tick', vol: 0.45 })), { t: STORY.beats[6].t + 0.9, k: 'boing', vol: 0.3 }] },
+        { t: STORY.beats[1].t + 1.5, k: 'stinger', vol: 0.35 }, { t: STORY.beats[3].t + 1.75, k: 'chime', notes: [72, 76, 79], vol: 0.3 },
+        { t: STORY.beats[4].t + 0.3, k: 'riser', dur: 2.2, vol: 0.25 }, { t: STORY.beats[7].t + 0.3, k: 'sparkle', vol: 0.3 }, { t: STORY.beats[8].t + 2.4, k: 'thud', vol: 0.5 },
+        { t: STORY.beats[9].t + 2.6, k: 'coin', vol: 0.3 }, { t: STORY.beats[10].t + 0.15, k: 'bonk', vol: 0.45 },
+        ...[1.0, 2.2, 3.4].map((a) => ({ t: STORY.beats[11].t + a, k: 'snap', pitch: 0.8, vol: 0.45 })), { t: STORY.beats[12].t + 2.0, k: 'rumble', dur: 1.2, vol: 0.35 },
+        { t: STORY.beats[13].t + 1.4, k: 'pop', vol: 0.55 }, ...[1.2, 1.5, 1.8, 2.1, 2.4].map((a) => ({ t: STORY.beats[14].t + a, k: 'tick', vol: 0.45 })),
+        { t: STORY.beats[15].t + 0.4, k: 'boing', vol: 0.3 }, { t: STORY.beats[16].t + 2.0, k: 'pop', vol: 0.35 }] },
   });
 })();
