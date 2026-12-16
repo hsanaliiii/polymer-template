@@ -114,6 +114,17 @@
   const stamp = (g, s, x, y, q, rot = -0.2) => { if (q <= 0) return; g.save(); g.translate(x, y); g.rotate(rot); g.scale(lerp(1.6, 1, q), lerp(1.6, 1, q)); g.globalAlpha = clamp(q * 1.5); g.strokeStyle = C.red; g.lineWidth = 5; g.strokeRect(-110, -38, 220, 76); text(g, s, 0, 18, { font: S, weight: 700, size: 52, align: 'center', color: C.red, ls: 4 }); g.restore(); };
   const sky = (g, seed) => g.drawImage(chart(seed), 0, 0), land = (g, seed, top) => g.drawImage(hills(seed, top), 0, 0);
 
+  /** the cover (thumbnail): open the page with ?cover. Title, the hook on a card, the moon rising behind the hills, everybody asleep */
+  const COVER = new URLSearchParams(location.search).has('cover');
+  const drawCover = (g, k) => {
+    sky(g, 35); moon(g, 360, 730, 165, 1, 1); land(g, 24, 850);
+    crowd(g, k, 990, 5, 50, () => ({ sleep: 1, slump: 0.7, mood: 0.9 })); zz(g, 250, 860, { t: 0.35 }); zz(g, 520, 850, { t: 0.8 });
+    g.save(); SH(g, 0.35); text(g, 'MUGEN', 360, 268, { font: S, weight: 700, size: 104, align: 'center', color: C.red, ls: 10 }); text(g, 'TSUKUYOMI', 360, 344, { font: S, weight: 700, size: 66, align: 'center', color: C.ink, ls: 8 }); g.restore();
+    card(g, 360, 462, 520, 132, C.cream, -0.025);
+    text(g, 'Akhiri derita rakyat', 360, 452, { font: S, style: 'italic', weight: 700, size: 44, align: 'center', color: C.ink, rot: -0.025 });
+    text(g, 'dalam semalam?', 360, 504, { font: S, style: 'italic', weight: 700, size: 44, align: 'center', color: C.red, rot: -0.025 });
+  };
+
   RS.define({
     open: 0.3,
     scenes: [
@@ -199,7 +210,8 @@
         box(g, k, at(16, 0.5), 200, 480, 270, 170, 'pilihan[0] "bangun"'); box(g, k, at(16, 1.2), 520, 480, 270, 170, 'pilihan[1] "tidur"', 'bottom'); box(g, k, at(16, 2.4), 360, 730, 380, 170, 'komentar.kamu ?', 'bottom'); },
     ],
     transition: 'page', transDur: 0.5,
-    caption: (g, k) => { growBox(g, k, CAP); RS.caption(g, k, CAP); },
+    caption: (g, k) => { if (COVER) return; growBox(g, k, CAP); RS.caption(g, k, CAP); },
+    post: COVER ? drawCover : undefined,
     sound: { music: 'lofi', bpm: 92, ui: 'snap', cut: 'swish', bed: 0.22,
       extra: [...BX.filter(() => SHOW_BOXES).map(([i, a]) => ({ t: STORY.beats[i].t + a, k: 'blip', f: 1320, dur: 0.05, vol: 0.16 })),
         { t: wAbs(1, 'Mugen') - 0.1, k: 'stinger', vol: 0.35 }, { t: STORY.beats[3].t + 1.75, k: 'chime', notes: [72, 76, 79], vol: 0.3 },
