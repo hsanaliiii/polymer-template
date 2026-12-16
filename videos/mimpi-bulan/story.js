@@ -29,8 +29,9 @@
   });
 
   /** detector box: red frame, four handles, black chip with the live value. Locks in over 0.22 s from `at` */
+  const SHOW_BOXES = false;   // the red detector boxes and their labels; off at the owner's request
   const box = (g, k, at, x, y, w, h, label, side = 'top') => {
-    const q = seg(k.u, at, at + 0.22, 'out3'); if (q <= 0) return; w *= lerp(1.25, 1, q); h *= lerp(1.25, 1, q);
+    if (!SHOW_BOXES) return; const q = seg(k.u, at, at + 0.22, 'out3'); if (q <= 0) return; w *= lerp(1.25, 1, q); h *= lerp(1.25, 1, q);
     g.save(); g.globalAlpha = q; g.strokeStyle = C.box; g.lineWidth = 3.5; g.strokeRect(x - w / 2, y - h / 2, w, h);
     for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { g.fillStyle = '#fff'; g.fillRect(x + (a * w) / 2 - 6, y + (b * h) / 2 - 6, 12, 12); g.lineWidth = 3; g.strokeRect(x + (a * w) / 2 - 6, y + (b * h) / 2 - 6, 12, 12); }
     g.font = `700 22px ${M}`; const tw = g.measureText(label).width + 20, lx = clamp(x - w / 2 - 2, 40, 680 - tw), ly = side === 'top' ? y - h / 2 - 42 : y + h / 2 + 10;
@@ -200,7 +201,7 @@
     transition: 'page', transDur: 0.5,
     caption: (g, k) => { growBox(g, k, CAP); RS.caption(g, k, CAP); },
     sound: { music: 'lofi', bpm: 92, ui: 'snap', cut: 'swish', bed: 0.22,
-      extra: [...BX.map(([i, a]) => ({ t: STORY.beats[i].t + a, k: 'blip', f: 1320, dur: 0.05, vol: 0.16 })),
+      extra: [...BX.filter(() => SHOW_BOXES).map(([i, a]) => ({ t: STORY.beats[i].t + a, k: 'blip', f: 1320, dur: 0.05, vol: 0.16 })),
         { t: wAbs(1, 'Mugen') - 0.1, k: 'stinger', vol: 0.35 }, { t: STORY.beats[3].t + 1.75, k: 'chime', notes: [72, 76, 79], vol: 0.3 },
         { t: STORY.beats[4].t + 0.3, k: 'riser', dur: 2.2, vol: 0.25 }, { t: STORY.beats[7].t + 0.3, k: 'sparkle', vol: 0.3 }, { t: wAbs(8, 'lunas'), k: 'thud', vol: 0.5 },
         { t: wAbs(9, 'nol'), k: 'coin', vol: 0.3 }, { t: STORY.beats[10].t + 0.15, k: 'bonk', vol: 0.45 },
