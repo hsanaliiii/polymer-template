@@ -1,6 +1,6 @@
 // Doom dan nepotisme di Indonesia: video analisis satire, gaya annotated collage, 16:9 (1280 x 720). Potongan kertas berukir di atas peta bintang tua.
 // Palet, ukiran, peta, kotak dan caption mengikuti pack collage-annotated; semua figur dan bangunan orisinal.
-// Doctor Doom TIDAK digambar: hanya namanya sebagai teks; sosok tirannya orisinal (jubah marun, selempang hijau, tanpa wajah/topeng/tudung), plus singgasana, kursi jabatan, bagan silsilah. Pejabat tanpa wajah.
+// Sosok Doom = gambar kiriman pengguna (assets/doom-user.png), ditempel apa adanya sebagai potongan kolase; tidak digambar ulang. Singgasana, kursi jabatan, bagan silsilah. Pejabat tanpa wajah.
 (() => {
   const { seg, lerp, clamp, rng, text, disc } = RS, S = 'Georgia, "Times New Roman", serif', M = 'Consolas, monospace', W = RS.W, H = RS.H, CX = W / 2;
   const C = { bg: '#efdcb4', ink: '#33261c', red: '#b8432c', ochre: '#c98f35', teal: '#3f6f6c', cream: '#f1e4c6', box: '#ef2b2d', green: '#5f7a4a', navy: '#2b3346', suit: '#3d3b46' };
@@ -207,7 +207,10 @@
   const throne = (g, x, y, s, who = 1, t = 0) => { const back = RS.poly([[x - s * 0.7, y - s * 0.5], [x - s * 0.7, y - s * 2], [x - s * 0.35, y - s * 2.3], [x, y - s * 2.05], [x + s * 0.35, y - s * 2.3], [x + s * 0.7, y - s * 2], [x + s * 0.7, y - s * 0.5]]); cut(g, back, '#5a3b26', [x - s * 0.7, x + s * 0.7, y - s * 2.3, y - s * 0.5], 8);
     const pad = RS.poly([[x - s * 0.55, y - s * 0.6], [x - s * 0.55, y - s * 1.85], [x + s * 0.55, y - s * 1.85], [x + s * 0.55, y - s * 0.6]]); cut(g, pad, GREEN, [x - s * 0.55, x + s * 0.55, y - s * 1.85, y - s * 0.6], 9);
     const seat = RS.poly([[x - s * 0.9, y - s * 0.5], [x + s * 0.9, y - s * 0.5], [x + s * 0.8, y], [x - s * 0.8, y]]); cut(g, seat, '#6b4630', [x - s * 0.9, x + s * 0.9, y - s * 0.5, y], 7);
-    if (who > 0.01) tyrant(g, x, y - s * 0.5, s * who, t); };
+    if (who > 0.01) userFig(g, x, y + s * 0.05, s * 2.7 * who, t); };
+  /** gambar kiriman pengguna (assets/doom-user.png), ditempel apa adanya seperti potongan kolase: bayangan, goyang halus */
+  const userFig = (g, x, y, h, t = 0) => { const im = window.DOOM_IMG; if (!im || !im.complete || !im.naturalWidth || h < 2) return; const w = (h * im.naturalWidth) / im.naturalHeight;
+    g.save(); g.translate(x, y); g.rotate(Math.sin(t * 0.9) * 0.015); SH(g, 0.45); g.drawImage(im, -w / 2, -h, w, h); g.restore(); };
   const tyrant = (g, x, y, s, t = 0) => { const sway = Math.sin(t * 1.2) * 0.02;
     g.save(); g.translate(x, y); g.rotate(sway); g.translate(-x, -y);
     const robe = RS.poly([[x - s * 0.62, y + s * 0.45], [x - s * 0.45, y - s * 1.05], [x - s * 0.22, y - s * 1.2], [x + s * 0.22, y - s * 1.2], [x + s * 0.45, y - s * 1.05], [x + s * 0.62, y + s * 0.45]]); cut(g, robe, MAROON, [x - s * 0.62, x + s * 0.62, y - s * 1.2, y + s * 0.45], 7);

@@ -392,7 +392,7 @@
       out.setTransform(S, 0, 0, S, 0, 0); out.globalAlpha = 1; out.globalCompositeOperation = 'source-over'; out.filter = 'none'; out.imageSmoothingEnabled = !def.res; whole(out, comp); out.imageSmoothingEnabled = true;
       for (const f of [def.finish, typeof def.caption === 'function' ? def.caption : (g, kk) => RS.caption(g, kk, def.caption), def.post]) if (f) { out.save(); f(out, k); out.restore(); }
     };
-    window.SHOWCASE = { canvas: '#c', duration: STORY.duration, fps: STORY.fps, cues: RS.cues(def.sound) }; window.renderAt(0); window.__ready = true;
+    window.SHOWCASE = { canvas: '#c', duration: STORY.duration, fps: STORY.fps, cues: RS.cues(def.sound) }; if (window.RS_WAIT) await window.RS_WAIT; window.renderAt(0); window.__ready = true;
   };
   start().catch((e) => { window.__error = (e && e.stack) || String(e); window.__ready = true; console.error(e); });
 })();
