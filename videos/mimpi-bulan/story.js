@@ -87,8 +87,8 @@
       (g, k) => { g.drawImage(chart(5), 0, 0); const q = seg(k.u, 0.2, 2.6, 'io'), y = lerp(860, 420, q); moon(g, 360, y, 130, 1, q); g.drawImage(hills(2), 0, 0); crowd(g, k, 830, 5, 40, () => ({ mood: lerp(-0.9, 0, q), slump: 1 - q }));
         box(g, k, at(1, 0.6), 360, y, 290, 290, `bulan.y -${Math.round(q * 440)}`); box(g, k, at(1, 1.6), 360, y, 120, 70, 'jurus: mimpi', 'bottom'); },
       // 3. the phase fills to full
-      (g, k) => { g.drawImage(chart(7), 0, 0); const p = seg(k.u, 0.3, 2.4, 'io'); moon(g, 360, 520, 190, p, p);
-        box(g, k, at(2, 0.4), 360, 520, 420, 420, `bulan.phase ${f2(p)}`); const full = seg(k.u, 2.4, 2.7, 'back'); if (full > 0) text(g, 'PURNAMA', 360, 822, { font: S, weight: 700, size: 58, align: 'center', color: C.red, alpha: clamp(full), ls: 6 });
+      (g, k) => { g.drawImage(chart(7), 0, 0); const p = seg(k.u, 0.2, 1.7, 'io'); moon(g, 360, 520, 190, p, p);
+        box(g, k, at(2, 0.4), 360, 520, 420, 420, `bulan.phase ${f2(p)}`); const full = seg(k.u, 1.75, 2.05, 'back'); if (full > 0) text(g, 'PURNAMA', 360, 822, { font: S, weight: 700, size: 58, align: 'center', color: C.red, alpha: clamp(full), ls: 6 });
         box(g, k, at(2, 0.9), 360, 802, 330, 72, `purnama: ${p >= 0.999 ? 'true' : 'false'}`, 'bottom'); },
       // 4. one beam over everybody, the counter runs to 280 juta
       (g, k) => { g.drawImage(chart(9), 0, 0); const b = seg(k.u, 0.3, 1.2, 'out3'), c = seg(k.u, 0.6, 3.0, 'out3'), n = Math.round(280e6 * c);
@@ -105,7 +105,7 @@
           RS.arrow(g, 580, 380, 580, 380 + 90 * q, C.red, 10, 30); RS.arrow(g, 300, 470, 300, 470 - 90 * q, C.teal, 10, 30); }
         box(g, k, at(4, 1.0), 440, 440, 200, 150, `harga.beras -${Math.round(q * 70)}%`); box(g, k, at(4, 1.6), 300, 425, 60, 110, `gaji +${Math.round(q * 200)}%`, 'bottom'); box(g, k, at(4, 2.2), 200, 840, 260, 110, 'mimpi: true', 'bottom'); },
       // 6. but nobody harvests: an empty field and a ringing clock
-      (g, k) => { g.drawImage(chart(13), 0, 0); g.drawImage(hills(8, 700), 0, 0); field(g, 760, 0); const ring = k.u > 0.8 ? k.u : 0; clock(g, 380, 440, 100, ring);
+      (g, k) => { g.drawImage(chart(13), 0, 0); g.drawImage(hills(8, 700), 0, 0); field(g, 760, 0); const ring = k.u > 0.6 ? k.u : 0; clock(g, 380, 440, 100, ring);
         person(g, 620, 900, 40, { col: C.red, sleep: 1, lie: 1 }); zz(g, 590, 820, k);
         box(g, k, at(5, 0.5), 360, 820, 640, 170, 'sawah.panen 0.00', 'top'); box(g, k, at(5, 1.0), 380, 410, 280, 300, `alarm.bunyi ${ring ? 'true' : 'false'}`); },
       // 7. moon off, everybody up, the field grows
@@ -117,7 +117,7 @@
     caption: { font: S, style: 'italic', size: 46, weight: 700, y: 1000, color: C.ink, hi: C.red, box: { fill: C.cream, r: 0, px: 24, py: 12, stroke: C.ink, sw: 2, shadow: 'rgba(40,24,10,.45)', dy: 7, dx: 5, blur: 6 }, maxw: 600 },
     sound: { music: 'lofi', bpm: 92, ui: 'snap', cut: 'swish', bed: 0.22,
       extra: [...BX.map(([i, a]) => ({ t: STORY.beats[i].t + a, k: 'blip', f: 1320, dur: 0.05, vol: 0.16 })),
-        { t: STORY.beats[2].t + 2.4, k: 'chime', notes: [72, 76, 79], vol: 0.3 }, { t: STORY.beats[4].t + 0.3, k: 'sparkle', vol: 0.3 },
-        ...[0.8, 1.3, 1.8, 2.3, 2.8].map((a) => ({ t: STORY.beats[5].t + a, k: 'tick', vol: 0.45 })), { t: STORY.beats[6].t + 0.9, k: 'boing', vol: 0.3 }] },
+        { t: STORY.beats[2].t + 1.75, k: 'chime', notes: [72, 76, 79], vol: 0.3 }, { t: STORY.beats[4].t + 0.3, k: 'sparkle', vol: 0.3 },
+        ...[0.6, 1.0, 1.4, 1.8, 2.2].map((a) => ({ t: STORY.beats[5].t + a, k: 'tick', vol: 0.45 })), { t: STORY.beats[6].t + 0.9, k: 'boing', vol: 0.3 }] },
   });
 })();
