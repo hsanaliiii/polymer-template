@@ -92,8 +92,11 @@
     g.restore();
   };
 
-  const BX = [[11, 0.8], [11, 2.0], [11, 3.2], [0, 0.5], [0, 1.3], [1, 0.6], [1, 1.7], [2, 0.4], [3, 0.4], [3, 0.9], [4, 0.5], [4, 1.9], [5, 0.7], [5, 1.4], [6, 0.3], [6, 2.2], [7, 1.0], [7, 1.8], [7, 2.4], [8, 0.4], [8, 1.2], [9, 0.6], [9, 1.2], [10, 0.6], [10, 1.6], [12, 0.3], [12, 0.9], [12, 1.6], [13, 0.5], [14, 0.3], [14, 1.2], [15, 0.6], [15, 1.6], [16, 0.5], [16, 1.2], [16, 2.4]];   // [scene, at] of every box, for the blip as it locks
+  const BX = [[0, 0.5], [0, 1.3], [1, 0.6], [1, 1.7], [2, 0.4], [3, 0.4], [3, 0.9], [4, 0.5], [4, 1.9], [5, 0.7], [5, 1.4], [6, 0.3], [6, 2.2], [7, 1.0], [7, 1.8], [7, 2.4], [8, 0.4], [8, 1.2], [9, 0.6], [9, 1.2], [10, 0.6], [10, 1.6], [12, 0.3], [12, 0.9], [12, 1.6], [13, 0.5], [14, 0.3], [14, 1.2], [15, 0.6], [15, 1.6], [16, 0.5], [16, 1.2], [16, 2.4]];   // [scene, at] of every box, for the blip as it locks
   const at = (i, a) => a;
+  /** seconds into the beat (wAt) or into the video (wAbs) where the word starting with `w` is spoken */
+  const findW = (ws, w) => ws.find((q) => q.word.toLowerCase().startsWith(w.toLowerCase()));
+  const wAt = (k, w) => { const x = findW(k.words, w); return x ? x.start - k.beat.t : 1; }, wAbs = (i, w) => { const x = findW(STORY.beats[i].words, w); return x ? x.start : STORY.beats[i].t + 1; };
 
   // ===== more cut-outs for the long version ======================================================================================
   const dream = (g, x, y, sc, burst = 0) => { if (sc <= 0) return; g.save(); g.translate(x, y); g.scale(sc, sc);
@@ -118,8 +121,8 @@
         box(g, k, at(0, 0.5), 360, 730, 600, 210, `rakyat.derita ${f2(0.95 + Math.sin(k.t * 7) * 0.02)}`); box(g, k, at(0, 1.3), 360, 340, 520, 170, 'langit.cerah false', 'bottom'); },
       // 2. Mugen Tsukuyomi: the moon rises, the name lands as a title
       (g, k) => { sky(g, 5); const q = seg(k.u, 0.2, 2.4, 'io'), y = lerp(860, 470, q); moon(g, 360, y, 130, 1, q); land(g, 2, 760); crowd(g, k, 830, 5, 40, () => ({ mood: lerp(-0.9, 0, q), slump: 1 - q }));
-        const n = seg(k.u, 1.5, 1.9, 'back'); if (n > 0) { g.save(); SH(g, 0.35); text(g, 'MUGEN', 360, 250, { font: S, weight: 700, size: 76, align: 'center', color: C.red, ls: 8, alpha: clamp(n) }); text(g, 'TSUKUYOMI', 360, 316, { font: S, weight: 700, size: 52, align: 'center', color: C.ink, ls: 6, alpha: clamp(n) }); g.restore(); }
-        box(g, k, at(1, 0.6), 360, y, 290, 290, `bulan.y -${Math.round(q * 390)}`, 'bottom'); box(g, k, at(1, 1.7), 360, 268, 460, 140, 'jurus: "mugen tsukuyomi"'); },
+        const n = seg(k.u, wAt(k, 'Mugen') - 0.1, wAt(k, 'Mugen') + 0.3, 'back'); if (n > 0) { g.save(); SH(g, 0.35); text(g, 'MUGEN', 360, 282, { font: S, weight: 700, size: 76, align: 'center', color: C.red, ls: 8, alpha: clamp(n) }); text(g, 'TSUKUYOMI', 360, 346, { font: S, weight: 700, size: 52, align: 'center', color: C.ink, ls: 6, alpha: clamp(n) }); g.restore(); }
+        box(g, k, at(1, 0.6), 360, y, 290, 290, `bulan.y -${Math.round(q * 390)}`, 'bottom'); box(g, k, at(1, 1.7), 360, 298, 460, 136, 'jurus: "mugen tsukuyomi"'); },
       // 3. panduan: a paper guide with three steps
       (g, k) => { sky(g, 17); card(g, 360, 540, 470, 560, C.cream, -0.03); text(g, 'PANDUAN', 360, 340, { font: S, weight: 700, size: 54, align: 'center', color: C.red, ls: 6 }); text(g, 'versi kita', 360, 382, { font: S, style: 'italic', weight: 400, size: 30, align: 'center', color: C.ink });
         const items = ['1. tunggu purnama', '2. naikkan bulan', '3. sinari semua'], n = Math.min(3, Math.floor(seg(k.u, 0.6, 2.4) * 3.999));
@@ -133,7 +136,7 @@
         if (cov > 0) { g.save(); g.globalAlpha = 0.5 * cov; g.fillStyle = 'rgba(240,200,120,1)'; g.beginPath(); g.moveTo(330, y + 60); g.lineTo(390, y + 60); g.lineTo(lerp(390, 700, cov), 860); g.lineTo(lerp(330, 20, cov), 860); g.closePath(); g.fill(); g.restore(); }
         moon(g, 360, y, 80, 1, 0.6 + q * 0.4);
         [[80, 810, 46, 22], [190, 840, 70, 26], [300, 800, 44, 30], [390, 845, 60, 20], [480, 815, 38, 18], [560, 830, 30, 14], [640, 815, 62, 30]].forEach(([x, yy, w, h], i) => island(g, x, yy, w, h, i + 1));
-        text(g, 'Sabang', 60, 900, { font: S, style: 'italic', size: 30, color: C.ink, alpha: seg(k.u, 1.6, 2.0) }); text(g, 'Merauke', 660, 900, { font: S, style: 'italic', size: 30, color: C.ink, align: 'right', alpha: seg(k.u, 2.4, 2.8) });
+        text(g, 'Sabang', 60, 900, { font: S, style: 'italic', size: 30, color: C.ink, alpha: seg(k.u, wAt(k, 'Sabang'), wAt(k, 'Sabang') + 0.4) }); text(g, 'Merauke', 660, 900, { font: S, style: 'italic', size: 30, color: C.ink, align: 'right', alpha: seg(k.u, wAt(k, 'Merauke'), wAt(k, 'Merauke') + 0.4) });
         box(g, k, at(4, 0.5), 360, y, 200, 200, `bulan.y -${Math.round(q * 400)}`); box(g, k, at(4, 1.9), 360, 830, 660, 110, `jangkauan ${Math.round(cov * 100)}%`, 'top'); },
       // 6. sinari: one beam over everybody, the counter runs to 280 juta
       (g, k) => { sky(g, 9); const b = seg(k.u, 0.3, 1.2, 'out3'), c = seg(k.u, 0.6, 3.2, 'out3'), n = Math.round(280e6 * c);
@@ -156,11 +159,11 @@
       (g, k) => { sky(g, 23); land(g, 14, 820); sleeper(g, k, 270, 880, 60, C.red); dream(g, 400, 470, seg(k.u, 0.1, 0.5, 'back')); const go = seg(k.u, 0.3, 3.4), left = Math.round(lerp(25e6, 0, seg(k.u, 1.2, 2.4, 'io')));
         g.fillStyle = '#5a4a3a'; g.fillRect(290, 390, 240, 44); g.strokeStyle = C.cream; g.lineWidth = 3; g.setLineDash([16, 14]); g.beginPath(); g.moveTo(290, 412); g.lineTo(530, 412); g.stroke(); g.setLineDash([]);
         g.save(); g.beginPath(); g.rect(290, 330, 240, 110); g.clip(); for (const [i, c] of [C.teal, C.ochre, C.red].entries()) car(g, 290 + ((go * 520 + i * 90) % 330) - 40, 404, c); g.restore();
-        card(g, 400, 530, 200, 76, C.cream, 0.05); text(g, 'CICILAN', 400, 542, { font: S, weight: 700, size: 34, align: 'center', color: C.ink }); stamp(g, 'LUNAS', 410, 534, seg(k.u, 2.4, 2.65, 'out3'), -0.18);
+        card(g, 400, 530, 200, 76, C.cream, 0.05); text(g, 'CICILAN', 400, 542, { font: S, weight: 700, size: 34, align: 'center', color: C.ink }); stamp(g, 'LUNAS', 410, 534, seg(k.u, wAt(k, 'lunas'), wAt(k, 'lunas') + 0.25, 'out3'), -0.18);
         box(g, k, at(8, 0.4), 410, 400, 270, 110, 'jalan.macet 0.00'); box(g, k, at(8, 1.2), 400, 530, 240, 110, `cicilan.sisa Rp${dots(left)}`, 'bottom'); },
       // 10. senyum: everybody asleep and smiling, derita counts down to zero
       (g, k) => { sky(g, 25); moon(g, 590, 270, 64, 1, 0.8); land(g, 16, 760); crowd(g, k, 840, 5, 46, () => ({ sleep: 1, mood: 0.95, slump: 0.6 })); zz(g, 300, 690, k);
-        const d = lerp(0.97, 0, seg(k.u, 0.8, 2.6, 'io')); g.save(); SH(g); text(g, f2(d), 330, 500, { font: S, size: 150, align: 'center', color: C.red }); g.restore();
+        const d = lerp(0.97, 0, seg(k.u, 0.8, wAt(k, 'nol'), 'io')); g.save(); SH(g); text(g, f2(d), 330, 500, { font: S, size: 150, align: 'center', color: C.red }); g.restore();
         box(g, k, at(9, 0.6), 330, 455, 360, 170, `rakyat.derita ${f2(d)}`); box(g, k, at(9, 1.2), 360, 790, 640, 170, 'rakyat.senyum 5/5', 'top'); },
       // 11. tunggu: the page jolts, a TAPI... sticker slaps on
       (g, k) => { const j = seg(k.u, 0.15, 0.6), sh = (1 - j) * (k.u > 0.15 ? 1 : 0); g.save(); g.translate(360, 640); g.rotate(Math.sin(k.u * 50) * 0.02 * sh); g.translate(-360, -640);
@@ -168,26 +171,26 @@
         const t = seg(k.u, 0.2, 0.45, 'back'); if (t > 0) { g.save(); g.translate(360, 460); g.rotate(-0.08); g.scale(t, t); card(g, 0, 0, 420, 170, C.cream, 0); text(g, 'TAPI...', 0, 30, { font: S, weight: 700, size: 92, align: 'center', color: C.ink }); g.restore(); }
         box(g, k, at(10, 0.6), 360, 460, 460, 220, 'plot.twist true'); box(g, k, at(10, 1.6), 360, 800, 640, 160, 'masalah.kecil 1', 'top'); },
       // 12. nggak bisa: panen, masak, kerja, each crossed out as it is said
-      (g, k) => { sky(g, 27); land(g, 18, 800); sleeper(g, k, 330, 900, 48, C.ochre); const X = [1.0, 2.2, 3.4];
+      (g, k) => { sky(g, 27); land(g, 18, 800); sleeper(g, k, 330, 900, 48, C.ochre); const X = ['panen', 'masak', 'kerja'].map((w) => wAt(k, w));
         sheaf(g, 140, 520); pot(g, 360, 540); hoe(g, 580, 530); [140, 360, 580].forEach((x, i) => cross(g, x, 530, 80, seg(k.u, X[i], X[i] + 0.3)));
-        ['panen', 'masak', 'kerja'].forEach((s, i) => box(g, k, at(11, [0.8, 2.0, 3.2][i]), [140, 360, 580][i], 530, 190, 230, `${s}: ${k.u > X[i] + 0.15 ? 'false' : 'true'}`, i % 2 ? 'top' : 'bottom')); },
+        ['panen', 'masak', 'kerja'].forEach((s, i) => box(g, k, X[i] - 0.2, [140, 360, 580][i], 530, 190, 230, `${s}: ${k.u > X[i] + 0.15 ? 'false' : 'true'}`, i % 2 ? 'top' : 'bottom')); },
       // 13. lapar: empty field, empty bowl, the hunger meter rises
       (g, k) => { sky(g, 13); land(g, 8, 700); field(g, 760, 0); bowl(g, 360 + Math.sin(k.t * 31) * 3 * seg(k.u, 2.0, 2.3), 450); const h = seg(k.u, 1.4, 3.6, 'in2'), kr = seg(k.u, 2.0, 2.4, 'back'); if (kr > 0) text(g, 'kruuuk...', 360 + Math.sin(k.t * 23) * 5, 320, { font: S, style: 'italic', weight: 700, size: 54, align: 'center', color: C.red, alpha: clamp(kr), rot: -0.06 + Math.sin(k.t * 3) * 0.04 });
         box(g, k, at(12, 0.3), 360, 820, 640, 170, 'sawah.panen 0.00', 'top'); box(g, k, at(12, 0.9), 360, 500, 260, 150, 'mangkuk.isi 0.00'); box(g, k, at(12, 1.6), 360, 500, 300, 190, `perut.lapar ${f2(h)}`, 'bottom'); },
       // 14. kenyang: the dream bubble bursts
-      (g, k) => { sky(g, 29); land(g, 20, 820); sleeper(g, k, 270, 880); const sw = seg(k.u, 0.2, 1.4, 'in2'), br = seg(k.u, 1.4, 2.3, 'out3'); dream(g, 420, 460, 1 + sw * 0.15, br);
+      (g, k) => { sky(g, 29); land(g, 20, 820); sleeper(g, k, 270, 880); const kn = wAt(k, 'kenyang'), sw = seg(k.u, 0.2, kn, 'in2'), br = seg(k.u, kn, kn + 0.7, 'out3'); dream(g, 420, 460, 1 + sw * 0.15, br);
         if (br < 0.2) { const sack = RS.wobble([[360, 520], [350, 440], [372, 400], [440, 392], [508, 400], [530, 440], [520, 520]], 3, 8); cut(g, sack, '#e7d3a5', [380, 520, 390, 520], 9); text(g, 'BERAS', 440, 475, { font: S, weight: 700, size: 26, align: 'center', color: C.ink }); }
-        if (br > 0.5) text(g, 'pop!', 420, 480, { font: S, style: 'italic', weight: 700, size: 70, align: 'center', color: C.red, alpha: seg(k.u, 1.6, 1.9) });
+        if (br > 0.5) text(g, 'pop!', 420, 480, { font: S, style: 'italic', weight: 700, size: 70, align: 'center', color: C.red, alpha: seg(k.u, kn + 0.15, kn + 0.45) });
         box(g, k, at(13, 0.5), 420, 460, 380, 300, `mimpi.kenyang ${f2(0)}`); },
       // 15. bangun: the moon goes out, the alarm rings
-      (g, k) => { sky(g, 31); land(g, 22, 760); const off = seg(k.u, 0.2, 1.1, 'io'), ring = k.u > 1.2 ? k.u : 0; moon(g, 580, 290, 76, 1 - off, 1 - off); clock(g, 330, 540, 100, ring); crowd(g, k, 860, 5, 36, () => ({ sleep: k.u > 2.0 ? 0 : 1, mood: 0.2 }));
+      (g, k) => { sky(g, 31); land(g, 22, 760); const off = seg(k.u, 0.2, 1.1, 'io'), ring = k.u > wAt(k, 'Bangun') - 0.1 ? k.u : 0; moon(g, 580, 290, 76, 1 - off, 1 - off); clock(g, 330, 540, 100, ring); crowd(g, k, 860, 5, 36, () => ({ sleep: k.u > wAt(k, 'Bangun') + 0.4 ? 0 : 1, mood: 0.2 }));
         box(g, k, at(14, 0.3), 580, 290, 180, 180, `bulan.aktif ${off > 0.5 ? 'false' : 'true'}`, 'bottom'); box(g, k, at(14, 1.2), 330, 510, 280, 300, `alarm.bunyi ${ring ? 'true' : 'false'}`); },
       // 16. bareng: everybody up, the field grows
       (g, k) => { sky(g, 15); const up = seg(k.u, 0.3, 1.3, 'back'), grow = seg(k.u, 1.2, 3.6, 'out3'); land(g, 10, 720); field(g, 800, grow);
         crowd(g, k, 780, 5, 44, () => ({ mood: lerp(0, 0.9, up), arms: up, hoe: true }));
         box(g, k, at(15, 0.6), 360, 660, 620, 220, `kerja.bareng ${Math.round(up * 5)}/5`); box(g, k, at(15, 1.6), 360, 870, 640, 130, `panen ${f2(grow)}`, 'top'); },
       // 17. komentar: pick one, tell us below
-      (g, k) => { sky(g, 33); const a = seg(k.u, 0.3, 0.6, 'back'), b = seg(k.u, 1.0, 1.3, 'back'), c = seg(k.u, 2.0, 2.4, 'back');
+      (g, k) => { sky(g, 33); const a = seg(k.u, wAt(k, 'bangun') - 0.1, wAt(k, 'bangun') + 0.2, 'back'), b = seg(k.u, wAt(k, 'tidur') - 0.1, wAt(k, 'tidur') + 0.2, 'back'), c = seg(k.u, wAt(k, 'Tulis') - 0.1, wAt(k, 'Tulis') + 0.3, 'back');
         if (a > 0) { g.save(); g.translate(200, 480); g.scale(a, a); card(g, 0, 0, 250, 150, C.teal, -0.04); text(g, 'BANGUN', 0, 16, { font: S, weight: 700, size: 44, align: 'center', color: C.cream }); g.restore(); }
         if (b > 0) { g.save(); g.translate(520, 480); g.scale(b, b); card(g, 0, 0, 250, 150, C.ochre, 0.05); text(g, 'TIDUR', 0, 16, { font: S, weight: 700, size: 44, align: 'center', color: C.ink }); g.restore(); }
         text(g, 'atau', 360, 495, { font: S, style: 'italic', size: 36, align: 'center', color: C.ink, alpha: seg(k.u, 0.8, 1.0) });
@@ -198,11 +201,11 @@
     caption: (g, k) => { growBox(g, k, CAP); RS.caption(g, k, CAP); },
     sound: { music: 'lofi', bpm: 92, ui: 'snap', cut: 'swish', bed: 0.22,
       extra: [...BX.map(([i, a]) => ({ t: STORY.beats[i].t + a, k: 'blip', f: 1320, dur: 0.05, vol: 0.16 })),
-        { t: STORY.beats[1].t + 1.5, k: 'stinger', vol: 0.35 }, { t: STORY.beats[3].t + 1.75, k: 'chime', notes: [72, 76, 79], vol: 0.3 },
-        { t: STORY.beats[4].t + 0.3, k: 'riser', dur: 2.2, vol: 0.25 }, { t: STORY.beats[7].t + 0.3, k: 'sparkle', vol: 0.3 }, { t: STORY.beats[8].t + 2.4, k: 'thud', vol: 0.5 },
-        { t: STORY.beats[9].t + 2.6, k: 'coin', vol: 0.3 }, { t: STORY.beats[10].t + 0.15, k: 'bonk', vol: 0.45 },
-        ...[1.0, 2.2, 3.4].map((a) => ({ t: STORY.beats[11].t + a, k: 'snap', pitch: 0.8, vol: 0.45 })), { t: STORY.beats[12].t + 2.0, k: 'rumble', dur: 1.2, vol: 0.35 },
-        { t: STORY.beats[13].t + 1.4, k: 'pop', vol: 0.55 }, ...[1.2, 1.5, 1.8, 2.1, 2.4].map((a) => ({ t: STORY.beats[14].t + a, k: 'tick', vol: 0.45 })),
-        { t: STORY.beats[15].t + 0.4, k: 'boing', vol: 0.3 }, { t: STORY.beats[16].t + 2.0, k: 'pop', vol: 0.35 }] },
+        { t: wAbs(1, 'Mugen') - 0.1, k: 'stinger', vol: 0.35 }, { t: STORY.beats[3].t + 1.75, k: 'chime', notes: [72, 76, 79], vol: 0.3 },
+        { t: STORY.beats[4].t + 0.3, k: 'riser', dur: 2.2, vol: 0.25 }, { t: STORY.beats[7].t + 0.3, k: 'sparkle', vol: 0.3 }, { t: wAbs(8, 'lunas'), k: 'thud', vol: 0.5 },
+        { t: wAbs(9, 'nol'), k: 'coin', vol: 0.3 }, { t: STORY.beats[10].t + 0.15, k: 'bonk', vol: 0.45 },
+        ...['panen', 'masak', 'kerja'].map((w) => ({ t: wAbs(11, w), k: 'snap', pitch: 0.8, vol: 0.45 })), { t: STORY.beats[12].t + 2.0, k: 'rumble', dur: 1.2, vol: 0.35 },
+        { t: wAbs(13, 'kenyang'), k: 'pop', vol: 0.55 }, ...[0, 0.3, 0.6, 0.9, 1.2].map((a) => ({ t: wAbs(14, 'Bangun') - 0.1 + a, k: 'tick', vol: 0.45 })),
+        { t: STORY.beats[15].t + 0.4, k: 'boing', vol: 0.3 }, { t: wAbs(16, 'Tulis') - 0.1, k: 'pop', vol: 0.35 }] },
   });
 })();
