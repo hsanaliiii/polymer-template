@@ -1,637 +1,637 @@
 [
 {
 "text": "Mau",
-"start": 0.1,
-"end": 0.3375
+"start": 0.096541,
+"end": 0.301291
 },
 {
 "text": "semua",
-"start": 0.3375,
-"end": 0.6625
+"start": 0.301291,
+"end": 0.581457
 },
 {
 "text": "derita",
-"start": 0.6625,
-"end": 0.9375
+"start": 0.581458,
+"end": 0.818541
 },
 {
 "text": "rakyat",
-"start": 0.9375,
-"end": 1.2125
+"start": 0.818541,
+"end": 1.055582
 },
 {
 "text": "Indonesia",
-"start": 1.2125,
-"end": 1.65
+"start": 1.055583,
+"end": 1.432749
 },
 {
 "text": "hilang",
-"start": 1.65,
-"end": 1.975
+"start": 1.43275,
+"end": 1.712916
 },
 {
 "text": "dalam",
-"start": 1.975,
-"end": 2.175
+"start": 1.712916,
+"end": 1.885332
 },
 {
 "text": "semalam",
-"start": 2.175,
-"end": 2.75
+"start": 1.885333,
+"end": 2.381041
 },
 {
 "text": "Kata",
-"start": 3.5875,
-"end": 3.8375
+"start": 3.096125,
+"end": 3.311625
 },
 {
 "text": "anime",
-"start": 3.8375,
-"end": 4.425
+"start": 3.311625,
+"end": 3.818083
 },
 {
 "text": "caranya",
-"start": 4.6875,
-"end": 5.0625
+"start": 4.044416,
+"end": 4.367666
 },
 {
 "text": "cuma",
-"start": 5.0625,
-"end": 5.275
+"start": 4.367666,
+"end": 4.550874
 },
 {
 "text": "satu",
-"start": 5.275,
-"end": 5.775
+"start": 4.550875,
+"end": 4.981916
 },
 {
 "text": "Mugen",
-"start": 6.0375,
-"end": 6.425
+"start": 5.208208,
+"end": 5.542249
 },
 {
 "text": "Tsukuyomi",
-"start": 6.425,
-"end": 7.1375
+"start": 5.54225,
+"end": 6.156458
 },
 {
 "text": "Ini",
-"start": 7.975,
-"end": 8.2375
+"start": 6.878458,
+"end": 7.104749
 },
 {
 "text": "panduan",
-"start": 8.2375,
-"end": 8.5875
+"start": 7.10475,
+"end": 7.406458
 },
 {
 "text": "versi",
-"start": 8.5875,
-"end": 8.8625
+"start": 7.406458,
+"end": 7.643541
 },
 {
 "text": "kita",
-"start": 8.8625,
-"end": 9.375
+"start": 7.643541,
+"end": 8.085332
 },
 {
 "text": "langkah",
-"start": 9.6625,
-"end": 10.05
+"start": 8.333208,
+"end": 8.667249
 },
 {
 "text": "demi",
-"start": 10.05,
-"end": 10.225
+"start": 8.66725,
+"end": 8.818083
 },
 {
 "text": "langkah",
-"start": 10.225,
-"end": 10.7875
+"start": 8.818083,
+"end": 9.302999
 },
 {
 "text": "Langkah",
-"start": 11.625,
-"end": 11.9625
+"start": 10.025,
+"end": 10.315958
 },
 {
 "text": "satu",
-"start": 11.9625,
-"end": 12.5
+"start": 10.315958,
+"end": 10.779333
 },
 {
 "text": "tunggu",
-"start": 12.775,
-"end": 13.05
+"start": 11.016375,
+"end": 11.253458
 },
 {
 "text": "bulan",
-"start": 13.05,
-"end": 13.325
+"start": 11.253458,
+"end": 11.490499
 },
 {
 "text": "purnama",
-"start": 13.325,
-"end": 13.675
+"start": 11.4905,
+"end": 11.792208
 },
 {
 "text": "penuh",
-"start": 13.675,
-"end": 14.125
+"start": 11.79225,
+"end": 12.180166
 },
 {
 "text": "Langkah",
-"start": 14.9625,
-"end": 15.3125
+"start": 12.902166,
+"end": 13.203874
 },
 {
 "text": "dua",
-"start": 15.3125,
-"end": 15.775
+"start": 13.203875,
+"end": 13.602583
 },
 {
 "text": "naikkan",
-"start": 16.025,
-"end": 16.425
+"start": 13.818083,
+"end": 14.162916
 },
 {
 "text": "bulan",
-"start": 16.425,
-"end": 16.875
+"start": 14.162916,
+"end": 14.550832
 },
 {
 "text": "biar",
-"start": 17.15,
-"end": 17.3875
+"start": 14.787916,
+"end": 14.992666
 },
 {
 "text": "kelihatan",
-"start": 17.3875,
-"end": 17.825
+"start": 14.992666,
+"end": 15.369832
 },
 {
 "text": "dari",
-"start": 17.825,
-"end": 17.9625
+"start": 15.369833,
+"end": 15.488374
 },
 {
 "text": "Sabang",
-"start": 17.9625,
-"end": 18.325
+"start": 15.488375,
+"end": 15.800875
 },
 {
 "text": "sampai",
-"start": 18.325,
-"end": 18.6375
+"start": 15.800875,
+"end": 16.07025
 },
 {
 "text": "Merauke",
-"start": 18.6375,
-"end": 19.2875
+"start": 16.07025,
+"end": 16.630583
 },
 {
 "text": "Langkah",
-"start": 20.1375,
-"end": 20.4625
+"start": 17.359916,
+"end": 17.640082
 },
 {
 "text": "tiga",
-"start": 20.4625,
-"end": 21.0
+"start": 17.640083,
+"end": 18.103458
 },
 {
 "text": "sinari",
-"start": 21.275,
-"end": 21.6875
+"start": 18.3405,
+"end": 18.696083
 },
 {
 "text": "dua",
-"start": 21.6875,
-"end": 21.8375
+"start": 18.696125,
+"end": 18.825416
 },
 {
 "text": "ratus",
-"start": 21.8375,
-"end": 22.0875
+"start": 18.825416,
+"end": 19.040916
 },
 {
 "text": "delapan",
-"start": 22.0875,
-"end": 22.375
+"start": 19.040958,
+"end": 19.288791
 },
 {
 "text": "puluh",
-"start": 22.375,
-"end": 22.5625
+"start": 19.288791,
+"end": 19.450416
 },
 {
 "text": "juta",
-"start": 22.5625,
-"end": 22.7875
+"start": 19.450416,
+"end": 19.644374
 },
 {
 "text": "orang",
-"start": 22.7875,
-"end": 23.0375
+"start": 19.644416,
+"end": 19.859916
 },
 {
 "text": "sekaligus",
-"start": 23.0375,
-"end": 23.775
+"start": 19.859916,
+"end": 20.495707
 },
 {
 "text": "Satu",
-"start": 24.6125,
-"end": 24.9125
+"start": 21.221125,
+"end": 21.47975
 },
 {
 "text": "per",
-"start": 24.9125,
-"end": 25.025
+"start": 21.47975,
+"end": 21.576708
 },
 {
 "text": "satu",
-"start": 25.025,
-"end": 25.5875
+"start": 21.576708,
+"end": 22.061624
 },
 {
 "text": "semua",
-"start": 25.85,
-"end": 26.1625
+"start": 22.287916,
+"end": 22.557332
 },
 {
 "text": "orang",
-"start": 26.1625,
-"end": 26.4
+"start": 22.557333,
+"end": 22.762083
 },
 {
 "text": "mulai",
-"start": 26.4,
-"end": 26.625
+"start": 22.762083,
+"end": 22.956041
 },
 {
 "text": "tertidur",
-"start": 26.625,
-"end": 27.2875
+"start": 22.956041,
+"end": 23.527166
 },
 {
 "text": "Dalam",
-"start": 28.125,
-"end": 28.4375
+"start": 24.249125,
+"end": 24.518541
 },
 {
 "text": "mimpi",
-"start": 28.4375,
-"end": 28.9625
+"start": 24.518541,
+"end": 24.971124
 },
 {
 "text": "harga",
-"start": 29.2375,
-"end": 29.5625
+"start": 25.208208,
+"end": 25.488374
 },
 {
 "text": "beras",
-"start": 29.5625,
-"end": 29.8
+"start": 25.488375,
+"end": 25.693125
 },
 {
 "text": "turun",
-"start": 29.8,
-"end": 30.2875
+"start": 25.693125,
+"end": 26.113375
 },
 {
 "text": "gaji",
-"start": 30.5,
-"end": 30.8875
+"start": 26.296541,
+"end": 26.630582
 },
 {
 "text": "naik",
-"start": 30.8875,
-"end": 31.3375
+"start": 26.630625,
+"end": 27.018541
 },
 {
 "text": "Jalanan",
-"start": 32.175,
-"end": 32.625
+"start": 27.7405,
+"end": 28.128416
 },
 {
 "text": "nggak",
-"start": 32.625,
-"end": 32.7625
+"start": 28.128458,
+"end": 28.246999
 },
 {
 "text": "macet",
-"start": 32.7625,
-"end": 33.225
+"start": 28.247,
+"end": 28.645708
 },
 {
 "text": "dan",
-"start": 33.4875,
-"end": 33.725
+"start": 28.872,
+"end": 29.076708
 },
 {
 "text": "cicilan",
-"start": 33.725,
-"end": 34.1
+"start": 29.076708,
+"end": 29.399999
 },
 {
 "text": "lunas",
-"start": 34.1,
-"end": 34.3625
+"start": 29.4,
+"end": 29.626291
 },
 {
 "text": "sendiri",
-"start": 34.3625,
-"end": 34.9125
+"start": 29.626291,
+"end": 30.100416
 },
 {
 "text": "Semua",
-"start": 35.75,
-"end": 36.15
+"start": 30.825875,
+"end": 31.170708
 },
 {
 "text": "orang",
-"start": 36.15,
-"end": 36.4
+"start": 31.170708,
+"end": 31.386208
 },
 {
 "text": "tersenyum",
-"start": 36.4,
-"end": 37.1125
+"start": 31.386208,
+"end": 32.000416
 },
 {
 "text": "Derita",
-"start": 37.95,
-"end": 38.3375
+"start": 32.722416,
+"end": 33.056457
 },
 {
 "text": "rakyat",
-"start": 38.3375,
-"end": 38.8375
+"start": 33.056458,
+"end": 33.487499
 },
 {
 "text": "nol",
-"start": 39.05,
-"end": 39.625
+"start": 33.670708,
+"end": 34.166416
 },
 {
 "text": "Tapi",
-"start": 40.4625,
-"end": 40.8
+"start": 34.886625,
+"end": 35.177583
 },
 {
 "text": "tunggu",
-"start": 40.8,
-"end": 41.05
+"start": 35.177583,
+"end": 35.393083
 },
 {
 "text": "dulu",
-"start": 41.05,
-"end": 41.5125
+"start": 35.393125,
+"end": 35.791833
 },
 {
 "text": "Ada",
-"start": 42.35,
-"end": 42.65
+"start": 36.513791,
+"end": 36.772416
 },
 {
 "text": "masalah",
-"start": 42.65,
-"end": 43.0
+"start": 36.772416,
+"end": 37.074124
 },
 {
 "text": "kecil",
-"start": 43.0,
-"end": 43.55
+"start": 37.074125,
+"end": 37.54825
 },
 {
 "text": "Orang",
-"start": 44.4,
-"end": 44.625
+"start": 38.275875,
+"end": 38.469833
 },
 {
 "text": "tidur",
-"start": 44.625,
-"end": 44.8875
+"start": 38.469833,
+"end": 38.696124
 },
 {
 "text": "nggak",
-"start": 44.8875,
-"end": 45.025
+"start": 38.696125,
+"end": 38.814666
 },
 {
 "text": "bisa",
-"start": 45.025,
-"end": 45.2375
+"start": 38.814666,
+"end": 38.997832
 },
 {
 "text": "panen",
-"start": 45.2375,
-"end": 45.725
+"start": 38.997833,
+"end": 39.418083
 },
 {
 "text": "nggak",
-"start": 46.0,
-"end": 46.1875
+"start": 39.655166,
+"end": 39.816791
 },
 {
 "text": "bisa",
-"start": 46.1875,
-"end": 46.3875
+"start": 39.816791,
+"end": 39.989207
 },
 {
 "text": "masak",
-"start": 46.3875,
-"end": 46.8625
+"start": 39.989208,
+"end": 40.398708
 },
 {
 "text": "nggak",
-"start": 47.075,
-"end": 47.275
+"start": 40.581916,
+"end": 40.754291
 },
 {
 "text": "bisa",
-"start": 47.275,
-"end": 47.4875
+"start": 40.754291,
+"end": 40.937499
 },
 {
 "text": "kerja",
-"start": 47.4875,
-"end": 48.025
+"start": 40.9375,
+"end": 41.400875
 },
 {
 "text": "Sawah",
-"start": 48.8625,
-"end": 49.2125
+"start": 42.126291,
+"end": 42.427999
 },
 {
 "text": "kosong",
-"start": 49.2125,
-"end": 49.75
+"start": 42.428,
+"end": 42.891375
 },
 {
 "text": "dapur",
-"start": 50.0125,
-"end": 50.3375
+"start": 43.117666,
+"end": 43.397832
 },
 {
 "text": "dingin",
-"start": 50.3375,
-"end": 50.8375
+"start": 43.397833,
+"end": 43.828874
 },
 {
 "text": "perut",
-"start": 51.1,
-"end": 51.325
+"start": 44.055166,
+"end": 44.249124
 },
 {
 "text": "mulai",
-"start": 51.325,
-"end": 51.55
+"start": 44.249125,
+"end": 44.443083
 },
 {
 "text": "keroncongan",
-"start": 51.55,
-"end": 52.275
+"start": 44.443125,
+"end": 45.068125
 },
 {
 "text": "Ternyata",
-"start": 53.1125,
-"end": 53.5375
+"start": 45.790083,
+"end": 46.156458
 },
 {
 "text": "mimpi",
-"start": 53.5375,
-"end": 53.85
+"start": 46.156458,
+"end": 46.425874
 },
 {
 "text": "indah",
-"start": 53.85,
-"end": 54.1375
+"start": 46.425875,
+"end": 46.673708
 },
 {
 "text": "nggak",
-"start": 54.1375,
-"end": 54.275
+"start": 46.673708,
+"end": 46.792249
 },
 {
 "text": "bikin",
-"start": 54.275,
-"end": 54.5
+"start": 46.79225,
+"end": 46.986208
 },
 {
 "text": "kenyang",
-"start": 54.5,
-"end": 55.0
+"start": 46.986208,
+"end": 47.417249
 },
 {
 "text": "Jadi",
-"start": 55.8375,
-"end": 56.5
+"start": 48.140958,
+"end": 48.712083
 },
 {
 "text": "matikan",
-"start": 56.7875,
-"end": 57.2375
+"start": 48.959916,
+"end": 49.347832
 },
 {
 "text": "bulannya",
-"start": 57.2375,
-"end": 57.875
+"start": 49.347833,
+"end": 49.897416
 },
 {
 "text": "Bangun",
-"start": 58.7125,
-"end": 59.4375
+"start": 50.621125,
+"end": 51.246125
 },
 {
 "text": "Derita",
-"start": 60.275,
-"end": 60.625
+"start": 51.964666,
+"end": 52.266374
 },
 {
 "text": "nggak",
-"start": 60.625,
-"end": 60.7625
+"start": 52.266375,
+"end": 52.384916
 },
 {
 "text": "hilang",
-"start": 60.7625,
-"end": 61.025
+"start": 52.384916,
+"end": 52.611207
 },
 {
 "text": "dengan",
-"start": 61.025,
-"end": 61.25
+"start": 52.611208,
+"end": 52.805166
 },
 {
 "text": "tidur",
-"start": 61.25,
-"end": 61.7625
+"start": 52.805166,
+"end": 53.246957
 },
 {
 "text": "tapi",
-"start": 62.025,
-"end": 62.3
+"start": 53.473291,
+"end": 53.710332
 },
 {
 "text": "dengan",
-"start": 62.3,
-"end": 62.525
+"start": 53.710333,
+"end": 53.904291
 },
 {
 "text": "kerja",
-"start": 62.525,
-"end": 62.8
+"start": 53.904291,
+"end": 54.141374
 },
 {
 "text": "bareng",
-"start": 62.8,
-"end": 63.3125
+"start": 54.141375,
+"end": 54.583166
 },
 {
 "text": "Kamu",
-"start": 64.15,
-"end": 64.4
+"start": 55.305166,
+"end": 55.520666
 },
 {
 "text": "pilih",
-"start": 64.4,
-"end": 64.6125
+"start": 55.520708,
+"end": 55.703874
 },
 {
 "text": "mana",
-"start": 64.6125,
-"end": 65.0875
+"start": 55.703875,
+"end": 56.113375
 },
 {
 "text": "bangun",
-"start": 65.35,
-"end": 65.7
+"start": 56.339666,
+"end": 56.641374
 },
 {
 "text": "atau",
-"start": 65.7,
-"end": 65.875
+"start": 56.641375,
+"end": 56.79225
 },
 {
 "text": "tidur",
-"start": 65.875,
-"end": 66.375
+"start": 56.79225,
+"end": 57.223291
 },
 {
 "text": "Tulis",
-"start": 67.2125,
-"end": 67.625
+"start": 57.948708,
+"end": 58.304291
 },
 {
 "text": "di",
-"start": 67.625,
-"end": 67.7125
+"start": 58.304291,
+"end": 58.379707
 },
 {
 "text": "komentar",
-"start": 67.7125,
-"end": 68.375
+"start": 58.37975,
+"end": 58.950875
 }
 ]

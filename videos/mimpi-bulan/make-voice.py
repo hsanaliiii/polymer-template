@@ -1,9 +1,9 @@
-# Membuat suara Ardi (id-ID-ArdiNeural) dengan timing per kata.  pip install edge-tts;  python3 make-voice.py naskah-voice.txt
+# Membuat suara Ardi (id-ID-ArdiNeural) dengan timing per kata.  pip install edge-tts;  RATE=+16% python3 make-voice.py naskah-voice.txt
 # Menulis ardi-long.mp3 dan ardi-words.json di folder ini. Di container cloud: set SSL_CERT_FILE ke CA proxy.
 import asyncio, json, os, sys, edge_tts
 lines = [l.strip() for l in open(sys.argv[1], encoding='utf-8') if l.strip()]
 async def main():
-    c = edge_tts.Communicate(' '.join(lines), 'id-ID-ArdiNeural', boundary='WordBoundary', proxy=os.environ.get('HTTPS_PROXY'))
+    c = edge_tts.Communicate(' '.join(lines), 'id-ID-ArdiNeural', rate=os.environ.get('RATE', '+0%'), boundary='WordBoundary', proxy=os.environ.get('HTTPS_PROXY'))
     words = []
     with open('ardi-long.mp3', 'wb') as f:
         async for ch in c.stream():
