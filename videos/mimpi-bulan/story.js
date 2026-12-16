@@ -76,6 +76,25 @@
   const BX = [[0, 0.5], [0, 1.2], [1, 0.6], [1, 1.6], [2, 0.4], [2, 0.9], [3, 0.7], [3, 1.4], [4, 1.0], [4, 1.6], [4, 2.2], [5, 0.5], [5, 1.0], [6, 0.4], [6, 1.4], [6, 2.2]];   // [scene, at] of every box, for the blip as it locks
   const at = (i, a) => a;
 
+  /** caption card that grows with the spoken words. Same line layout as RS.caption, which then draws the words on top */
+  const CAP = { font: S, style: 'italic', size: 46, weight: 700, y: 1000, color: C.ink, hi: C.red, maxw: 600 }, BOXC = { px: 24, py: 12, sw: 2, grow: 0.1, lead: 0.1 };
+  const growBox = (g, k, o) => {
+    const ws = k.words; if (!ws.length || k.t < ws[0].start - BOXC.lead) return; let size = o.size; while (size >= 34 && !RS.fits(g, k, { ...o, size })) size *= 0.94;
+    g.save(); g.font = `${o.style} ${o.weight} ${size}px ${o.font}`; const sp = size * 0.27, lh = size * 1.18, maxw = o.maxw, lines = [[]]; let w = 0;
+    for (const c of ws) { const m = g.measureText(c.word).width; if (w + m > maxw && lines[lines.length - 1].length) { lines.push([]); w = 0; } lines[lines.length - 1].push({ s: c.word, m, c }); w += m + sp; }
+    if (lines.length === 2) { const all = lines.flat(), wide = (l) => l.reduce((n, q) => n + q.m + sp, -sp); let best = 1e9; for (let i = 1; i < all.length; i++) { const a = wide(all.slice(0, i)), b = wide(all.slice(i)), cost = Math.max(a, b) + (a > maxw || b > maxw ? 1e6 : 0) + (all[i].c.key && all[i - 1].c.key ? 400 : 0) + (/[.,?]$/.test(all[i - 1].s) ? -60 : 0); if (cost < best) { best = cost; lines[0] = all.slice(0, i); lines[1] = all.slice(i); } } }
+    const top = o.y - ((lines.length - 1) * lh) / 2, { px, py } = BOXC, rects = [];
+    lines.forEach((l, li) => { const lw = l.reduce((n, q) => n + q.m + sp, -sp), X0 = 360 - lw / 2; let end = X0, X = X0;
+      for (const q of l) { const f = clamp((k.t - q.c.start + BOXC.lead) / BOXC.grow); if (f > 0) end = X + q.m * RS.E.out3(f); X += q.m + sp; }
+      if (end > X0) rects.push([X0 - px, top + li * lh - lh / 2 - py + (li ? 0 : 0), end - X0 + px * 2, lh + py * 2 - (li < lines.length - 1 ? py * 2 - 6 : 0) + (li ? 0 : 0)]); });
+    if (!rects.length) { g.restore(); return; }
+    rects.forEach((r, i) => { if (i) { r[1] -= py - 6; r[3] += py - 6; } });   // line 2 meets line 1, so the two read as one card
+    g.save(); SH(g); g.fillStyle = C.cream; for (const r of rects) g.fillRect(...r); g.restore();
+    g.strokeStyle = C.ink; g.lineWidth = BOXC.sw; for (const r of rects) g.strokeRect(...r);
+    g.fillStyle = C.cream; for (const r of rects) g.fillRect(r[0] + 1.5, r[1] + 1.5, r[2] - 3, r[3] - 3);   // hide the seam where the two lines overlap
+    g.restore();
+  };
+
   RS.define({
     open: 0.3,
     scenes: [
@@ -114,7 +133,7 @@
         box(g, k, at(6, 0.4), 590, 300, 170, 170, `bulan.aktif ${off > 0.5 ? 'false' : 'true'}`, 'bottom'); box(g, k, at(6, 1.4), 360, 660, 620, 220, `kerja.bareng ${Math.round(up * 5)}/5`); box(g, k, at(6, 2.2), 360, 870, 640, 130, `panen ${f2(grow)}`, 'top'); },
     ],
     transition: 'page', transDur: 0.5,
-    caption: { font: S, style: 'italic', size: 46, weight: 700, y: 1000, color: C.ink, hi: C.red, box: { fill: C.cream, r: 0, px: 24, py: 12, stroke: C.ink, sw: 2, shadow: 'rgba(40,24,10,.45)', dy: 7, dx: 5, blur: 6 }, maxw: 600 },
+    caption: (g, k) => { growBox(g, k, CAP); RS.caption(g, k, CAP); },
     sound: { music: 'lofi', bpm: 92, ui: 'snap', cut: 'swish', bed: 0.22,
       extra: [...BX.map(([i, a]) => ({ t: STORY.beats[i].t + a, k: 'blip', f: 1320, dur: 0.05, vol: 0.16 })),
         { t: STORY.beats[2].t + 1.75, k: 'chime', notes: [72, 76, 79], vol: 0.3 }, { t: STORY.beats[4].t + 0.3, k: 'sparkle', vol: 0.3 },
