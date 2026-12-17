@@ -3,6 +3,7 @@
 **Format:** 16:9 (1920×1080) · Annotated collage (kertas vintage, kotak anotasi bergaya object detector, label parameter animasi) · VO Ardi (-8%) · BGM + SFX · target ±7:00
 **Karakter:** Argus = **gambar kiriman pengguna** (5 pose, ditempel apa adanya, diberi outline stiker). Rafaela = malaikat kertas orisinal tanpa wajah (sayap putih, aura emas), karena tidak ada gambar referensi. Kalau ada gambar Rafaela, kirim saja dan akan saya tempel juga.
 **Label lore di layar:** `LORE` (profil hero / Mastery Code), `VERSI BARU` (lore revamp, Biara Cahaya), `KATA SUMBER` (hanya muncul di sumber penggemar), `TAFSIR` (interpretasi video ini).
+**Catatan:** 58 baris VO menjadi 59 scene, karena baris "Sayapnya menggelap. Cahayanya padam." dipecah dua.
 **Transisi:** fade senyap 0,3 dtk antar-scene. Tidak ada swish atau snap berulang. SFX hanya untuk aksen (stempel, sayap, pedang, retak).
 **Prompt gambar dan video:** ditulis generik dan orisinal, tanpa nama atau desain resmi, supaya aman dipakai di generator AI. Di video ini sendiri, visual Argus memakai gambar dari pengguna.
 
@@ -30,8 +31,8 @@
   | Bab 3–4 | Epic gelap |
   | Bab 5 | Pulse berat |
   | Bab 6 | Lofi tipis |
-- **Hening dramatis:** musik berhenti di s4 ("Malaikat Kegelapan"), s32 ("padam"), s41 (Rafaela "melukaimu"), dan s57 sampai akhir pertanyaan.
-- **SFX aksen:** kepak sayap (s1–s3, s31), stempel kertas (label LORE/TAFSIR), dentang pedang (s23), retak kaca (s24, s32), bisikan rendah/drone (s19–s21), dengung jantung (s44–s46), lonceng tipis (s56).
+- **Hening dramatis:** musik berhenti di s4 ("Malaikat Kegelapan"), s32 ("padam"), s40 (Rafaela "melukaimu"), dan s57 sampai akhir pertanyaan.
+- **SFX aksen:** kepak sayap (s1–s3, s31), stempel kertas (label LORE/TAFSIR), dentang pedang (s23), retak kaca (s24, s32), bisikan rendah/drone (s19–s21), dengung jantung (s44), lonceng tipis (s56).
 
 ---
 
