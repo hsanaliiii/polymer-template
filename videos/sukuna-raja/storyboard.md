@@ -3,9 +3,10 @@
 **Judul utama:** Sukuna: Raja Tanpa Belas Kasih
 **Alternatif:** "Kalau Raja Kutukan Punya Jabatan" · "Raja yang Tidak Mau Mendengar" · "Siapa yang Mengendalikan Sang Raja?" · "Kekuasaan Tanpa Kritik"
 
-**Visual tokoh:** Sukuna TIDAK digambar ulang (tanpa tato/garis wajah, tanpa empat lengan, tanpa wajah kedua, tanpa kostum).
-Ia hadir sebagai **"raja bayangan"**: siluet hitam tanpa wajah di singgasana kertas, mahkota kertas merah, bayangan panjang di lantai.
-Jari terkutuk hanya muncul sebagai **20 kotak segel bernomor** (kotak arsip dengan label), bukan jari yang digambar.
+**Visual tokoh (revisi):** Sukuna memakai **gambar kiriman pengguna** (`assets/sukuna-sheet-user.png`, lima pose), dipotong per pose dan
+ditempel apa adanya sebagai stiker kolase: pose duduk di singgasana (pembuka, bab 2–3, penutup), pose teknik kutukan (bab 1), pose tertawa
+(bab 4), pose bosan (bab 5), plus close-up wajah dari gambar yang sama (bab 1, 3, 5, penutup). Desain tokoh tidak digambar ulang dengan kode.
+Jari terkutuk hanya muncul sebagai **20 kotak segel bernomor**.
 Pejabat dan rakyat selalu figur kertas tanpa wajah; tidak ada tokoh politik nyata yang digambar atau disebut.
 Label di layar membedakan **LORE** (fakta cerita) dan **TAFSIR** (interpretasi video ini). Stempel "FAN-MADE" di pembuka.
 

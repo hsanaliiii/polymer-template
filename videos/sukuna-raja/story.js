@@ -272,8 +272,18 @@
   const door = (g, x, y, w, h, open = 0.3) => { RS.rr(g, x - w / 2 - 10, y - h - 10, w + 20, h + 10, 4, '#5a3b26'); g.fillStyle = '#1e1712'; g.fillRect(x - w / 2, y - h, w, h); const dw = w * (1 - open); const p = RS.poly([[x - w / 2, y], [x - w / 2, y - h], [x - w / 2 + dw, y - h + 10], [x - w / 2 + dw, y - 6]]); cut(g, p, '#7a5434', [x - w / 2, x - w / 2 + dw, y - h, y], 9); };
 
   // ===== helper khusus video Sukuna (semua orisinal) ==============================================================================
-  // Sukuna TIDAK digambar: ia hadir sebagai "raja bayangan" = siluet hitam tanpa wajah di singgasana kertas, dengan mahkota kertas merah polos.
-  // Tanpa tato, tanpa garis wajah, tanpa empat lengan, tanpa wajah kedua, tanpa kostum. Jari terkutuk hanya kotak segel bernomor.
+  // Sosok Sukuna memakai GAMBAR KIRIMAN PENGGUNA (assets/sukuna-sheet-user.png), dipotong per pose dan ditempel apa adanya sebagai stiker kolase.
+  // Tidak ada desain tokoh yang digambar ulang dengan kode. Jari terkutuk hanya kotak segel bernomor.
+  const IMG = (n) => { const im = window.SUK && window.SUK[n]; return im && im.complete && im.naturalWidth ? im : null; };
+  /** tempel pose kiriman pengguna: kaki di (x, y), tinggi h */
+  const fig = (g, n, x, y, h, { a = 1, t = 0, flip = 0 } = {}) => { const im = IMG(n); if (!im || a <= 0 || h < 2) return; const w = (h * im.naturalWidth) / im.naturalHeight;
+    g.save(); g.globalAlpha *= clamp(a); g.translate(x, y); g.rotate(Math.sin(t * 0.9) * 0.01); if (flip) g.scale(-1, 1); SH(g, 0.45); g.drawImage(im, -w / 2, -h, w, h); g.restore(); };
+  /** cetakan foto close-up (wajah dari gambar pengguna) dengan bingkai kertas dan selotip */
+  const portrait = (g, n, x, y, size, q = 1, { rot = -0.03, red = 0 } = {}) => { const im = IMG(n); if (!im || q <= 0) return; g.save(); g.globalAlpha *= clamp(q * 2); g.translate(x, y); g.rotate(rot); const z = lerp(0.8, 1, RS.E.out3(clamp(q))); g.scale(z, z);
+    card(g, 0, 0, size + 28, size + 28, C.cream); g.drawImage(im, -size / 2, -size / 2, size, size);
+    if (red) { g.globalCompositeOperation = 'multiply'; g.fillStyle = `rgba(200,60,50,${0.35 * red})`; g.fillRect(-size / 2, -size / 2, size, size); g.globalCompositeOperation = 'source-over'; }
+    g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(-size / 2, -size / 2, size, size);
+    for (const d of [-1, 1]) { g.save(); g.translate(d * size * 0.36, -size / 2 - 8); g.rotate(d * 0.3); g.fillStyle = 'rgba(232,220,180,.85)'; g.fillRect(-34, -11, 68, 22); g.restore(); } g.restore(); };
   const FLOOR = 560;
   const dark = (g, seed, a = 0.45, r = 0.06) => { sky(g, seed); night(g, a); if (r) redworld(g, r); };
   /** aula gelap: pilar kertas di kiri-kanan, lantai batu dengan garis perspektif */
@@ -283,17 +293,18 @@
     for (const x of [70, 230, 1050, 1210]) { const p = RS.poly([[x - 34, FLOOR], [x - 34, 40], [x + 34, 40], [x + 34, FLOOR]]); cut(g, p, '#6b5a4c', [x - 34, x + 34, 40, FLOOR], 8); RS.rr(g, x - 46, 26, 92, 24, 3, '#7d6a58'); RS.rr(g, x - 46, FLOOR - 16, 92, 18, 3, '#7d6a58'); }
     g.restore(); };
   /** singgasana kertas + raja bayangan tanpa wajah + mahkota kertas merah */
-  const throne = (g, x, y, s, { king = 1, crownOn = 1, glow = 0, shadow = 1 } = {}) => {
+  const throne = (g, x, y, s, { king = 1, crownOn = 1, glow = 0, shadow = 1, who = 'pose5' } = {}) => { const useImg = who && IMG(who);
     if (shadow) { g.save(); g.globalAlpha *= 0.45 * shadow; g.fillStyle = '#0d0a0c'; g.beginPath(); g.ellipse(x, y + 0.08 * s, 1.6 * s, 0.14 * s, 0, 0, 7); g.fill(); g.restore(); }
     const back = RS.poly([[x - 0.75 * s, y], [x - 0.7 * s, y - 2.3 * s], [x - 0.45 * s, y - 2.7 * s], [x - 0.25 * s, y - 2.35 * s], [x, y - 2.95 * s], [x + 0.25 * s, y - 2.35 * s], [x + 0.45 * s, y - 2.7 * s], [x + 0.7 * s, y - 2.3 * s], [x + 0.75 * s, y]]);
     cut(g, back, '#6e2320', [x - 0.75 * s, x + 0.75 * s, y - 2.95 * s, y], 8);
     if (glow > 0) { g.save(); g.globalAlpha *= glow; const gr = g.createRadialGradient(x, y - 1.6 * s, 10, x, y - 1.6 * s, 1.6 * s); gr.addColorStop(0, 'rgba(220,60,40,.5)'); gr.addColorStop(1, 'rgba(220,60,40,0)'); g.fillStyle = gr; g.fillRect(x - 2 * s, y - 3.4 * s, 4 * s, 3.4 * s); g.restore(); }
-    if (king > 0) { g.save(); g.globalAlpha *= clamp(king); g.fillStyle = '#141016';
+    if (king > 0 && !useImg) { g.save(); g.globalAlpha *= clamp(king); g.fillStyle = '#141016';
       g.beginPath(); g.moveTo(x - 0.5 * s, y - 0.75 * s); g.quadraticCurveTo(x - 0.52 * s, y - 1.55 * s, x - 0.18 * s, y - 1.62 * s); g.lineTo(x + 0.18 * s, y - 1.62 * s); g.quadraticCurveTo(x + 0.52 * s, y - 1.55 * s, x + 0.5 * s, y - 0.75 * s); g.closePath(); g.fill();
       g.beginPath(); g.ellipse(x, y - 1.9 * s, 0.22 * s, 0.27 * s, 0, 0, 7); g.fill(); g.fillRect(x - 0.32 * s, y - 0.8 * s, 0.22 * s, 0.8 * s); g.fillRect(x + 0.1 * s, y - 0.8 * s, 0.22 * s, 0.8 * s); g.restore(); }
     const seat = RS.poly([[x - 0.85 * s, y - 0.75 * s], [x + 0.85 * s, y - 0.75 * s], [x + 0.8 * s, y - 0.55 * s], [x - 0.8 * s, y - 0.55 * s]]); cut(g, seat, C.ochre, [x - 0.8 * s, x + 0.8 * s, y - 0.75 * s, y - 0.55 * s], 6);
     for (const d of [-1, 1]) { const arm = RS.poly([[x + d * 0.62 * s, y - 0.55 * s], [x + d * 0.62 * s, y - 1.15 * s], [x + d * 0.92 * s, y - 1.15 * s], [x + d * 0.92 * s, y - 0.55 * s]]); cut(g, arm, '#5a1c1a', [x + 0.6 * s, x + 0.92 * s, y - 1.15 * s, y], 6); }
-    if (crownOn > 0) { g.save(); g.globalAlpha *= clamp(crownOn); crown(g, x, y - 2.12 * s, 0.24 * s, C.red); g.restore(); } };
+    if (useImg) fig(g, who, x, y + 0.02 * s, 2.0 * s, { a: king });
+    else if (crownOn > 0) { g.save(); g.globalAlpha *= clamp(crownOn); crown(g, x, y - 2.12 * s, 0.24 * s, C.red); g.restore(); } };
   /** figur kertas tanpa wajah yang bisa menunduk (bow 0 = tegak, 1 = menunduk dalam, 1.6 = rebah) */
   const bower = (g, x, y, s, bow = 0.6, col = C.teal, dir = 1) => { g.save(); g.translate(x, y); g.fillStyle = C.ink; g.fillRect(-0.18 * s, -0.6 * s, 0.12 * s, 0.6 * s); g.fillRect(0.06 * s, -0.6 * s, 0.12 * s, 0.6 * s);
     g.translate(0, -0.6 * s); g.rotate(bow * 0.9 * dir); const torso = RS.poly([[-0.32 * s, 0], [0.32 * s, 0], [0.24 * s, -0.85 * s], [-0.24 * s, -0.85 * s]]); cut(g, torso, col, [-0.3 * s, 0.3 * s, -0.85 * s, 0], s * 0.12);
@@ -329,7 +340,7 @@
     g.save(); g.translate(x, y); g.rotate(ang); const n = RS.poly([[0, -r * 0.72], [r * 0.1, 0], [0, r * 0.72], [-r * 0.1, 0]]); g.fillStyle = C.red; g.fill(n); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke(n); g.restore(); disc(g, x, y, 7, C.ink); };
   const sand = (g, y, t = 0) => { const p = new Path2D(); p.moveTo(0, H); p.lineTo(0, y); for (let x = 0; x <= W; x += 40) p.lineTo(x, y + Math.sin(x * 0.02 + t) * 8); p.lineTo(W, H); p.closePath(); cut(g, p, '#d6b77e', [0, W, y, H], 10); };
   /** lingkaran kekuasaan: cincin merah di lantai dengan beberapa kursi */
-  const circleRoom = (g, x, y) => { g.save(); g.strokeStyle = C.red; g.lineWidth = 5; g.setLineDash([16, 10]); g.beginPath(); g.ellipse(x, y, 230, 64, 0, 0, 7); g.stroke(); g.restore(); [-120, -40, 40, 120].forEach((d, i) => chair(g, x + d, y + 10, 52, '', [C.red, C.navy, C.navy, C.navy][i])); crown(g, x - 120, y + 10 - 52 * 1.5 - 4, 16, C.red); };
+  const circleRoom = (g, x, y) => { g.save(); g.strokeStyle = C.red; g.lineWidth = 5; g.setLineDash([16, 10]); g.beginPath(); g.ellipse(x, y, 230, 64, 0, 0, 7); g.stroke(); g.restore(); [-40, 40, 120].forEach((d) => chair(g, x + d, y + 10, 52, '', C.navy)); chair(g, x - 120, y + 10, 52, '', C.red); fig(g, 'pose5', x - 120, y + 12, 120); };
   /** kaisar tanpa jubah (dongeng H.C. Andersen, domain publik) */
   const emperor = (g, k, child) => { dark(g, 11, 0.35, 0); hall(g, 0.6); g.save(); g.globalAlpha *= 0.45; bower(g, CX, FLOOR, 95, 0, '#e9dfc8'); g.restore(); crown(g, CX, FLOOR - 0.6 * 95 - 1.08 * 95 - 0.18 * 95, 26, C.red);
     annot(g, CX, FLOOR - 90, 110, 180, 'jubah: ???', child ? 1 : on(k, 'pakaian'));
@@ -338,9 +349,9 @@
     else { person(g, 1120, FLOOR, 26, { col: C.ochre, arms: 1, face: false }); bubble(g, 1000, 300, 330, 90, 'Ia tidak berjubah!', on(k, 'anak'), { size: 28 }); tag(g, 'jujur', 1120, 450, on(k, 'jujur'), { size: 34, fill: C.teal, color: C.cream }); } };
 
   const COVER = new URLSearchParams(location.search).has('cover');
-  const drawCover = (g) => { dark(g, 7, 0.5, 0.12); hall(g); throne(g, 900, FLOOR, 120, { glow: 0.7 }); bows(g, 620, 700, FLOOR, 2, 62, 0.8, 3, 900); bows(g, 1100, 1180, FLOOR, 2, 62, 0.8, 4, 900);
+  const drawCover = (g) => { dark(g, 7, 0.5, 0.12); hall(g); throne(g, 920, FLOOR, 150, { who: null, king: 0, crownOn: 0, glow: 0.8 }); fig(g, 'pose1', 920, FLOOR + 6, 470); bows(g, 640, 710, FLOOR, 2, 62, 0.8, 3, 920); bows(g, 1130, 1200, FLOOR, 2, 62, 0.8, 4, 920);
     g.save(); SH(g, 0.5); text(g, 'SUKUNA', 330, 200, { font: S, weight: 700, size: 120, align: 'center', color: C.red, ls: 12 }); g.restore();
-    tag(g, 'Raja Tanpa Belas Kasih', 330, 300, 1, { size: 46, rot: -0.02 }); stamp(g, 'FAN-MADE', 330, 420, 1, -0.12, 40); annot(g, 900, FLOOR - 1.9 * 120, 130, 140, 'raja bayangan', 1); };
+    tag(g, 'Raja Tanpa Belas Kasih', 330, 300, 1, { size: 46, rot: -0.02 }); stamp(g, 'FAN-MADE', 330, 420, 1, -0.12, 40); };
 
   const SC = {
     // PEMBUKA
@@ -353,21 +364,21 @@
     s4: (g, k) => { dark(g, 5, 0.62); hall(g); throne(g, CX, FLOOR, 100); bows(g, 150, 470, FLOOR, 4, 58, 0.8, 2); bows(g, 810, 1130, FLOOR, 4, 58, 0.8, 3);
       [[300, 'bertanya'], [980, 'membantah']].forEach(([x, w]) => { bubble(g, x, 230, 170, 80, '...', on(k, w), { size: 36 }); cross(g, x, 225, 46, on(k, w, 0.6, -0.4)); }); big(g, 'sunyi', CX, 120, 70, on(k, 'sunyi'), C.cream, { style: 'italic' }); },
     s5: (g, k) => { dark(g, 6, 0.42, 0.12); hall(g); throne(g, CX, FLOOR, 115, { glow: on(k, 'Sukuna', 1.5) }); tag(g, 'Jujutsu Kaisen · fiksi', 330, 150, on(k, 'Jujutsu'), { size: 32 });
-      tag(g, 'Ryomen Sukuna', 960, 150, on(k, 'Ryomen'), { size: 44, fill: C.red, color: C.cream }); annot(g, CX, FLOOR - 1.9 * 115, 130, 140, 'raja bayangan', on(k, 'Sukuna', 0.5, -0.3)); },
+      tag(g, 'Ryomen Sukuna', 960, 150, on(k, 'Ryomen'), { size: 44, fill: C.red, color: C.cream }); portrait(g, 'face1', 1000, 370, 190, on(k, 'Sukuna', 0.6), { rot: 0.04 }); annot(g, 1000, 370, 210, 210, 'Raja Kutukan', on(k, 'Sukuna', 0.5, -0.4)); },
     s6: (g, k) => { dark(g, 7, 0.35); mirror(g, 860, 320, 300, 400, 0, () => { sky(g, 2); night(g, 0.4); throne(g, 860, 470, 62, { shadow: 0 }); }); stamp(g, 'FAN-MADE', 340, 160, on(k, 'komentar'), -0.15, 50);
       tag(g, 'cermin', 340, 320, on(k, 'cermin'), { size: 40, fill: C.teal, color: C.cream }); check(g, 460, 320, 26, on(k, 'cermin', 0.6, -0.3)); tag(g, 'idola', 340, 440, on(k, 'idola'), { size: 40 }); cross(g, 340, 440, 60, on(k, 'idola', 0.6, -0.4)); },
     // BAB 1 — KEKUASAAN MUTLAK [LORE]
     s7: (g, k) => { dark(g, 8, 0.3, 0.04); scroll(g, CX, 290, 620, 300, on(k, 'Menurut', 1.5), 0, 'ERA HEIAN'); tag(g, '± 1000 tahun lalu', CX, 330, on(k, 'seribu'), { size: 40, fill: C.ochre }); tag(g, 'penyihir', CX, 400, on(k, 'penyihir'), { size: 30 }); stamp(g, 'LORE', 1080, 120, on(k, 'Menurut'), -0.15, 46); },
-    s8: (g, k) => { dark(g, 9, 0.45); hall(g, 0.7); crown(g, CX, 250, 70 * on(k, 'Raja', 0.8) + 0.01, C.red); tag(g, 'Raja Kutukan', CX, 310, on(k, 'Raja'), { size: 46, fill: C.navy, color: C.cream });
-      [330, 430, 530, 750, 850, 950].forEach((x, i) => bower(g, x, FLOOR, 52, lerp(0.05, 1.6, on(k, 'mengalahkannya', 1.4, 0.1 - i * 0.12)), COLS[i], i < 3 ? -1 : 1)); tag(g, 'penyihir masa itu', CX, 430, on(k, 'penyihir'), { size: 30 }); stamp(g, 'LORE', 1080, 120, 1, -0.15, 40); },
+    s8: (g, k) => { dark(g, 9, 0.45); hall(g, 0.7); fig(g, 'pose4', CX, FLOOR + 4, 360, { a: on(k, 'Ia', 0.8), t: k.t }); tag(g, 'Raja Kutukan', 1000, 120, on(k, 'Raja'), { size: 46, fill: C.navy, color: C.cream });
+      [330, 430, 530, 750, 850, 950].forEach((x, i) => bower(g, x, FLOOR, 52, lerp(0.05, 1.6, on(k, 'mengalahkannya', 1.4, 0.1 - i * 0.12)), COLS[i], i < 3 ? -1 : 1)); tag(g, 'penyihir masa itu', 320, 120, on(k, 'penyihir'), { size: 30 }); stamp(g, 'LORE', 1130, 210, 1, -0.15, 34); },
     s9: (g, k) => { dark(g, 10, 0.4); seals(g, CX, 300, on(k, 'dua', 2.5), 62); tag(g, '20 benda terkutuk', CX, 90, on(k, 'jarinya'), { size: 36 }); stamp(g, 'TIDAK BISA DIHANCURKAN', CX, 500, on(k, 'dihancurkan'), -0.05, 36); stamp(g, 'LORE', 1080, 120, 1, -0.15, 40); },
     s10: (g, k) => { dark(g, 11, 0.32); hall(g, 0.7); seals(g, 330, 300, 1, 30); tag(g, 'masa kini', 330, 170, on(k, 'masa'), { size: 36 }); arrow(g, 440, 320, 690, 400, on(k, 'bangkit', 1), C.red);
       shadowMan(g, 780, FLOOR, 85, 1); annot(g, 780, FLOOR - 95, 120, 210, 'wadah: Yuji Itadori', on(k, 'Itadori')); tag(g, 'remaja', 780, 200, on(k, 'remaja'), { size: 30 }); },
-    s11: (g, k) => { dark(g, 0, 0.35); eye(g, 870, 310, 120, on(k, 'cara', 1)); tag(g, 'kekuatan', 340, 230, on(k, 'kekuatannya'), { size: 38 }); tag(g, 'cara memandang dunia', 340, 380, on(k, 'memandang'), { size: 38, fill: C.red, color: C.cream }); arrow(g, 340, 270, 340, 340, on(k, 'Tapi', 0.6), C.ink); },
+    s11: (g, k) => { dark(g, 0, 0.35); portrait(g, 'face2', 880, 300, 280, on(k, 'menakutkan', 1), { rot: 0.03 }); annot(g, 880, 300, 300, 300, 'tatapan', on(k, 'cara')); tag(g, 'kekuatan', 340, 230, on(k, 'kekuatannya'), { size: 38 }); tag(g, 'cara memandang dunia', 340, 380, on(k, 'memandang'), { size: 38, fill: C.red, color: C.cream }); arrow(g, 340, 270, 340, 340, on(k, 'Tapi', 0.6), C.ink); },
     s12: (g, k) => { dark(g, 1, 0.3); compass(g, 560, 320, 170, lerp(2.3, 0, on(k, 'kehendak', 1.5)) + Math.sin(k.t * 3) * 0.03); tag(g, 'AKU', 560, 110, on(k, 'kehendak', 0.4, -0.6), { size: 36, fill: C.red, color: C.cream });
       tag(g, 'aturan', 330, 320, 0.6, { size: 26 }); tag(g, 'orang lain', 560, 525, 0.6, { size: 26 }); tag(g, 'kehendak sendiri', 1000, 230, on(k, 'kehendak'), { size: 36 }); tag(g, 'kesenangan', 1000, 360, on(k, 'kesenangannya'), { size: 36, fill: C.ochre }); },
     s13: (g, k) => { dark(g, 2, 0.35); scales(g, 560, FLOOR, 150, lerp(0, 0.7, on(k, 'kuat', 1)), 'kuat', 'lemah'); qmark(g, 1010, 250, 120, on(k, 'bertanya', 0.6)); cross(g, 1010, 250, 70, on(k, 'bertanya', 0.6, -0.4)); tag(g, 'berbuat sesukanya', 330, 130, on(k, 'sesukanya'), { size: 32 }); },
-    s14: (g, k) => { dark(g, 3, 0.35); hall(g, 0.6); [[330, 'alat'], [640, 'hiburan'], [950, 'penghalang']].forEach(([x, w], i) => { bower(g, x, FLOOR, 58, 0.4, COLS[i + 1]); annot(g, x, FLOOR - 75, 110, 150, 'orang lain', on(k, 'Orang')); tag(g, w, x, 290, on(k, w), { size: 38, fill: i === 2 ? C.red : C.cream, color: i === 2 ? C.cream : C.ink }); }); },
+    s14: (g, k) => { dark(g, 3, 0.35); hall(g, 0.6); fig(g, 'pose1', 640, FLOOR + 4, 360, { t: k.t }); [[220, 'alat'], [420, 'hiburan'], [1060, 'penghalang']].forEach(([x, w], i) => { bower(g, x, FLOOR, 58, 0.4, COLS[i + 1]); annot(g, x, FLOOR - 75, 110, 150, 'orang lain', on(k, 'Orang')); tag(g, w, x, 330, on(k, w), { size: 38, fill: i === 2 ? C.red : C.cream, color: i === 2 ? C.cream : C.ink }); }); },
     s15: (g, k) => { dark(g, 4, 0.4); doc(g, 400, 310, 260, 300, 'ATURAN', on(k, 'aturan', 1), { rot: lerp(-0.05, -0.45, on(k, 'merasa', 1.2)), n: 5 }); tag(g, 'tidak tunduk', 400, 100, on(k, 'tunduk'), { size: 34 });
       arrow(g, 560, 360, 830, 450, on(k, 'lemah', 1), C.red); bows(g, 880, 1120, FLOOR, 3, 50, 0.7, 4, 0); tag(g, 'untuk yang lemah', 1000, 280, on(k, 'lemah'), { size: 34, fill: C.red, color: C.cream }); },
     s16: (g, k) => { dark(g, 5, 0.3, 0); stamp(g, 'LORE', 380, 330, on(k, 'lore'), -0.15, 80); arrow(g, 560, 330, 720, 330, on(k, 'Mulai', 1), C.ink, 6); stamp(g, 'TAFSIR', 900, 330, on(k, 'tafsir'), 0.12, 80); },
@@ -388,7 +399,7 @@
     s25: (g, k) => { dark(g, 2, 0.3, 0); [[290, 150, 170, C.teal, 'KANTOR', 'kantor'], [640, 180, 210, C.ochre, 'ORGANISASI', 'lembaga'], [990, 200, 240, C.navy, 'NEGARA', 'negara']].forEach(([x, w, h, c, l, wd]) => { const q = on(k, wd, 0.6); if (q <= 0) return; g.save(); g.globalAlpha *= q; building(g, x, FLOOR, w, h, c, l); g.restore(); });
       stamp(g, 'POLA, BUKAN TUDUHAN', CX, 100, on(k, 'tuduhan'), -0.04, 40); },
     // BAB 3 — SAAT KEKUASAAN MENJADI HUKUM
-    s26: (g, k) => { dark(g, 3, 0.5); hall(g); throne(g, CX, FLOOR, 100, { glow: 0.3 }); annot(g, CX, FLOOR - 190, 110, 110, 'salah: 0%', on(k, 'salah')); qmark(g, 980, 250, 150, on(k, 'salah', 0.6)); tag(g, 'tidak mungkin salah', 300, 150, on(k, 'mungkin'), { size: 32 }); },
+    s26: (g, k) => { dark(g, 3, 0.5); hall(g, 0.6); portrait(g, 'face1', CX, 300, 330, on(k, 'Apa', 0.8), { red: 1 }); annot(g, CX, 300, 350, 350, 'salah: 0%', on(k, 'salah')); qmark(g, 980, 250, 150, on(k, 'salah', 0.6)); tag(g, 'tidak mungkin salah', 250, 150, on(k, 'mungkin'), { size: 32 }); },
     s27: (g, k) => { dark(g, 4, 0.4); doc(g, CX, 320, 420, 400, 'PERINTAH', on(k, 'Keputusannya', 1), { n: 4, size: 40 }); tag(g, 'alasan: —', CX, 430, on(k, 'alasan'), { size: 32 }); cross(g, CX, 430, 80, on(k, 'alasan', 0.6, -0.4)); stamp(g, 'CUKUP', 930, 470, on(k, 'Cukup'), -0.2, 50); },
     s28: (g, k) => { dark(g, 5, 0.45); hall(g, 0.6); for (let i = 0; i < 7; i++) { const x = 300 + i * 113; if (i === 3) { chair(g, x, 440, 66, '', C.red); crown(g, x, 440 - 66 * 1.5 - 4, 18, C.red); } else vanish(g, x, 440, 60, on(k, 'hilang', 0.7, -[0, 0.5, 1, 0, 1.5, 2, 2.5][i]), '', C.navy); }
       RS.rr(g, 260, 440, 760, 36, 6, '#6b4a2c'); tag(g, 'berbeda pendapat', CX, 130, on(k, 'berbeda'), { size: 36 }); tag(g, 'satu per satu', CX, 220, on(k, 'satu'), { size: 30, fill: C.red, color: C.cream }); },
@@ -402,7 +413,7 @@
     s34: (g, k) => { dark(g, 11, 0.55, 0.12); const m = on(k, 'hukumnya', 1.2); g.save(); g.globalAlpha *= 1 - m; doc(g, CX, 320, 300, 340, 'HUKUM', 1, { n: 5, size: 40 }); g.restore(); if (m > 0) { g.save(); g.globalAlpha *= m; crown(g, CX, 430, 140, C.red); g.restore(); }
       tag(g, 'tunduk pada hukum', 280, 140, on(k, 'tunduk'), { size: 32 }); cross(g, 280, 140, 70, on(k, 'tunduk', 0.6, -0.3)); tag(g, 'hukumnya sendiri', CX, 520, on(k, 'sendiri'), { size: 40, fill: C.red, color: C.cream }); },
     // BAB 4 — HARGA DARI RASA TAKUT
-    s35: (g, k) => { dark(g, 0, 0.45); hall(g, 0.6); throne(g, 960, FLOOR, 80); stopwatch(g, 400, 330, 110, k.t * 0.8); tag(g, 'takut: bekerja', 400, 150, on(k, 'bekerja'), { size: 34 }); tag(g, 'sementara', 400, 490, on(k, 'sementara'), { size: 38, fill: C.red, color: C.cream }); },
+    s35: (g, k) => { dark(g, 0, 0.45); hall(g, 0.6); fig(g, 'pose3', 960, FLOOR + 4, 420, { t: k.t }); bows(g, 740, 790, FLOOR, 2, 38, 0.85, 4, 960); bows(g, 1150, 1210, FLOOR, 2, 38, 0.85, 5, 960); stopwatch(g, 400, 330, 110, k.t * 0.8); tag(g, 'takut: bekerja', 400, 150, on(k, 'bekerja'), { size: 34 }); tag(g, 'sementara', 400, 490, on(k, 'sementara'), { size: 38, fill: C.red, color: C.cream }); },
     s36: (g, k) => { dark(g, 1, 0.45); hall(g, 0.6); for (let i = 0; i < 5; i++) { const x = 300 + i * 170; bower(g, x, FLOOR, 58, 0.35, COLS[i]); const [hx, hy] = headOf(x, FLOOR, 58, 0.35); lock(g, hx, hy + 10, 30 * on(k, 'berhenti', 0.5, -i * 0.25) + 0.01); }
       tag(g, 'masalah selesai', 330, 140, on(k, 'selesai'), { size: 32 }); cross(g, 330, 140, 64, on(k, 'selesai', 0.6, -0.4)); tag(g, 'bicara: terlalu mahal', 920, 140, on(k, 'mahal'), { size: 36, fill: C.ochre }); },
     s37: (g, k) => { dark(g, 2, 0.4); crowd(g, 180, 1100, FLOOR, 9, 46, 7); const f = on(k, 'Kebijakan', 1.8); if (f > 0) doc(g, CX, lerp(-160, 300, RS.E.out3(f)), 380, 220, 'KEBIJAKAN', 1, { rot: 0.05, n: 3, size: 36 }); tag(g, 'tanpa bertanya', 1050, 110, on(k, 'bertanya'), { size: 34, fill: C.red, color: C.cream }); },
@@ -416,8 +427,8 @@
       big(g, '≠', 720, 345, 80, on(k, 'bukan'), C.red); tag(g, 'percaya', 900, 320, on(k, 'kepercayaan'), { size: 46, fill: C.teal, color: C.cream }); cross(g, 900, 320, 80, on(k, 'kepercayaan', 0.6, -0.4)); },
     s43: (g, k) => { dark(g, 8, 0.45); const sk = on(k, 'pasir', 2.2, 0.6); throne(g, CX, FLOOR + 170 * sk, 100, { shadow: 0 }); sand(g, FLOOR - 10, k.t * 0.5); tag(g, 'tanpa kepercayaan', 300, 150, on(k, 'kepercayaan'), { size: 34 }); big(g, 'pasir', 990, 160, 64, on(k, 'pasir'), C.cream, { style: 'italic' }); },
     // BAB 5 — RAJA YANG TAK TERSENTUH
-    s44: (g, k) => { dark(g, 9, 0.4); crown(g, CX, 440, 150, C.red); crackAt(g, CX, 330, 160, on(k, 'ironi', 1.2), 9, C.ink, 3); big(g, 'ironi', CX, 150, 80, on(k, 'ironi'), C.cream, { style: 'italic' }); tag(g, 'tanpa batas', CX, 530, on(k, 'batas'), { size: 34 }); },
-    s45: (g, k) => { dark(g, 10, 0.5); hall(g); throne(g, CX, FLOOR, 100); annot(g, CX, FLOOR - 190, 110, 110, 'kritik: 0', on(k, 'dikritik')); eye(g, 330, 230, 60, 1 - on(k, 'sadar', 1)); tag(g, 'salah? tidak terlihat', 980, 200, on(k, 'salah'), { size: 32 }); },
+    s44: (g, k) => { dark(g, 9, 0.4); hall(g, 0.6); fig(g, 'pose2', 980, FLOOR + 4, 400, { t: k.t }); crown(g, 450, 440, 140, C.red); crackAt(g, 450, 340, 160, on(k, 'ironi', 1.2), 9, C.ink, 3); big(g, 'ironi', 450, 150, 80, on(k, 'ironi'), C.cream, { style: 'italic' }); tag(g, 'tanpa batas', 450, 520, on(k, 'batas'), { size: 34 }); },
+    s45: (g, k) => { dark(g, 10, 0.5); hall(g, 0.6); portrait(g, 'face2', CX, 300, 300, 1, { red: 0.5 }); annot(g, CX, 300, 320, 320, 'kritik: 0', on(k, 'dikritik')); eye(g, 250, 230, 60, 1 - on(k, 'sadar', 1)); tag(g, 'salah? tidak terlihat', 980, 200, on(k, 'salah'), { size: 32 }); },
     s46: (g, k) => { dark(g, 11, 0.5); hall(g, 0.7); throne(g, CX, FLOOR, 100); const r = rng(11); for (let i = 0; i < 10; i++) { const a = (i / 10) * 6.28, x = CX + Math.cos(a) * (330 + r() * 120), y = 300 + Math.sin(a) * 200; tag(g, 'setuju', x, y, on(k, 'setuju', 0.5, -i * 0.25), { size: 22 + r() * 10, rot: (r() - 0.5) * 0.3 }); }
       const fade = on(k, 'kenyataan', 1.5); g.save(); g.globalAlpha *= 1 - 0.85 * fade; tag(g, 'kenyataan', CX, 80, on(k, 'kemampuan'), { size: 40, fill: C.teal, color: C.cream }); g.restore(); },
     s47: (g, k) => emperor(g, k, false),
@@ -433,7 +444,7 @@
       tag(g, '"Anda salah."', 363, 300, on(k, 'salah'), { size: 30, fill: C.teal, color: C.cream }); qmark(g, 980, 230, 120, on(k, 'siapa', 0.6)); tag(g, 'siapa yang menghentikannya?', CX, 80, on(k, 'menghentikannya'), { size: 32, fill: C.red, color: C.cream }); },
     s55: (g, k) => { dark(g, 6, 0.35, 0); RS.rr(g, CX - 170, 440, 340, 60, 26, '#7a2a2a'); crown(g, CX, 450, 110, C.red); tag(g, 'memiliki kekuasaan', CX, 140, on(k, 'memiliki'), { size: 40 }); tag(g, 'bukan masalah terbesar', CX, 560, on(k, 'kekuasaan', 0.4, -0.3), { size: 32, fill: C.teal, color: C.cream }); },
     s56: (g, k) => { dark(g, 7, 0.5, 0.1); crown(g, 400, 430, 110, C.red); arrow(g, 530, 340, 720, 340, on(k, 'kekuasaan', 0.8), C.red); doc(g, 900, 330, 320, 300, 'TANGGUNG JAWAB', on(k, 'percaya', 1), { n: 4, size: 28 }); cross(g, 900, 330, 130, on(k, 'tidak', 0.7)); },
-    s57: (g, k) => { dark(g, 8, 0.35, 0); dawn(g, 0.2); hall(g, 0.5); throne(g, 1050, FLOOR, 70); bows(g, 150, 750, FLOOR, 6, 55, (i) => lerp(0.75, 0, clamp(on(k, 'Menurutmu', 2) * 1.4 - i * 0.08)), 9, 2000);
+    s57: (g, k) => { dark(g, 8, 0.35, 0); dawn(g, 0.2); hall(g, 0.5); portrait(g, 'face2', 1040, 320, 300, on(k, 'pemimpin', 1), { rot: 0.02 }); bows(g, 120, 720, FLOOR, 6, 55, (i) => lerp(0.75, 0, clamp(on(k, 'Menurutmu', 2) * 1.4 - i * 0.08)), 9, 2000);
       bubble(g, 450, 250, 360, 90, 'siapa yang mengingatkan?', on(k, 'mengingatkan'), { size: 26 }); tag(g, 'tulis di komentar', CX, 90, on(k, 'komentar'), { size: 44, fill: C.ochre }); },
   };
   for (let i = 1; i <= 6; i++) SC['bab' + i] = chapterCard;

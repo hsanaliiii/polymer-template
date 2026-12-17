@@ -38,7 +38,7 @@ beats.forEach((b, i) => {
 });
 out.forEach((b, i) => { b.seconds = +((i < out.length - 1 ? out[i + 1].t : total) - b.t).toFixed(3); delete b.t; });
 writeFileSync('brief.js', `// Sukuna: Raja Tanpa Belas Kasih. Satire filosofis tentang kekuasaan tanpa kontrol, gaya annotated collage, 16:9.
-// Ryomen Sukuna (Jujutsu Kaisen) hanya disebut sebagai bahan analisis; TIDAK digambar: ia hadir sebagai raja bayangan tanpa wajah bermahkota kertas.
+// Ryomen Sukuna (Jujutsu Kaisen) hanya disebut sebagai bahan analisis; visual memakai gambar kiriman pengguna, ditempel apa adanya.
 // Pejabat dan rakyat tanpa wajah, tidak ada tokoh nyata. Ditulis oleh build-voice.mjs dari lines.txt dan parts/*.json.
 globalThis.STORY = {
   id: 'sukuna-raja', title: 'Sukuna: Raja Tanpa Belas Kasih', size: [1280, 720], fps: 30, beat: 6,
