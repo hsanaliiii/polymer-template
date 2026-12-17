@@ -405,7 +405,7 @@
   const COVER = new URLSearchParams(location.search).has('cover');
   const drawCover = (g) => { dk(g, 7, 0.5, 0.35); glowAt(g, 900, 330, 420, 0.8); goldGlow(g, 120, 120, 420, 0.5); argus(g, 'pose3', 900, 600, 560, { glow: 0.6 });
     g.save(); SH(g, 0.5); text(g, 'ARGUS', 330, 210, { font: S, weight: 700, size: 130, align: 'center', color: '#b8ff8a', ls: 14 }); g.restore();
-    tag(g, 'Ketika Keadilan', 330, 310, 1, { size: 44, rot: -0.02 }); tag(g, 'Berubah Menjadi Kegilaan', 330, 395, 1, { size: 40, fill: C.red, color: C.cream, rot: 0.015 }); stamp(g, 'FAN-MADE LORE', 330, 520, 1, -0.1, 34); };
+    tag(g, 'Ketika Keadilan', 330, 310, 1, { size: 44, rot: -0.02 }); tag(g, 'Berubah Menjadi Kegilaan', 330, 395, 1, { size: 40, fill: C.red, color: C.cream, rot: 0.015 }); };
 
   const SC = {
     // PEMBUKA
