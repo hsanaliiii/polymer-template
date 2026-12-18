@@ -45,6 +45,8 @@ Format: **symptom → cause → fix**. Add an entry every time something bites y
 
 - **True peak is above 0 although a limiter is on.** → AAC overshoots on noisy sound. → Limit at four times the sample rate, measure the finished file, turn it down if needed.
 
+- **Voice or SFX drops out for ~0.4 s (often near the end, e.g. the closing "tulis di kolom komentar").** → Stems in mixed formats (mono 24 kHz voice vs stereo 44.1 kHz BGM/SFX) fed to sidechaincompress + amix, and the voice not padded to full length. → Always mix with `kit/scripts/mix.sh VOICE BGM SFX DUR OUT`: every stem resampled to 48 kHz stereo fltp, voice `apad` to full length, SFX at -10 dB. Then check: no 0.2 s window where voice RMS > 0.03 and mix RMS < 0.01. Do not put a pop or snap on the last spoken word.
+
 ## Process
 - **A style looks good in the first scene and drifts later.** → Rules were applied by memory. → Re-read the pack's rules before every scene.
 - **A number was wrong after posting.** → It was never checked. → Source and date in the notes, always.
