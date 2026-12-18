@@ -1,0 +1,107 @@
+# EMI: SIAPA YANG SEBENARNYA DILINDUNGI NEGARA? — naskah v1 (16:9, target ±8 menit)
+# Karya fan-made, kritik sosial, interpretasi kreatif. Emi (Ultraman: Rising, Netflix/Tsuburaya) hanya bahan analisis.
+# Visual Emi memakai gambar kiriman pengguna, ditempel apa adanya. Ken, KDF, pejabat, warga: figur kertas orisinal tanpa wajah.
+# Tidak menggambar Ultraman atau tokoh politik nyata.
+# Label layar: [LORE] cerita film, [FAKTA] fakta terdokumentasi + sumber, [PERNYATAAN] pernyataan pejabat,
+#   [KRITIK] kritik masyarakat sipil, [TAFSIR] opini narator, [ILUSTRASI] adegan rekonstruksi/metafora.
+# Sumber fakta:
+#   - UU 3/2002 Pertahanan Negara, Pasal 1 (definisi pertahanan negara)
+#   - UU 3/2025 perubahan UU TNI: disetujui DPR 20 Mar 2025, diteken 26 Mar 2025; OMSP 14 -> 16 tugas,
+#     termasuk membantu menanggulangi ancaman siber (Katadata; peraturan.bpk.go.id); 20 permohonan uji di MK sepanjang 2025 (Hukumonline)
+#   - Anggaran Kemhan 2026 Rp187,1 T (Komisi I DPR, Sep 2025; Bisnis/Antara); cadangan pertahanan Rp150,55 T (Perpres 118/2025; Bisnis, Jan 2026)
+#   - Demo 25 Agu - 2 Sep 2025: Komnas HAM mencatat ±10 korban meninggal, termasuk Affan Kurniawan (21), ojol (Metro TV, Tirto);
+#     laporan LNHAM (Komnas HAM, Komnas Perempuan, KPAI, LPSK, Ombudsman, KND) 20 Apr 2026: dugaan penggunaan kekuatan berlebih (Tirto, CNA)
+#   - Wakil Panglima TNI: demo ranah Polri, TNI membantu atas permintaan Polri (Tirto, CNA); kritik Imparsial/Koalisi Sipil (Detik, NU Online)
+#   - Ransomware Brain Cipher di PDNS 2 Surabaya, Juni 2024: 239 instansi terdampak per 26 Jun 2024 (BSSN/Kominfo via Detik, CNN Indonesia)
+#   - Banjir & longsor Aceh, Sumut, Sumbar akhir Nov 2025: 1.189 meninggal (BNPB via Metro TV, 14 Jan 2026), ratusan ribu mengungsi
+# Ditandai:
+#   - Kalimat "masalah kecil / terkendali / tidak perlu khawatir" di BAB 4 adalah dialog fiksi, TIDAK dikutip dari pejabat mana pun.
+#   - KDF tidak disamakan dengan TNI; dipakai sebagai cermin cara berpikir institusi.
+#   - Kematian Affan terkait kendaraan aparat kepolisian, bukan TNI; naskah menjelaskan pembagian tugas.
+#   - Hasil akhir uji materi UU TNI di MK tidak disebut karena belum bisa saya pastikan.
+
+## PEMBUKA
+Ketika monster datang, semua orang berharap ada seseorang yang berdiri di depan untuk *melindungi* mereka.
+Namun, bagaimana jika suatu hari kita justru mulai *bertanya:*
+siapa sebenarnya yang sedang dilindungi oleh kekuatan *itu?*
+Ini cerita tentang bayi monster bernama *Emi.*
+Dan tentang pertanyaan yang jauh lebih besar dari *dirinya.*
+
+## BAB 1 — ANCAMAN YANG NYATA
+Dalam film Ultraman: Rising, Tokyo hidup berdampingan dengan kaiju, monster raksasa yang bisa muncul kapan *saja.*
+Untuk menghadapinya, ada Kaiju Defense Force, atau KDF, lembaga yang dibentuk untuk melindungi *kota.*
+Di atas kertas, tujuannya jelas: ketika ancaman datang, warga harus *selamat.*
+Indonesia juga punya tujuan serupa, dan tertulis dalam *undang-undang.*
+Pertahanan negara ada untuk menjaga kedaulatan, keutuhan wilayah, dan keselamatan segenap *bangsa.*
+Kalimatnya sederhana. Yang tidak sederhana adalah pertanyaannya: kekuatan itu menghadap ke *mana?*
+
+## BAB 2 — KETIKA KEKUATAN BERHADAPAN DENGAN YANG LEMAH
+Suatu hari, induk kaiju bernama Gigantron tumbang, dan dari telurnya lahir seekor *bayi.*
+Ken Sato, sang Ultraman, terpaksa merawatnya, dan memberinya nama *Emi.*
+Tubuhnya besar, tapi isi kepalanya masih *bayi.*
+Ia belum mengerti dunia, belum mengerti politik, bahkan belum mengerti kenapa dirinya dianggap *berbahaya.*
+Tapi bagi KDF, Emi bukan bayi. Emi adalah target, sekaligus alat untuk menemukan Pulau *Kaiju.*
+Mesin-mesin perang diarahkan ke satu makhluk yang bahkan belum bisa berjalan dengan *benar.*
+Kadang-kadang, kekuatan paling besar justru terlihat ketika berhadapan dengan pihak yang paling *kecil.*
+Di dunia nyata, pertanyaan serupa muncul pada akhir Agustus 2025, saat gelombang demonstrasi terjadi di banyak *kota.*
+Komnas HAM mencatat sekitar sepuluh orang meninggal dunia, termasuk Affan Kurniawan, pengemudi ojek daring berusia *21* tahun.
+Pada April 2026, tim pencari fakta enam lembaga HAM menyebut ada dugaan penggunaan kekuatan *berlebih* oleh aparat.
+Perlu dicatat, penanganan demonstrasi adalah ranah kepolisian, dan TNI menyatakan hanya membantu atas permintaan *Polri.*
+Namun koalisi masyarakat sipil tetap mengkritik pengerahan tentara di ruang sipil, sebagai kemunduran supremasi *sipil.*
+Di sinilah pertanyaannya: saat warga bersuara, apakah mereka dilihat sebagai warga, atau sebagai *ancaman?*
+
+## BAB 3 — PERTANYAAN TENTANG PERTAHANAN
+Kalau kekuatan negara mudah terlihat di jalanan kota, wajar jika publik bertanya: seberapa siap kekuatan itu menghadapi ancaman yang benar-benar *besar?*
+Pertahanan bukan cuma soal tank dan *parade.*
+Ada laut dan udara yang harus dijaga, wilayah perbatasan, alutsista yang harus dimodernisasi, dan prajurit yang harus *siap.*
+Ada juga ancaman yang tidak terlihat, seperti serangan *siber.*
+Pada Juni 2024, Pusat Data Nasional Sementara di Surabaya lumpuh oleh ransomware, dan lebih dari 200 instansi pemerintah *terdampak.*
+Itu bukan urusan TNI semata, tapi urusan koordinasi antarlembaga. Dan justru di situlah kesiapan *diuji.*
+Maret 2025, revisi UU TNI disahkan, dan kini menjadi Undang-Undang Nomor 3 Tahun *2025.*
+Salah satu isinya menambah tugas operasi militer selain perang, termasuk membantu menanggulangi ancaman *siber.*
+Pemerintah menyebutnya penguatan. Pengkritik khawatir peran militer di ranah sipil makin *lebar.*
+Sepanjang 2025 saja, undang-undang ini digugat 20 kali ke Mahkamah *Konstitusi.*
+Lalu soal anggaran. Tahun 2026, Kementerian Pertahanan mendapat sekitar 187 triliun rupiah, ditambah cadangan pertahanan sekitar 150 triliun *rupiah.*
+Angka sebesar itu tidak salah dengan *sendirinya.*
+Yang penting adalah pertanyaan lanjutannya: dipakai untuk apa, seberapa terbuka laporannya, dan siapa yang *mengawasinya?*
+
+## BAB 4 — MASALAH KECIL
+Sekarang bayangkan sebuah konferensi pers, di kota yang sedang diinjak *monster.*
+"Tenang, ini hanya masalah *kecil."*
+Di luar jendela, satu gedung *roboh.*
+"Situasi masih *terkendali."*
+Jalan tergenang, listrik *padam.*
+"Tidak perlu *khawatir."*
+Dan warga hanya bisa menonton, dari layar ponsel yang baterainya tinggal *sedikit.*
+Adegan ini fiksi. Kalimat-kalimat itu tidak kami kutip dari pejabat mana *pun.*
+Tapi polanya terasa akrab: bahasa ruang konferensi sering jauh lebih tenang daripada kenyataan di *lapangan.*
+Ketika masalah besar terus disebut kecil, warga belajar satu hal: mereka harus menyelamatkan diri *sendiri.*
+
+## BAB 5 — MANUSIA DI BALIK ANGKA
+Kembali ke Emi. Di laporan KDF, ia hanya satu kata: *ancaman.*
+Tapi di apartemen Ken, ia adalah bayi yang menangis tengah malam, minta makan, dan tertidur memeluk *bantal.*
+Angka juga bisa menyembunyikan *wajah.*
+Akhir November 2025, banjir dan longsor melanda Aceh, Sumatera Utara, dan Sumatera *Barat.*
+Menurut BNPB, lebih dari seribu seratus orang meninggal, dan ratusan ribu warga *mengungsi.*
+Di sana, prajurit, polisi, relawan, dan petugas bencana bekerja berdampingan mengevakuasi *warga.*
+Bencana bukan perang, dan tanggung jawabnya tidak bertumpu pada satu *lembaga.*
+Militer menjaga kedaulatan, polisi menjaga keamanan dan ketertiban, dan lembaga sipil seperti BNPB memimpin penanganan *bencana.*
+Tapi semuanya berangkat dari janji yang sama: warga harus *selamat.*
+Dan setiap angka korban adalah seseorang yang dulu juga berharap *dilindungi.*
+
+## BAB 6 — SIAPA YANG MELINDUNGI RAKYAT?
+Di puncak cerita, Ken harus *memilih.*
+Patuh pada sistem, atau berdiri di depan bayi yang semua orang anggap *monster.*
+Ia memilih Emi, meski itu berarti berhadapan dengan lembaga yang mengaku melindungi *kota.*
+Pilihan itu tidak membuat Ken anti-pertahanan. Ia hanya menolak kekuatan yang lupa untuk siapa ia *ada.*
+Kekuatan tanpa empati bisa tetap kuat. Tapi ia kehilangan *tujuannya.*
+Negara butuh pertahanan yang kuat. Itu tidak perlu *diperdebatkan.*
+Yang perlu terus ditanyakan adalah: apakah ia transparan, apakah ia diawasi, dan apakah ia tunduk pada *hukum.*
+Jika negara dibentuk untuk melindungi rakyat, lalu kepada siapa kekuatan negara seharusnya *dipertanggungjawabkan?*
+
+## PENUTUP
+Monster memang bisa menghancurkan sebuah *kota.*
+Tetapi sebuah negara juga harus bertanya kepada dirinya sendiri: apakah kekuatan yang dimilikinya benar-benar digunakan untuk melindungi mereka yang *lemah?*
+Karena pertahanan bukan sekadar tentang seberapa kuat sebuah negara mampu menunjukkan *kekuasaannya.*
+Pertahanan juga tentang siapa yang bisa tidur dengan tenang, karena merasa *dilindungi.*
+Menurutmu, kekuatan negara hari ini lebih sering menghadap ke mana? Tulis di *komentar.*
