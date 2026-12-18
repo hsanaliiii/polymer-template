@@ -646,6 +646,6 @@
         { t: wL(0, 'monster'), k: 'rumble', dur: 2, vol: 0.28 }, { t: wL(3, 'Emi'), k: 'chime', notes: [67, 71, 74], vol: 0.18 }, { t: wL(11, 'tumbang'), k: 'boom', size: 0.5, vol: 0.28 }, { t: wL(16, 'diarahkan'), k: 'thud', vol: 0.3 },
         { t: wL(17, 'kecil'), k: 'thud', vol: 0.28 }, { t: wL(20, 'berlebih'), k: 'thud', vol: 0.28 }, { t: wL(28, 'terdampak'), k: 'thud', vol: 0.3 }, { t: wL(34, '187'), k: 'tick', vol: 0.28 }, { t: wL(38, 'kecil'), k: 'pop', vol: 0.22 },
         { t: wL(39, 'roboh'), k: 'boom', size: 0.5, vol: 0.3 }, { t: wL(41, 'padam'), k: 'thud', vol: 0.3 }, { t: wL(42, 'khawatir'), k: 'rumble', dur: 2, vol: 0.3 }, { t: wL(44, 'fiksi'), k: 'thud', vol: 0.26 }, { t: wL(48, 'bantal'), k: 'chime', notes: [72, 76, 79], vol: 0.15 },
-        { t: wL(59, 'memilih'), k: 'chime', notes: [64, 67, 71], vol: 0.16 }, { t: wL(64, 'dipertanggungjawabkan'), k: 'thud', vol: 0.3 }, { t: wL(68, 'dilindungi'), k: 'chime', notes: [67, 72, 76, 79], vol: 0.18 }, { t: wL(70, 'komentar'), k: 'pop', vol: 0.26 }] },
+        { t: wL(59, 'memilih'), k: 'chime', notes: [64, 67, 71], vol: 0.16 }, { t: wL(64, 'dipertanggungjawabkan'), k: 'thud', vol: 0.3 }, { t: wL(68, 'dilindungi'), k: 'chime', notes: [67, 72, 76, 79], vol: 0.18 }] },
   });
 })();

@@ -541,6 +541,6 @@
     sound: { music: 'epic', bpm: 60, ui: 'snap', cut: 'swish', bed: 0.2,
       extra: [
         { t: wL(0, 'monster'), k: 'rumble', dur: 2, vol: 0.28 }, { t: wL(1, 'Emi'), k: 'chime', notes: [67, 71, 74], vol: 0.18 }, { t: wL(2, 'ancaman'), k: 'thud', vol: 0.3 }, { t: wL(4, 'berlebih'), k: 'thud', vol: 0.28 },
-        { t: wL(5, '187'), k: 'tick', vol: 0.28 }, { t: wL(6, 'kecil'), k: 'pop', vol: 0.22 }, { t: wL(6, 'fiksi'), k: 'thud', vol: 0.26 }, { t: wL(7, 'memilih'), k: 'chime', notes: [64, 67, 71], vol: 0.16 }, { t: wL(8, 'tenang'), k: 'chime', notes: [67, 72, 76, 79], vol: 0.16 }, { t: wL(10, 'komentar'), k: 'pop', vol: 0.26 }] },
+        { t: wL(5, '187'), k: 'tick', vol: 0.28 }, { t: wL(6, 'kecil'), k: 'pop', vol: 0.22 }, { t: wL(6, 'fiksi'), k: 'thud', vol: 0.26 }, { t: wL(7, 'memilih'), k: 'chime', notes: [64, 67, 71], vol: 0.16 }, { t: wL(8, 'tenang'), k: 'chime', notes: [67, 72, 76, 79], vol: 0.16 }] },
   });
 })();
