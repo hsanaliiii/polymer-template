@@ -510,6 +510,7 @@
   const qbox = (g, s, x, y, q, ok = null) => { tag(g, s, x, y, q, { size: 30 }); if (ok === true) check(g, x + 160, y, 24, q); if (ok === false) cross(g, x + 160, y, 28, q); };
   const node = (g, s, x, y, q) => { if (q <= 0) return; g.save(); g.globalAlpha *= clamp(q * 2); disc(g, x, y, 52, '#5e7f8f'); g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, 52, 0, 7); g.stroke(); text(g, s, x, y + 8, { font: S, weight: 700, size: 22, align: 'center', color: C.cream }); g.restore(); };
 
+  const commentBox = (g, x, y, w, h, q, t = 0) => { if (q <= 0) return; g.save(); g.globalAlpha *= clamp(q * 2); card(g, x, y, w, h, C.cream, -0.01); text(g, 'Komentar', x - w / 2 + 30, y - h / 2 + 46, { font: S, weight: 700, size: 30, color: C.ink }); RS.rr(g, x - w / 2 + 30, y - 10, w - 60, 70, 12, '#fff8e6'); g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(x - w / 2 + 30, y - 10, w - 60, 70); const typed = 'Menurutku...'.slice(0, Math.floor(clamp(q * 1.4) * 12)); text(g, typed + (Math.floor(t * 2) % 2 ? '|' : ''), x - w / 2 + 48, y + 36, { font: S, style: 'italic', size: 26, color: '#6f6258' }); g.restore(); };
   const COVER = new URLSearchParams(location.search).has('cover');
   const drawCover = (g) => { sky(g, 2); night(g, 0.5); beam(g, 80, 0, 360, 900, 90, 0.2); beam(g, 640, 0, 380, 900, 90, 0.2); beast(g, 560, 960, 150, { t: 1, a: 0.85 }); skyline(g, 960, 5, { t: 1, sc: 0.9 }); ground(g, 960, '#4b4650'); emi(g, 'pose2', CX, 1040, 520);
     g.save(); SH(g, 0.5); text(g, 'EMI', CX, 200, { font: S, weight: 700, size: 150, align: 'center', color: C.cream, ls: 18 }); g.restore();
@@ -526,7 +527,8 @@
       bubble(g, CX, 540, 460, 130, '"Tenang, ini hanya\nmasalah kecil."', on(k, 'Tenang', 0.5, 0.2), { size: 32, tail: -1 }); stamp(g, 'FIKSI', 580, 700, on(k, 'fiksi'), -0.18, 56); ILUS(g, 130, 470, 1); },
     s7: (g, k) => { const a = on(k, 'berhadapan', 1); sky(g, 8); night(g, 0.45); ground(g, 900, '#4b4650'); beam(g, 110, 660, 330, 900, 60, 0.25 * a); mech(g, 110, 940, 130, { t: k.t, aim: 0.15 }); ken(g, 340, 940, 110, { arms: 1 }); emi(g, 'pose2', 570, 940, 290, { t: k.t }); tag(g, 'Ken memilih Emi', CX, 180, on(k, 'memilih'), { size: 38, fill: WARM }); LORE2(g, 560, 320, on(k, 'Ken')); },
     s8: (g, k) => { cozy(g, 5, 0.2); night(g, 0.5); moon(g, 600, 120, 46, 0.7); [100, 300, 620].forEach((x, i) => house(g, x, 900, 70, i % 2 ? '#c98f35' : '#b8664a')); ground(g, 900, '#6b5a48'); emi(g, 'pose4', 440, 950, 330, { t: k.t }); tag(g, 'bukan unjuk kuasa', CX, 300, on(k, 'kuasa'), { size: 34, fill: C.red, color: C.cream }); tag(g, 'tidur dengan tenang', CX, 400, on(k, 'tenang'), { size: 38, fill: WARM }); },
-    s9: (g, k) => { sky(g, 6); compass(g, CX, 360, 150, Math.sin(k.t * 1.1) * 2 + k.t * 0.5); emi(g, 'pose5', CX, 940, 320, { t: k.t }); tag(g, 'menghadap ke mana?', CX, 140, on(k, 'mana'), { size: 38, fill: C.red, color: C.cream }); tag(g, 'tulis di komentar', CX, 580, on(k, 'komentar'), { size: 34, fill: C.ochre }); },
+    s9: (g, k) => { sky(g, 6); compass(g, CX, 360, 150, Math.sin(k.t * 1.1) * 2 + k.t * 0.5); emi(g, 'pose5', CX, 940, 320, { t: k.t }); tag(g, 'menghadap ke mana?', CX, 140, on(k, 'mana'), { size: 38, fill: C.red, color: C.cream }); },
+    s10: (g, k) => { sky(g, 7); dawn(g, 0.15); commentBox(g, CX, 380, 600, 250, on(k, 'Tulis', 1.2), k.t); tag(g, 'tulis di kolom komentar', CX, 590, on(k, 'komentar'), { size: 36, fill: C.ochre }); emi(g, 'pose1', CX, 950, 300, { t: k.t }); },
   };
   const wL = (i, w, n = 0) => wAbs(STORY.beats.findIndex((b) => b.id === 's' + i), w, n);
 
@@ -539,6 +541,6 @@
     sound: { music: 'epic', bpm: 60, ui: 'snap', cut: 'swish', bed: 0.2,
       extra: [
         { t: wL(0, 'monster'), k: 'rumble', dur: 2, vol: 0.28 }, { t: wL(1, 'Emi'), k: 'chime', notes: [67, 71, 74], vol: 0.18 }, { t: wL(2, 'ancaman'), k: 'thud', vol: 0.3 }, { t: wL(4, 'berlebih'), k: 'thud', vol: 0.28 },
-        { t: wL(5, '187'), k: 'tick', vol: 0.28 }, { t: wL(6, 'kecil'), k: 'pop', vol: 0.22 }, { t: wL(6, 'fiksi'), k: 'thud', vol: 0.26 }, { t: wL(7, 'memilih'), k: 'chime', notes: [64, 67, 71], vol: 0.16 }, { t: wL(8, 'tenang'), k: 'chime', notes: [67, 72, 76, 79], vol: 0.16 }, { t: wL(9, 'komentar'), k: 'pop', vol: 0.26 }] },
+        { t: wL(5, '187'), k: 'tick', vol: 0.28 }, { t: wL(6, 'kecil'), k: 'pop', vol: 0.22 }, { t: wL(6, 'fiksi'), k: 'thud', vol: 0.26 }, { t: wL(7, 'memilih'), k: 'chime', notes: [64, 67, 71], vol: 0.16 }, { t: wL(8, 'tenang'), k: 'chime', notes: [67, 72, 76, 79], vol: 0.16 }, { t: wL(10, 'komentar'), k: 'pop', vol: 0.26 }] },
   });
 })();

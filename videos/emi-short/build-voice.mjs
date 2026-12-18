@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const LINES = readFileSync('lines.txt', 'utf8').split('\n').filter((l) => l.trim()), VOICE = readFileSync('naskah-voice.txt', 'utf8').split('\n').filter((l) => l.trim());
 const { ends: SECTION_END, chapters } = JSON.parse(readFileSync('sections.json', 'utf8'));
-const LEAD = 0.08, TAIL = 0.35, GAP = 0.55, GAP_SECTION = 0.45, CARD = 0, INTRO = 0.3, OUTRO = 1.6;
+const LEAD = 0.08, TAIL = 0.35, GAP = 0.4, GAP_SECTION = 0.45, CARD = 0, INTRO = 0.3, OUTRO = 1.6;
 const norm = (s) => s.toLowerCase().replace(/[^0-9a-z]/g, '');
 let T = INTRO; const beats = [], inputs = [], filters = [], all = [], cards = [];
 LINES.forEach((line, i) => {

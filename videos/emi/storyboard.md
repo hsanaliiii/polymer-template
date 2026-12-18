@@ -1,4 +1,4 @@
-# EMI — Storyboard (16:9, 8:55)
+# EMI — Storyboard (16:9, 8:57)
 
 Gaya: annotated collage, yaitu kertas tua, grid bintang, label kertas, dan cap sumber. Emi memakai gambar kiriman pengguna yang ditempel apa adanya. Ken, KDF, pejabat, dan warga adalah figur kertas orisinal tanpa wajah. Ultraman dan tokoh politik nyata tidak digambar.
 
@@ -546,9 +546,15 @@ Kartu bab (8:13.3, 4.9 dtk). Transisi: fade senyap.
 - Transisi: fade senyap 0,3 dtk
 
 **70. 8:45.2 · 9.5 dtk**
-- Narasi: Menurutmu, kekuatan negara hari ini lebih sering menghadap ke mana? Tulis di komentar.
+- Narasi: Menurutmu, kekuatan negara hari ini lebih sering menghadap ke mana?
 - Visual: Kompas + Emi bersorak: tulis di komentar
 - Image prompt: prompt dasar dengan `{visual}` = Kompas + Emi bersorak: tulis di komentar
 - Video prompt: sticker cut-out breathes subtly, labels pop in one by one, slow push-in, 5–8 s
 - Transisi: fade senyap 0,3 dtk
 
+**71. 8:51 · ±5 dtk**
+- Narasi: Tulis jawabanmu di kolom komentar. (kalimat terpisah, dibaca lebih pelan agar jelas)
+- Visual: Emi melambai, kotak komentar kertas dengan teks mengetik "Menurutku..."
+- Image prompt: prompt dasar dengan `{visual}` = Emi melambai di samping kotak komentar kertas
+- Video prompt: teks mengetik di kotak komentar, kursor berkedip, 4–5 s
+- Transisi: fade senyap 0,3 dtk, lalu selesai

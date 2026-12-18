@@ -545,6 +545,7 @@
   const qbox = (g, s, x, y, q, ok = null) => { tag(g, s, x, y, q, { size: 30 }); if (ok === true) check(g, x + 160, y, 24, q); if (ok === false) cross(g, x + 160, y, 28, q); };
   const node = (g, s, x, y, q) => { if (q <= 0) return; g.save(); g.globalAlpha *= clamp(q * 2); disc(g, x, y, 52, '#5e7f8f'); g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, 52, 0, 7); g.stroke(); text(g, s, x, y + 8, { font: S, weight: 700, size: 22, align: 'center', color: C.cream }); g.restore(); };
 
+  const commentBox = (g, x, y, w, h, q, t = 0) => { if (q <= 0) return; g.save(); g.globalAlpha *= clamp(q * 2); card(g, x, y, w, h, C.cream, -0.01); text(g, 'Komentar', x - w / 2 + 30, y - h / 2 + 46, { font: S, weight: 700, size: 30, color: C.ink }); RS.rr(g, x - w / 2 + 30, y - 10, w - 60, 70, 12, '#fff8e6'); g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(x - w / 2 + 30, y - 10, w - 60, 70); const typed = 'Menurutku...'.slice(0, Math.floor(clamp(q * 1.4) * 12)); text(g, typed + (Math.floor(t * 2) % 2 ? '|' : ''), x - w / 2 + 48, y + 36, { font: S, style: 'italic', size: 26, color: '#6f6258' }); g.restore(); };
   const COVER = new URLSearchParams(location.search).has('cover');
   const drawCover = (g) => { sky(g, 2); night(g, 0.5); beam(g, 120, 0, 760, 520, 90, 0.22); beam(g, 1160, 0, 780, 520, 90, 0.22); beast(g, 1050, 560, 120, { t: 1, a: 0.85 }); skyline(g, 560, 5, { t: 1, x0: 560 }); ground(g, 560, '#4b4650');
     mech(g, 1180, 600, 110, { dir: -1, aim: 0.25 }); drone(g, 1000, 140, 60, 1); emi(g, 'pose2', 790, 630, 430);
@@ -628,7 +629,8 @@
     s66: (g, k) => { sky(g, 3); night(g, 0.2); ground(g, 560, '#7a7680'); shield(g, 640, 300, 140, 'NEGARA', { size: 0.22 }); crowd(g, 820, 1200, 600, 5, 40, 3, 0); emi(g, 'pose2', 300, 600, 220, { t: k.t }); tag(g, 'mereka yang lemah', 300, 110, on(k, 'lemah'), { size: 34, fill: WARM }); qmark(g, 640, 90, 60, on(k, 'bertanya', 0.8)); },
     s67: (g, k) => { sky(g, 4); night(g, 0.4); ground(g, 560, '#5d5866'); for (let i = 0; i < 4; i++) { beam(g, 160 + i * 320, 0, 160 + i * 320 + 80, 560, 60, 0.18); mech(g, 160 + i * 320, 610, 110, { t: k.t + i }); } tag(g, 'menunjukkan kekuasaan', CX, 110, on(k, 'kekuasaannya'), { size: 36 }); tag(g, 'bukan sekadar', CX, 200, on(k, 'sekadar'), { size: 30, fill: C.red, color: C.cream }); },
     s68: (g, k) => { cozy(g, 5, 0.2); night(g, 0.5); moon(g, 1100, 120, 46, 0.7); [180, 400, 860, 1080].forEach((x, i) => house(g, x, 560, 70, i % 2 ? '#c98f35' : '#b8664a')); ground(g, 560, '#6b5a48'); emi(g, 'pose4', CX, 610, 300, { t: k.t }); tag(g, 'tidur dengan tenang', CX, 110, on(k, 'tidur'), { size: 36, fill: WARM }); tag(g, 'merasa dilindungi', CX, 200, on(k, 'dilindungi'), { size: 32 }); },
-    s69: (g, k) => { sky(g, 6); compass(g, 420, 300, 140, Math.sin(k.t * 1.1) * 2 + k.t * 0.5); emi(g, 'pose5', 1000, 610, 380, { t: k.t }); tag(g, 'menghadap ke mana?', 420, 530, on(k, 'mana'), { size: 36, fill: C.red, color: C.cream }); tag(g, 'tulis di komentar', 1000, 110, on(k, 'komentar'), { size: 34, fill: C.ochre }); },
+    s69: (g, k) => { sky(g, 6); compass(g, 420, 300, 140, Math.sin(k.t * 1.1) * 2 + k.t * 0.5); emi(g, 'pose5', 1000, 610, 380, { t: k.t }); tag(g, 'menghadap ke mana?', 420, 530, on(k, 'mana'), { size: 36, fill: C.red, color: C.cream }); },
+    s70: (g, k) => { sky(g, 7); dawn(g, 0.15); emi(g, 'pose1', 330, 610, 400, { t: k.t }); commentBox(g, 860, 280, 600, 260, on(k, 'Tulis', 1.5), k.t); tag(g, 'tulis di kolom komentar', 860, 480, on(k, 'komentar'), { size: 38, fill: C.ochre }); },
   };
   for (let i = 1; i <= 7; i++) SC['bab' + i] = chapterCard;
   const wL = (i, w, n = 0) => wAbs(STORY.beats.findIndex((b) => b.id === 's' + i), w, n);
@@ -644,6 +646,6 @@
         { t: wL(0, 'monster'), k: 'rumble', dur: 2, vol: 0.28 }, { t: wL(3, 'Emi'), k: 'chime', notes: [67, 71, 74], vol: 0.18 }, { t: wL(11, 'tumbang'), k: 'boom', size: 0.5, vol: 0.28 }, { t: wL(16, 'diarahkan'), k: 'thud', vol: 0.3 },
         { t: wL(17, 'kecil'), k: 'thud', vol: 0.28 }, { t: wL(20, 'berlebih'), k: 'thud', vol: 0.28 }, { t: wL(28, 'terdampak'), k: 'thud', vol: 0.3 }, { t: wL(34, '187'), k: 'tick', vol: 0.28 }, { t: wL(38, 'kecil'), k: 'pop', vol: 0.22 },
         { t: wL(39, 'roboh'), k: 'boom', size: 0.5, vol: 0.3 }, { t: wL(41, 'padam'), k: 'thud', vol: 0.3 }, { t: wL(42, 'khawatir'), k: 'rumble', dur: 2, vol: 0.3 }, { t: wL(44, 'fiksi'), k: 'thud', vol: 0.26 }, { t: wL(48, 'bantal'), k: 'chime', notes: [72, 76, 79], vol: 0.15 },
-        { t: wL(59, 'memilih'), k: 'chime', notes: [64, 67, 71], vol: 0.16 }, { t: wL(64, 'dipertanggungjawabkan'), k: 'thud', vol: 0.3 }, { t: wL(68, 'dilindungi'), k: 'chime', notes: [67, 72, 76, 79], vol: 0.18 }, { t: wL(69, 'komentar'), k: 'pop', vol: 0.26 }] },
+        { t: wL(59, 'memilih'), k: 'chime', notes: [64, 67, 71], vol: 0.16 }, { t: wL(64, 'dipertanggungjawabkan'), k: 'thud', vol: 0.3 }, { t: wL(68, 'dilindungi'), k: 'chime', notes: [67, 72, 76, 79], vol: 0.18 }, { t: wL(70, 'komentar'), k: 'pop', vol: 0.26 }] },
   });
 })();
