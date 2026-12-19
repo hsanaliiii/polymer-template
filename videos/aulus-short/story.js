@@ -1,5 +1,5 @@
 // Aulus (Short) 9:16 (720 x 1280). Fan-made lore storytelling MLBB, gaya kolase beranotasi.
-// Aulus memakai GAMBAR KIRIMAN PENGGUNA (assets/pose1), ditempel apa adanya. Leonin lain, prajurit, iblis: figur kertas orisinal. Tanpa kotak deteksi atau label gaya kode.
+// Aulus memakai GAMBAR KIRIMAN PENGGUNA (assets/pose1..5, dari lembar 5 pose), ditempel apa adanya. Leonin lain, prajurit, iblis: figur kertas orisinal. Tanpa kotak deteksi atau label gaya kode.
 (() => {
   const { seg, lerp, clamp, rng, text, disc } = RS, S = 'Georgia, "Times New Roman", serif', M = 'Consolas, monospace', W = RS.W, H = RS.H, CX = W / 2;
   const C = { bg: '#efdcb4', ink: '#33261c', red: '#b8432c', ochre: '#c98f35', teal: '#3f6f6c', cream: '#f1e4c6', box: '#ef2b2d', green: '#5f7a4a', navy: '#2b3346', suit: '#3d3b46' };
@@ -463,12 +463,16 @@
   const TAFSIR = (g, x, y, q) => fstamp(g, 'TAFSIR', x, y, q, C.ochre, -0.1, 30);
   const REFL = (g, x, y, q) => fstamp(g, 'REFLEKSI', x, y, q, C.teal, -0.08, 28);
   const ILUS = (g, x, y, q) => fstamp(g, 'ILUSTRASI', x, y, q, '#7f8790', -0.08, 22);
-  const AR = 759 / 937;
-  /** Aulus: kaki di (x, y), tinggi h. glow 0..1 = kapak menyala; tone: '' | 'sepia' | 'dim' */
-  const aul = (g, x, y, h, { t = 0, flip = 0, glow = 0, tone = '', a = 1 } = {}) => { const w = h * AR, P = (fx, fy) => [x - w / 2 + (flip ? 1 - fx : fx) * w, y - h + fy * h];
-    if (glow > 0) { const [ax, ay] = P(0.78, 0.25); glowAt(g, ax, ay, h * 0.55 * glow, 0.9 * glow, FIRE); }
-    g.save(); if (tone === 'sepia') g.filter = 'sepia(0.85) brightness(0.95)'; else if (tone === 'dim') g.filter = 'brightness(0.6) saturate(0.6)'; fig(g, 'pose1', x, y, h, { t, flip, a }); g.restore();
-    if (glow > 0) { g.save(); g.globalCompositeOperation = 'screen'; for (const [fx, fy, r] of [[0.78, 0.25, 0.2], [0.06, 0.55, 0.1]]) { const [px, py] = P(fx, fy); glowAt(g, px, py, h * r * (0.9 + 0.1 * Math.sin(t * 6)), glow, FIRE); } g.restore(); embers(g, P(0.7, 0.2)[0], P(0.7, 0.2)[1], h * 0.6, t, glow); } };
+  const PZ = { s5: 3, s7: 2, s8: 3, s9: 5, s10: 2, s12: 4, cover: 3 };
+  /** 5 pose dari gambar kiriman pengguna. ar = lebar/tinggi; ax = kepala kapak, bx = ujung gagang (pecahan gambar) */
+  const POSES = { 1: { ar: 890 / 1093, ax: [0.72, 0.2], bx: [0.06, 0.52] }, 2: { ar: 877 / 886, ax: [0.14, 0.45], bx: [0.97, 0.86] }, 3: { ar: 850 / 1183, ax: [0.76, 0.13], bx: [0.1, 0.42] },
+    4: { ar: 758 / 961, ax: [0.12, 0.78], bx: [0.18, 0.2] }, 5: { ar: 787 / 1129, ax: [0.18, 0.13], bx: [0.18, 0.62] } };
+  let CUR = '';
+  /** Aulus: kaki di (x, y), tinggi h. pose 1..5 (bawaan: PZ[adegan] atau 1). glow 0..1 = kapak menyala; tone: '' | 'sepia' | 'dim' */
+  const aul = (g, x, y, h, { t = 0, flip = 0, glow = 0, tone = '', a = 1, pose = 0 } = {}) => { const n = pose || PZ[CUR] || 1, Q = POSES[n], w = h * Q.ar, P = (fx, fy) => [x - w / 2 + (flip ? 1 - fx : fx) * w, y - h + fy * h];
+    if (glow > 0) { const [ax, ay] = P(...Q.ax); glowAt(g, ax, ay, h * 0.55 * glow, 0.9 * glow, FIRE); }
+    g.save(); if (tone === 'sepia') g.filter = 'sepia(0.85) brightness(0.95)'; else if (tone === 'dim') g.filter = 'brightness(0.6) saturate(0.6)'; fig(g, 'pose' + n, x, y, h, { t, flip, a }); g.restore();
+    if (glow > 0) { g.save(); g.globalCompositeOperation = 'screen'; for (const [f, r] of [[Q.ax, 0.2], [Q.bx, 0.1]]) { const [px, py] = P(...f); glowAt(g, px, py, h * r * (0.9 + 0.1 * Math.sin(t * 6)), glow, FIRE); } g.restore(); embers(g, P(...Q.ax)[0], P(...Q.ax)[1], h * 0.6, t, glow); } };
   /** bara api yang naik */
   const embers = (g, x, y, R, t, a = 1) => { if (a <= 0) return; const r = rng(77); for (let i = 0; i < 26; i++) { const f = (t * (0.3 + r() * 0.4) + r()) % 1, px = x + (r() - 0.5) * R + Math.sin(t * 2 + i) * 10, py = y + R * 0.3 - f * R; disc(g, px, py, 1.5 + r() * 2.5, `rgba(255,${150 + Math.floor(r() * 80)},60,${a * (1 - f)})`); } };
   /** Leonin kertas orisinal tanpa wajah: surai, telinga, ekor. kaki di (x,y) */
@@ -543,10 +547,10 @@
 
   RS.define({
     open: 0.25, creep: 0.03,
-    scenes: STORY.beats.map((b) => SC[b.id]),
+    scenes: STORY.beats.map((b) => (g, k) => { CUR = b.id; SC[b.id](g, k); }),
     transition: 'fade', transDur: 0.3,
     caption: (g, k) => { if (COVER) return; growBox(g, k, CAP); RS.caption(g, k, CAP); },
-    post: COVER ? drawCover : undefined,
+    post: COVER ? (g) => { CUR = 'cover'; drawCover(g); } : undefined,
     sound: { music: 'epic', bpm: 60, ui: 'snap', cut: 'swish', bed: 0.2,
       extra: [
         { t: wL(1, 'aulus'), k: 'chime', notes: [62, 69, 74], vol: 0.16 }, { t: wL(2, 'menertawakan'), k: 'rumble', dur: 1.2, vol: 0.18 }, { t: wL(3, 'badut'), k: 'thud', vol: 0.22 },

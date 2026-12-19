@@ -20,8 +20,9 @@ Suara Ardi (edge-tts id-ID-ArdiNeural, −8%; kalimat komentar −16%) + BGM + S
 - **Kartu bab:** judul bab di atas kertas, 4,8 dtk.
 
 ## Aturan visual
-- Aulus = gambar kiriman pengguna, satu pose ditempel apa adanya.
-  - Variasi lewat ukuran, arah (flip), cahaya kapak, dan filter sepia (kenangan) atau redup (terpuruk).
+- Aulus = lembar 5 pose kiriman pengguna, tiap pose dipotong dan ditempel apa adanya.
+  - pose1 kapak di bahu (bawaan), pose2 marah (adegan amarah & ejekan), pose3 ayunan api (pertarungan, kapak menyala), pose4 melipat tangan (keteguhan, penutup), pose5 bersorak (harapan & kemenangan).
+  - Variasi tambahan lewat ukuran, arah (flip), cahaya kapak, dan filter sepia (kenangan) atau redup (terpuruk).
 - Figur kertas orisinal **tanpa wajah**: Leonin lain, prajurit, jenderal, iblis (mata merah), Benedetta & ranger.
 - Tidak menyalin artwork, cutscene, atau dialog resmi.
 - Label layar:
