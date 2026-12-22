@@ -32,7 +32,7 @@
 - **Pesan:** Pengadaan publik adalah amanah. Ada anggaran, kontrak, barang yang harus diterima, orang yang menunggu manfaat, dan pihak yang wajib bertanggung jawab. Kapal besar tidak membuat kaptennya bebas berbuat apa saja.
 
 ## 3. Naskah VO
-Naskah lengkap ada di `naskah.txt`: 41 kalimat, 522 kata, sekitar 6–6,5 menit dalam 6 babak.
+Naskah lengkap ada di `naskah.txt`: 46 kalimat, 575 kata, durasi final 6:18 dalam 6 babak (5 kalimat jembatan ditambahkan saat produksi agar durasi masuk target 6–7 menit). Timestamp final: 0:00 Raja Lautan · 0:55 Ekspedisi Besar · 1:58 Kapal yang Tak Pernah Tiba · 3:08 Harta dan Sang Kapten · 4:09 Perlawanan · 5:01 Runtuhnya Sang Raja. Short: 12 kalimat, 117 kata, 55,5 detik (`../bane-bgn-short`). Audio: Ardi −8% (komentar −16%), BGM pulse/lofi/epic, SFX aksen + lapisan ombak halus sepanjang video, ombak di layar gelap penutup (tanpa SFX di kata "komentar").
 
 ## 4–8. Storyboard per scene
 Timestamp masih perkiraan; angka final menyusul setelah suara jadi.
