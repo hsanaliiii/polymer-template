@@ -43,7 +43,7 @@ globalThis.STORY = {
   id: 'robin-kebenaran', title: 'Nico Robin: Bagaimana Jika Ia Tahu Kebenaran Dunia Kita?', size: [1280, 720], fps: 30, beat: 6,
   voice: 'ardi.mp3 (edge-tts id-ID-ArdiNeural, rate -8%, per kalimat; kalimat terakhir -16%)',
   chapters: ${JSON.stringify(chapters)},
-  facts: ['Lore canon One Piece (Ohara, Buster Call, Enies Lobby).', 'Okt 2026: laporan warganet soal konten karhutla dibatasi; Komdigi membantah (21 Okt 2026).', 'SAFEnet & Remotivi: 127 laporan takedown Apr-awal Nov 2026, 94 (74%) terkait permintaan Komdigi; Komdigi siap mencocokkan data.', 'Pasal 28F UUD 1945: hak memperoleh informasi.'],
+  facts: ['Premis Robin pindah ke Indonesia = imajinasi (TAFSIR). Kilas balik canon One Piece (Ohara, Enies Lobby).', 'Okt 2026: sebagian warganet melaporkan konten karhutla dibatasi; Komdigi membantah meminta takedown (21 Okt 2026).', 'SAFEnet & Remotivi mengumpulkan laporan takedown 2026 dan meminta transparansi.', 'Pasal 28F UUD 1945: hak memperoleh informasi.'],
   beats: ${JSON.stringify(out).replace(/\},\{"id"/g, '},\n    {"id"')},
 };
 `);
