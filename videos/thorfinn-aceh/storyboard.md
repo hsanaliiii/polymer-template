@@ -1,3 +1,5 @@
+> **Catatan versi 3 (dipakai):** naskah diganti menjadi cerita andai-andai: "Bagaimana kalau Thorfinn lahir sebagai petani di Aceh Timur?" Thorfinn fiksi, bukan korban, tidak berada di lokasi kejadian. Bahasa santai untuk penonton muda. Bab: Kalau Thorfinn Lahir di Aceh · Tanah Warisan Kakek · Kabar Duka · Godaan Lama · Aku Tidak Punya Musuh · Tanah Tanpa Pertumpahan Darah. Naskah final di `naskah.txt`; storyboard di bawah adalah rancangan versi 1 (aturan akurasi, palet, sumber, dan arahan suara tetap berlaku).
+
 # Thorfinn: Aku Tidak Punya Musuh — Storyboard
 
 Vinland Saga × konflik agraria Aceh Timur · 16:9 · gaya kolase beranotasi (kertas, cap, label serif) · suara Ardi + BGM + SFX · transisi fade senyap 0,3 detik.

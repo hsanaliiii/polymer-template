@@ -37,7 +37,7 @@ beats.forEach((b, i) => {
   if (SECTION_END.includes(i)) { out.push({ id: `bab${ci}`, line: ' ', t: cards[ci - 1], words: [], card: chapters[ci] }); ci++; }
 });
 out.forEach((b, i) => { b.seconds = +((i < out.length - 1 ? out[i + 1].t : total) - b.t).toFixed(3); delete b.t; });
-writeFileSync('brief.js', `// Thorfinn: Aku Tidak Punya Musuh (Short) 9:16. Vinland Saga × konflik agraria Aceh Timur. Thorfinn = lembar 5 pose kiriman pengguna.
+writeFileSync('brief.js', `// Thorfinn: Aku Tidak Punya Musuh (Short) 9:16, v3: andai Thorfinn lahir sebagai petani di Aceh Timur (fiksi, bukan korban). Thorfinn = lembar 5 pose kiriman pengguna.
 // Orang nyata tidak digambar; nama korban tidak disebut; fakta diberi atribusi per pihak. Ditulis oleh build-voice.mjs.
 globalThis.STORY = {
   id: 'thorfinn-aceh-short', title: 'Thorfinn: Aku Tidak Punya Musuh (Short)', size: [720, 1280], fps: 30, beat: 5,
