@@ -30,10 +30,11 @@ Doflamingo, sang dalang bermantel bulu merah muda, menjadi pemandu fiksi yang me
 Korupsi pengadaan bukan sekadar uang yang hilang. Ada proses, keputusan, dokumen, pengawasan, dan tanggung jawab yang harus diperiksa. Uang rakyat hanya dititipkan, bukan dimiliki.
 
 ## 4. Naskah VO
-Naskah lengkap ada di `naskah.txt`: 51 kalimat, ±560 kata, sekitar 6,5–7 menit dalam 6 babak.
+Naskah lengkap ada di `naskah.txt`: 51 kalimat, 561 kata, durasi final 6:31 (390,6 detik).
+Timestamp final bab: 0:00 Sang dalang · 1:05 Uang di balik benang · 1:49 Ilusi pekerjaan selesai · 3:08 Ikuti benangnya · 4:23 Harga permainan · 5:23 Putuskan benangnya.
 
 ## 5–9. Storyboard per scene
-Timestamp masih perkiraan; angka final menyusul setelah suara jadi. Semua adegan Doflamingo berlabel METAFORA.
+Timestamp per scene di tabel adalah rencana awal; urutan adegan tetap sama, waktu final mengikuti timestamp bab di atas. Semua adegan Doflamingo berlabel METAFORA.
 
 | # | Waktu | Narasi | Visual | Kamera / animasi | SFX → transisi |
 |---|---|---|---|---|---|
