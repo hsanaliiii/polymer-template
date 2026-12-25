@@ -38,7 +38,7 @@ beats.forEach((b, i) => {
 });
 out.forEach((b, i) => { b.seconds = +((i < out.length - 1 ? out[i + 1].t : total) - b.t).toFixed(3); delete b.t; });
 writeFileSync('brief.js', `// Lore Chip MLBB (Short 9:16). Murni lore Mobile Legends.
-// Hachiman = lembar pose kiriman pengguna, ditempel apa adanya. Ditulis oleh build-voice.mjs.
+// Chip = lembar pose kiriman pengguna, ditempel apa adanya. Dokter Baker = siluet kertas. Ditulis oleh build-voice.mjs.
 globalThis.STORY = {
   id: 'chip-lore-short', title: 'Lore Chip', size: [720, 1280], fps: 30, beat: 5,
   voice: 'ardi.mp3 (edge-tts id-ID-ArdiNeural, rate +4%, per kalimat; komentar -8%)',
