@@ -104,6 +104,7 @@
     ]
   },
   "extras": {
-    "polish": "kit/polish.js: optional gradient grade, ambience (dust/embers/fog/rays) and glare per scene via after-hook; only where it helps"
+    "polish": "kit/polish.js: optional gradient grade, ambience (dust/embers/fog/rays) and glare per scene via after-hook; only where it helps",
+    "lens": "kit/lens.js: optional background blur, auto focus (hunting focus pull), depth of field, macro shot with tilt-shift and foreground bokeh; only where it helps"
   }
 }

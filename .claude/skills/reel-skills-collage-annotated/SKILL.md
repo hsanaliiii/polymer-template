@@ -15,6 +15,7 @@ Vintage paper cut-outs, each moving part boxed like an object detector with its 
 - `story.js`: the code of that example. It is the recipe: palette, textures, drawing functions, staging, caption style, sound.
 - `pack.json`: the same facts as this file, as data.
 - `kit/polish.js`: optional polish layer (gradient grade, ambience, glare). See "Polish layer" below.
+- `kit/lens.js`: optional lens layer (background blur, auto focus, macro, bokeh). See "Lens layer" below.
 
 ## Art direction
 | Colour | Use |
@@ -80,6 +81,23 @@ Rules:
 - **Keep the cover clean.** Skip polish in cover mode, or call `polish` once inside `drawCover` with a fixed `{ t: 1 }`.
 - **It is deterministic.** Motion depends only on `k.t` and a seeded RNG, so a re-render gives the same frames.
 
+## Lens layer: blur, auto focus, macro (use only where it helps)
+`kit/lens.js` fakes a camera lens on a flat collage. Paste it after the helpers. It needs `W`, `RS.mk`, `RS.rng`. Every function draws into the scene buffer, so its output stays under the caption and moves with the creep and the crossfade.
+
+| Function | What it does | Use it for |
+|---|---|---|
+| `bgBlur(g, px, (c) => background(c, ...))` | draws only the background, blurred (the background function gets an offscreen context with the same transform) | close-ups and busts, chapter cards: the subject pops |
+| `afocus(k.t, t0, from, to, dur)` | auto-focus curve: at absolute time `t0` it hunts (overshoots, wobbles) and locks at `to` | `bgBlur(g, afocus(k.t, wAbs(i, 'word'), 0, 5), ...)`: the focus pulls onto the subject on a spoken word |
+| `dof(g, { px, cx, cy, r })` / `dof(g, { px, cy, band })` | post depth of field: everything outside a circle (radial) or a horizontal band (tilt) is blurred | one sharp subject in a busy frame |
+| `macroShot(g, k, (c) => detail(c), { z, x, y, band, t0 })` | draws a detail drawn around (0, 0) at zoom `z`, then a tilt-shift; with `t0` the focus hunts first | macro on a prop: a weapon, a mark, an emblem, small objects |
+| `bokeh(g, k, { n, seed, col })` | soft out-of-focus light discs drifting in the foreground | stages, city lights, magic scenes |
+
+Rules:
+- **Only where needed.** Lens effects work best on close-ups, macro details of one prop, and one focus pull per chapter at most. Never blur a fact card, a label the viewer must read, or the caption area.
+- **Times are absolute.** `afocus` and `t0` take song time (`k.t`, `wAbs(...)`, `k.beat.t + 0.2`), not the time inside the beat.
+- **Cost.** Each call adds one or two full-frame blurs. Keep it to a few scenes, and render at `scale=1.5` as usual.
+- **Combine with polish** in one `after` hook: `polish(g, k, m); if (m?.bk) bokeh(g, k, { n: m.bk })`.
+
 ## Build it
 1. Write the script and time it on a real voice or a word list. One sentence per scene.
 2. Write a storyboard with shot, action and camera for each scene, like the table above. Show it to the user.
@@ -90,6 +108,7 @@ Rules:
 ## Pitfalls
 - The labels must match the real values, or the joke dies.
 - Do not box more than 5 things.
+- A macro band that is too narrow blurs the prop it is meant to show: make `band` at least as tall as the sharp part of the detail.
 - Polish on every scene flattens the film: if everything glows, nothing does. Check stills with and without it.
 - An animated radius that starts from 0 (portals, rings) can go negative with a wobble term, and `ellipse()` then throws IndexSizeError mid-render. Clamp it with `Math.max(0.5, …)`.
 
