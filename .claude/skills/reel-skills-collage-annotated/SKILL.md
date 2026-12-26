@@ -14,6 +14,7 @@ Vintage paper cut-outs, each moving part boxed like an object detector with its 
 - `storyboard.jpg` and `preview.png`: the finished look, six scenes of one example story. Look at both before you plan.
 - `story.js`: the code of that example. It is the recipe: palette, textures, drawing functions, staging, caption style, sound.
 - `pack.json`: the same facts as this file, as data.
+- `kit/polish.js`: optional polish layer (gradient grade, ambience, glare). See "Polish layer" below.
 
 ## Art direction
 | Colour | Use |
@@ -54,6 +55,31 @@ Idea: A nineteenth-century star atlas watched by a computer-vision system. Two c
 
 Take the method from it, not the subject: one idea per scene, one thing that changes on screen while the line is read, and a picture that could only exist in this look. Do not put a rocket in a video that is not about rockets.
 
+## Polish layer: gradient, ambience, glare (use only where it helps)
+`kit/polish.js` adds one function, `polish(g, k, mood)`. Paste it into the story's IIFE after the helpers, which it needs: `W`, `H`, `RS.rng`. Hook it in with `after`, so it runs inside the scene buffer. That way it follows the creep and the crossfade, and it stays under the caption:
+
+```js
+const MOOD = { s3: { grade: 'gold', embers: 30, glare: [[980, 110, 46]] }, s9: { grade: 'night', vig: 0.45, fog: 0.6 } };
+RS.define({ ..., after: (g, k) => { if (!COVER) polish(g, k, MOOD[k.beat.id]); } });
+```
+
+| Key | What it adds | Typical value |
+|---|---|---|
+| `grade` | soft-light diagonal gradient: `warm`, `dusk`, `gold`, `night`, `crimson`, `void`, `cool`, `day`; `gs` scales it | `'dusk'`, `gs: 0.6` |
+| `vig` | vignette (default 0.35 whenever a mood is set; `0` turns it off) | 0.3 to 0.6 |
+| `dust` | slow floating motes (screen blend) | 12 to 24 |
+| `embers` | rising glowing sparks, colour `emberCol` | 20 to 40 |
+| `fog` | drifting mist band near the ground | 0.4 to 0.8 |
+| `rays` | god rays from `[x, y]` (or top-right when `1`) | `1` |
+| `glare` | `[[x, y, r, 'r,g,b', streak]]`: bloom, lens streak, star cross and ghost rings, gently pulsing | on a light source |
+
+Rules:
+- **Only where needed.** Give polish to light sources (portals, sunsets, lamps, magic), night scenes and climaxes. Leave fact cards, chapter cards and text-heavy scenes without a mood, so they stay clean and readable. A scene with no mood draws nothing.
+- **One idea per scene.** Use at most one ambience type (dust, embers or fog) and one or two glares per scene.
+- **Put glare on a real light source** that is in the picture. Never put it over a face or a caption.
+- **Keep the cover clean.** Skip polish in cover mode, or call `polish` once inside `drawCover` with a fixed `{ t: 1 }`.
+- **It is deterministic.** Motion depends only on `k.t` and a seeded RNG, so a re-render gives the same frames.
+
 ## Build it
 1. Write the script and time it on a real voice or a word list. One sentence per scene.
 2. Write a storyboard with shot, action and camera for each scene, like the table above. Show it to the user.
@@ -64,6 +90,8 @@ Take the method from it, not the subject: one idea per scene, one thing that cha
 ## Pitfalls
 - The labels must match the real values, or the joke dies.
 - Do not box more than 5 things.
+- Polish on every scene flattens the film: if everything glows, nothing does. Check stills with and without it.
+- An animated radius that starts from 0 (portals, rings) can go negative with a wobble term, and `ellipse()` then throws IndexSizeError mid-render. Clamp it with `Math.max(0.5, …)`.
 
 ## Status
 showcase: The rocket story is rendered in this repo, with sound. Nobody has reported a published video in this look yet.

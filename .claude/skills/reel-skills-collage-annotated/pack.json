@@ -102,5 +102,8 @@
         "camera": "Locked"
       }
     ]
+  },
+  "extras": {
+    "polish": "kit/polish.js: optional gradient grade, ambience (dust/embers/fog/rays) and glare per scene via after-hook; only where it helps"
   }
 }
