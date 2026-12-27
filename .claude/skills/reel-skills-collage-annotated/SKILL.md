@@ -188,6 +188,15 @@ Default for every new project (user request, Dec 2026), on top of the camera lay
 - Motion inside the picture (not the camera): idle "breathing" on character sprites (scale about 1%, slight sway), stop-motion jitter on collage pieces (1 to 2 px every few frames, from t, not random), wave or displacement only on water, fire, cloth or heat in the background. Never warp the user's character art.
 - Sound: real CC0 SFX (Freesound) for paper, tape, scissors, page flips and per-scene ambience; Creative Commons music (Openverse) instead of procedural BGM when a track's licence fits, with credit in the description if required; BGM ducking under the voice, light reverb/EQ on the voice, SFX panned to the object's position. No ElevenLabs unless the user asks (quota).
 
+Sound defaults for every new project (user approved, Dec 2026):
+- Music changes per chapter by mood (calm prolog, tense conflict, warm family, big skills); search Openverse per mood (ambient, tension, epic orchestral, piano sad) and crossfade 1 to 2 s on the chapter card. Cut tracks on a phrase end, not mid-phrase.
+- Music follows the story: denser and louder at the climax, thinned to piano/pad at emotional moments; 0.5 to 1 s of silence before a key line, then re-enter on a hit.
+- Three layers: ambience bed per location (waves, wind and insects, cave drips and echo, crowd), music in the middle, accents on top.
+- SFX variety: 3 to 5 different Freesound files per sound type, rotated, each with a small pitch shift; collage foley in sync with the picture (paper slide for cards, tape tear for labels, paper crumple on scene change, pencil scratch for drawn lines), soft, accents only; character sounds (low hum and metal clank for mechs, crackle for lightning, rumble for quakes), short with clean tails.
+- Space: far objects get more reverb and less level; pan SFX to the object's position on screen.
+- Mix: BGM ducks 6 to 8 dB under the voice and returns in the gaps; low hit at each chapter start and on key words; master at -14 LUFS.
+- Licences: Freesound CC0 (CC-BY allowed with credit); Openverse only tracks that allow commercial use, skip NC. Write every credit and source link into youtube-upload.txt. If Openverse rate-limits (429), retry with pauses and cache results; fall back to Freesound music or procedural BGM.
+
 Default for every new project: use the camera layer (depth stack or push-in on openers, a 3D chapter card, a light leak on warm moments, shake only on impacts), and vary the scene changes quietly: silent fade, focus-blur resolve or a slow camera push across the cut. No whoosh on transitions.
 
 Rules:
