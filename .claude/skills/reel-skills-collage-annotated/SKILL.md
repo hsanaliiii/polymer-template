@@ -16,6 +16,7 @@ Vintage paper cut-outs, each moving part boxed like an object detector with its 
 - `pack.json`: the same facts as this file, as data.
 - `kit/polish.js`: optional polish layer (gradient grade, ambience, glare). See "Polish layer" below.
 - `kit/lens.js`: optional lens layer (background blur, auto focus, macro, bokeh). See "Lens layer" below.
+- `kit/shade.js`: optional shading layer (directional light, shadow side, rim light, cast shadow, AO). See "Shading layer" below.
 
 ## Art direction
 | Colour | Use |
@@ -98,6 +99,27 @@ Rules:
 - **Cost.** Each call adds one or two full-frame blurs. Keep it to a few scenes, and render at `scale=1.5` as usual.
 - **Combine with polish** in one `after` hook: `polish(g, k, m); if (m?.bk) bokeh(g, k, { n: m.bk })`.
 
+## Shading layer: light, shadow side, rim light, cast shadow (use only where it helps)
+`kit/shade.js` gives flat cut-outs and the user's sprites volume and makes them sit in the scene's light. Paste it after the helpers, next to polish and lens. It needs `W`, `RS.mk` and `fig`. Every function is deterministic and draws into the scene buffer, under the caption.
+
+| Function | What it does | Use it for |
+|---|---|---|
+| `shadeFig(g, 'pose3', x, y, h, { t: k.t }, 'abyss')` | draws the sprite, then darkens the side away from the light, tints it with the room colour and adds a thin rim light on the lit edge; the last argument is a preset name or an options object | a character standing in a strongly lit place: a fire, a portal, a sunset, a dark room |
+| `shadeDraw(g, (c) => prop(c, ...), { cx, cy, r, preset })` | the same shading for anything drawn by a function | large props: a throne, a gate, a weapon close-up |
+| `SHADE` presets | `day`, `warm`, `night`, `fire`, `abyss`, `holy`; `light` is the direction toward the light source, for example `[-1, -1]` is top left | keep one preset per place so the light stays consistent |
+| `contactShadow(g, x, y, w)` | soft oval under the feet | every standing figure in a shaded scene, so it does not float |
+| `castFig(g, 'pose3', x, y, h, { t }, { sk, sy, a })` / `castShadow(g, draw, x, y, ...)` | the sprite's own silhouette lying on the floor, skewed away from the light | low sun, torches, portals behind the character |
+| `shadeProp(g, path2d, { cx, cy, r, light })` | highlight on the lit side, shade on the other, soft AO along the edge, clipped to a Path2D | drawn props: rocks, pillars, crates |
+| `aoBand(g, x0, y, x1, h)` | soft dark band | where floor meets wall, under furniture |
+| `lightPool(g, x, y, w, col)` | a pool of light on the floor | under a lamp, a window, a magic circle |
+
+Rules:
+- **Only where needed.** Use it where the light tells something: a hero lit red by the Abyss, a figure against a sunset, a dark room with one lamp. Leave calm daylight scenes, fact cards and busts on a blurred background flat.
+- **One light per scene.** Match the preset's `light` to where the glow, sun or fire actually is in the background, and put the cast shadow on the opposite side.
+- **Do not repaint the user's art.** Keep `dark` at or below 0.5 and `tintA` at or below 0.15, so the character still reads as the image the user sent.
+- **Order.** Cast shadow, then contact shadow, then `shadeFig`, then the foreground. Polish (grade, glare) goes on top in the `after` hook.
+- **Cost.** `shadeFig` uses two full-frame buffers per call. Shade one or two figures per scene, not crowds.
+
 ## Build it
 1. Write the script and time it on a real voice or a word list. One sentence per scene.
 2. Write a storyboard with shot, action and camera for each scene, like the table above. Show it to the user.
@@ -111,6 +133,8 @@ Rules:
 - A macro band that is too narrow blurs the prop it is meant to show: make `band` at least as tall as the sharp part of the detail.
 - Polish on every scene flattens the film: if everything glows, nothing does. Check stills with and without it.
 - An animated radius that starts from 0 (portals, rings) can go negative with a wobble term, and `ellipse()` then throws IndexSizeError mid-render. Clamp it with `Math.max(0.5, …)`.
+
+- A rim light on the wrong side gives it away at once: `light` points toward the light source, not along the light rays.
 
 ## Status
 showcase: The rocket story is rendered in this repo, with sound. Nobody has reported a published video in this look yet.
