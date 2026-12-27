@@ -87,10 +87,13 @@ blk=240; eb=e[:len(e)//blk*blk].reshape(-1,blk).max(1); envb=np.zeros_like(eb); 
 for i,x in enumerate(eb): s=s+(x-s)*(0.5 if x>s else 0.03); envb[i]=s
 env=np.repeat(envb,blk); env=np.pad(env,(0,N-len(env)),'edge')
 duck=1-(1-10**(-spec.DUCK/20))*np.clip(env/0.02,0,1)
-mix=v+buf_m*(duck*gm)[:,None]*spec.MUSICG+buf_a*(1-(1-10**(-3/20))*np.clip(env/0.02,0,1))[:,None]+buf_s
+ad=(1-(1-10**(-getattr(spec,'AMBDUCK',3)/20))*np.clip(env/0.02,0,1))
+mix=v+buf_m*(duck*gm)[:,None]*spec.MUSICG+buf_a*ad[:,None]+buf_s
 for nm,b in [('bgm',buf_m*(duck*gm)[:,None]*spec.MUSICG),('amb',buf_a),('sfx',buf_s)]:
   b[:int(D*SR)].astype(np.float32).tofile(OUT+'.'+nm+'.f32')
 mix=mix[:int(D*SR)].astype(np.float32)
-subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000','-ar','48000',OUT],input=mix.tobytes())
+r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','ebur128','-f','null','-'],input=mix.tobytes(),capture_output=True).stderr.decode()
+I=float([l for l in r.split('\n') if l.strip().startswith('I:')][-1].split()[1]); gdb=-14-I
+subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af',f'volume={gdb:.2f}dB,alimiter=limit=0.84:attack=5:release=80:level=false,aresample=48000','-ar','48000',OUT],input=mix.tobytes())
 json.dump(list(credits.values()),open(OUT+'.credits.json','w'),indent=1)
 print('ok',D,len(spec.ACC),'acc',len(credits),'files')

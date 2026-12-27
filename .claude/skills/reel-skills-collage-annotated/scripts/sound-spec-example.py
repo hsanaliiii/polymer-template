@@ -48,3 +48,6 @@ ACC=[(0,'lautan','wave',0,-9),(0,'jurus',p,0.5,-12),
 (33,'kebutuhan',p,-0.5,-11),(33,'kekuasaan',p,0,-11),(33,'aturan',p,0.5,-11),(33,'kaki',p,0,-12),
 (35,'menurutmu',p,0,-11),(36,'tulis',p,0.3,-12)]
 for i in range(1,6): ACC+= [(-1,('bab%d'%i,0.05),'boom',0,-9),(-1,('bab%d'%i,0.1),'page',0,-11),(-1,('bab%d'%i,0.55),'tape',0,-11)]
+
+# revisi: BGM stabil, tanpa ducking/dip, lebih pelan
+DUCK=0; AMBDUCK=0; DIPS=[]; MUSICG=0.22
