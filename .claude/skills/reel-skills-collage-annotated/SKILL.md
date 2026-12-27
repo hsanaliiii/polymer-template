@@ -183,6 +183,8 @@ Rules:
 | `lightLeak(g, t, { a, side, col })` | warm light leaking in from the frame edge (screen blend) | warm, nostalgic, family moments |
 | `focusRack(t, t0, dur, px)` | returns [front blur, back blur] while focus moves | pass to `bgBlur` / `dof` |
 
+Default for every new project: use the camera layer (depth stack or push-in on openers, a 3D chapter card, a light leak on warm moments, shake only on impacts), and vary the scene changes quietly: silent fade, focus-blur resolve or a slow camera push across the cut. No whoosh on transitions.
+
 Rules:
 - One camera move per scene at most, and never on a fact card. Keep `card3D` angles small for text (under about 0.5 rad) so it stays readable; flip a card by drawing the back face when `ry` passes π/2 (see `flipName` in videos/edith-lore/story.js).
 - Wrap the whole scene in the camera function, not the caption: captions stay still.
