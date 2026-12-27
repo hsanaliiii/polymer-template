@@ -125,14 +125,14 @@ Rules:
 ## Optics layer: bloom, flare, specular, motion, glass, colour, grain, lens faults, refraction (use only where it helps)
 `kit/optics.js` holds camera and post effects that polish, lens and shade do not cover. Paste it after them. It needs `W`, `H`, `RS.mk`, `RS.rng`. All of it is deterministic: grain changes per frame from the frame index, not from `Math.random`.
 
-Hook the post effects in through `fx(g, k, mood)` right after `polish` in the same `after` hook, with extra keys in the same `MOOD` object:
+Hook the post effects in through `optFx(g, k, mood)` right after `polish` in the same `after` hook, with extra keys in the same `MOOD` object:
 
 ```js
-after: (g, k) => { if (COVER) return; const m = MOOD[k.beat.id]; polish(g, k, m); fx(g, k, m); },
+after: (g, k) => { if (COVER) return; const m = MOOD[k.beat.id]; polish(g, k, m); optFx(g, k, m); },
 const MOOD = { s4: { grade: 'night', bloom: 0.4, flare: [980, 120] }, s9: { grade: 'warm', grain: 0.07, post: { contrast: 1.1, saturate: 0.9 } } };
 ```
 
-| `fx` key | Effect | Typical value |
+| `optFx` key | Effect | Typical value |
 |---|---|---|
 | `bloom` | glow/bloom over the whole frame: bright areas bleed softly | `0.3` to `0.5`, or `{ a, px, thr }` |
 | `flare` | `[x, y, a, 'r,g,b']` lens flare from a light source: ghosts toward the centre, ring, anamorphic streak | on the sun, a portal, a stage light |
@@ -160,7 +160,7 @@ Functions to call inside a scene:
 | `vignette(g, a, { light })` | dark or light vignette |
 | `refractWave(g, x, y, w, h, { amp, t })` | refraction as waves: water, heat haze, rippled glass |
 | `refractLens(g, x, y, r, { z, flip })` | refraction through a crystal ball or droplet: magnified, rim shine |
-| `post`, `tintWash`, `toneWash`, `grain`, `chroma`, `clarity`, `bloom` | the same post effects as the `fx` keys, called directly |
+| `post`, `tintWash`, `toneWash`, `grain`, `chroma`, `clarity`, `bloom` | the same post effects as the `optFx` keys, called directly |
 
 Rules:
 - **Only where needed, one or two per scene.** A frame with bloom, grain, aberration and flare at once looks broken. Pick the effect that tells the moment.
@@ -177,9 +177,9 @@ Use this table to turn a request in plain words into code.
 | Shadow | dark shape cast onto another surface | `castFig`, `castShadow`, `contactShadow` |
 | Shade | dark side of the object itself, away from the light | `shadeFig` / `shadeDraw` (`dark`, `light`) |
 | Glare | light so strong it washes out detail | polish `glare`, `glowDot` |
-| Lens flare | ghosts and streaks from light entering the lens | `fx` `flare`, `lensFlare` |
-| Glow / Bloom | soft light bleeding out of bright areas | `fx` `bloom`, `glowDot`, `glowAt` |
-| Specular | small sharp reflection point on shiny or wet surfaces | `fx` `spec`, `specular` |
+| Lens flare | ghosts and streaks from light entering the lens | `optFx` `flare`, `lensFlare` |
+| Glow / Bloom | soft light bleeding out of bright areas | `optFx` `bloom`, `glowDot`, `glowAt` |
+| Specular | small sharp reflection point on shiny or wet surfaces | `optFx` `spec`, `specular` |
 | Ambient occlusion | soft dark where surfaces meet | `aoBand`, `shadeProp` (`ao`) |
 | Depth of field | how much of the image is sharp | lens `dof`, `bgBlur`, `afocus` |
 | Bokeh | soft discs of out-of-focus light | lens `bokeh` |
@@ -187,15 +187,15 @@ Use this table to turn a request in plain words into code.
 | Gaussian blur | even soft blur, glassmorphism | `blurAll`, `glassCard`, `bgBlur` |
 | Tilt-shift | selective focus that makes a scene look like a miniature | lens `macroShot`, `dof({ band })` |
 | Parallax | near layers move faster than far ones | `layerP`, `plx` |
-| Contrast | difference between lightest and darkest | `fx` `post.contrast` |
-| Saturation | purity of colour | `fx` `post.saturate` |
-| Tint | colour mixed with white (pastel) | `fx` `tint`, `tintWash` |
-| Tone | colour mixed with grey (muted) | `fx` `tone`, `toneWash` |
+| Contrast | difference between lightest and darkest | `optFx` `post.contrast` |
+| Saturation | purity of colour | `optFx` `post.saturate` |
+| Tint | colour mixed with white (pastel) | `optFx` `tint`, `tintWash` |
+| Tone | colour mixed with grey (muted) | `optFx` `tone`, `toneWash` |
 | Haze / Fog | far objects fade and lose contrast | `hazeLayer`, `hazeBand`, polish `fog` |
-| Vignette | darker (or lighter) edges pull the eye to the centre | polish `vig`, `vignette`, `fx` `vigL` |
-| Grain / Noise | fine film specks | `fx` `grain`, `grain` |
-| Chromatic aberration | red/blue fringes at edges | `fx` `ca`, `chroma` |
-| Sharpness / Clarity | crispness of edges and texture | `fx` `clarity`, `clarity` |
+| Vignette | darker (or lighter) edges pull the eye to the centre | polish `vig`, `vignette`, `optFx` `vigL` |
+| Grain / Noise | fine film specks | `optFx` `grain`, `grain` |
+| Chromatic aberration | red/blue fringes at edges | `optFx` `ca`, `chroma` |
+| Sharpness / Clarity | crispness of edges and texture | `optFx` `clarity`, `clarity` |
 | Refraction | light bending through water, glass or crystal | `refractWave`, `refractLens` |
 
 ## Build it
