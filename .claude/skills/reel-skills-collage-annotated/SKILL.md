@@ -16,6 +16,7 @@ Vintage paper cut-outs, each moving part boxed like an object detector with its 
 - `pack.json`: the same facts as this file, as data.
 - `kit/polish.js`: optional polish layer (gradient grade, ambience, glare). See "Polish layer" below.
 - `kit/lens.js`: optional lens layer (background blur, auto focus, macro, bokeh). See "Lens layer" below.
+- `kit/optics.js`: optional optics layer (bloom, lens flare, specular, motion blur, glass, parallax, contrast/saturation, tint/tone, depth haze, grain, chromatic aberration, clarity, refraction). See "Optics layer" and the glossary below.
 - `kit/shade.js`: optional shading layer (directional light, shadow side, rim light, cast shadow, AO). See "Shading layer" below.
 
 ## Art direction
@@ -107,6 +108,7 @@ Rules:
 | `shadeFig(g, 'pose3', x, y, h, { t: k.t }, 'abyss')` | draws the sprite, then darkens the side away from the light, tints it with the room colour and adds a thin rim light on the lit edge; the last argument is a preset name or an options object | a character standing in a strongly lit place: a fire, a portal, a sunset, a dark room |
 | `shadeDraw(g, (c) => prop(c, ...), { cx, cy, r, preset })` | the same shading for anything drawn by a function | large props: a throne, a gate, a weapon close-up |
 | `SHADE` presets | `day`, `warm`, `night`, `fire`, `abyss`, `holy`; `light` is the direction toward the light source, for example `[-1, -1]` is top left | keep one preset per place so the light stays consistent |
+| `hi`, `hiCol` options of `shadeDraw` / `shadeFig` | soft **highlight** on the side facing the light (the opposite of shade), 0 to 0.6 | a sunlit or fire-lit hero, a polished prop |
 | `contactShadow(g, x, y, w)` | soft oval under the feet | every standing figure in a shaded scene, so it does not float |
 | `castFig(g, 'pose3', x, y, h, { t }, { sk, sy, a })` / `castShadow(g, draw, x, y, ...)` | the sprite's own silhouette lying on the floor, skewed away from the light | low sun, torches, portals behind the character |
 | `shadeProp(g, path2d, { cx, cy, r, light })` | highlight on the lit side, shade on the other, soft AO along the edge, clipped to a Path2D | drawn props: rocks, pillars, crates |
@@ -119,6 +121,82 @@ Rules:
 - **Do not repaint the user's art.** Keep `dark` at or below 0.5 and `tintA` at or below 0.15, so the character still reads as the image the user sent.
 - **Order.** Cast shadow, then contact shadow, then `shadeFig`, then the foreground. Polish (grade, glare) goes on top in the `after` hook.
 - **Cost.** `shadeFig` uses two full-frame buffers per call. Shade one or two figures per scene, not crowds.
+
+## Optics layer: bloom, flare, specular, motion, glass, colour, grain, lens faults, refraction (use only where it helps)
+`kit/optics.js` holds camera and post effects that polish, lens and shade do not cover. Paste it after them. It needs `W`, `H`, `RS.mk`, `RS.rng`. All of it is deterministic: grain changes per frame from the frame index, not from `Math.random`.
+
+Hook the post effects in through `fx(g, k, mood)` right after `polish` in the same `after` hook, with extra keys in the same `MOOD` object:
+
+```js
+after: (g, k) => { if (COVER) return; const m = MOOD[k.beat.id]; polish(g, k, m); fx(g, k, m); },
+const MOOD = { s4: { grade: 'night', bloom: 0.4, flare: [980, 120] }, s9: { grade: 'warm', grain: 0.07, post: { contrast: 1.1, saturate: 0.9 } } };
+```
+
+| `fx` key | Effect | Typical value |
+|---|---|---|
+| `bloom` | glow/bloom over the whole frame: bright areas bleed softly | `0.3` to `0.5`, or `{ a, px, thr }` |
+| `flare` | `[x, y, a, 'r,g,b']` lens flare from a light source: ghosts toward the centre, ring, anamorphic streak | on the sun, a portal, a stage light |
+| `spec` | `[[x, y, r]]` specular glints that twinkle | eyes, metal, wet surfaces, gems |
+| `post` | `{ contrast, saturate, bright, hue, sepia }` colour post | `contrast: 1.1`, `saturate: 0.8` |
+| `tint` | `['r,g,b', a]`: colour mixed with white (pastel, soft) | dreams, memories, cute scenes |
+| `tone` | `a`: colour mixed with grey (muted, quiet) | sad or serious moments |
+| `clarity` | high-pass sharpening, 0 to 1 | a reveal, a detail shot |
+| `ca` | chromatic aberration in px (red/blue fringes, stronger at the frame edge) | shocks, glitches, `2` to `4` |
+| `vigL` | light vignette (white edges) | dreamy or heavenly scenes |
+| `grain` | film grain | `0.05` to `0.1`, vintage or night |
+
+Functions to call inside a scene:
+
+| Function | Effect |
+|---|---|
+| `glowDot(g, x, y, r, col, a)` | glow at one point (neon, eyes, magic) |
+| `lensFlare(g, x, y, { a, col, t })` | lens flare, called directly |
+| `specular(g, x, y, r, { t, seed })` | one specular glint |
+| `motionBlur(g, (c) => fig(c, ...), { dx, dy, n })` + `speedLines(g, x, y, w, h, { t })` | motion blur smear behind a fast figure, plus speed lines |
+| `glassCard(g, x, y, w, h, { px, tint })` | Gaussian blur glass panel (glassmorphism) that blurs what is behind it |
+| `blurAll(g, px, a)` | Gaussian blur over the whole frame |
+| `layerP(g, k, d, (c) => layer(c))` / `plx(k, d)` | parallax: depth `d` 0 = far (barely moves), 1 = near (moves most) |
+| `hazeLayer(g, (c) => far(c), { d, col })` / `hazeBand(g, y)` | haze/fog by depth: far layers fade toward the fog colour; mist on the horizon |
+| `vignette(g, a, { light })` | dark or light vignette |
+| `refractWave(g, x, y, w, h, { amp, t })` | refraction as waves: water, heat haze, rippled glass |
+| `refractLens(g, x, y, r, { z, flip })` | refraction through a crystal ball or droplet: magnified, rim shine |
+| `post`, `tintWash`, `toneWash`, `grain`, `chroma`, `clarity`, `bloom` | the same post effects as the `fx` keys, called directly |
+
+Rules:
+- **Only where needed, one or two per scene.** A frame with bloom, grain, aberration and flare at once looks broken. Pick the effect that tells the moment.
+- **Never on text the viewer must read.** Post effects run in the scene buffer, so the caption is safe. Fact cards drawn in the scene are not, so leave those scenes without them.
+- **Keep the user's characters readable.** `ca` above 4, `tone` above 0.35 and `post.saturate` below 0.6 start to hide the sprite.
+- **Cost.** `bloom`, `chroma`, `clarity`, `glassCard`, `refract*`, `post` and `hazeLayer` each copy the whole frame (chroma does it four times). Render at `scale=1.5` as usual and expect slower renders when they are used a lot.
+
+## Visual vocabulary: which tool makes which effect
+Use this table to turn a request in plain words into code.
+
+| Term | Meaning | Tool |
+|---|---|---|
+| Highlight | brightest part, hit straight by the light | `shadeFig(..., { hi })`, `shadeProp` (`hi`) |
+| Shadow | dark shape cast onto another surface | `castFig`, `castShadow`, `contactShadow` |
+| Shade | dark side of the object itself, away from the light | `shadeFig` / `shadeDraw` (`dark`, `light`) |
+| Glare | light so strong it washes out detail | polish `glare`, `glowDot` |
+| Lens flare | ghosts and streaks from light entering the lens | `fx` `flare`, `lensFlare` |
+| Glow / Bloom | soft light bleeding out of bright areas | `fx` `bloom`, `glowDot`, `glowAt` |
+| Specular | small sharp reflection point on shiny or wet surfaces | `fx` `spec`, `specular` |
+| Ambient occlusion | soft dark where surfaces meet | `aoBand`, `shadeProp` (`ao`) |
+| Depth of field | how much of the image is sharp | lens `dof`, `bgBlur`, `afocus` |
+| Bokeh | soft discs of out-of-focus light | lens `bokeh` |
+| Motion blur | smear from fast movement | `motionBlur`, `speedLines` |
+| Gaussian blur | even soft blur, glassmorphism | `blurAll`, `glassCard`, `bgBlur` |
+| Tilt-shift | selective focus that makes a scene look like a miniature | lens `macroShot`, `dof({ band })` |
+| Parallax | near layers move faster than far ones | `layerP`, `plx` |
+| Contrast | difference between lightest and darkest | `fx` `post.contrast` |
+| Saturation | purity of colour | `fx` `post.saturate` |
+| Tint | colour mixed with white (pastel) | `fx` `tint`, `tintWash` |
+| Tone | colour mixed with grey (muted) | `fx` `tone`, `toneWash` |
+| Haze / Fog | far objects fade and lose contrast | `hazeLayer`, `hazeBand`, polish `fog` |
+| Vignette | darker (or lighter) edges pull the eye to the centre | polish `vig`, `vignette`, `fx` `vigL` |
+| Grain / Noise | fine film specks | `fx` `grain`, `grain` |
+| Chromatic aberration | red/blue fringes at edges | `fx` `ca`, `chroma` |
+| Sharpness / Clarity | crispness of edges and texture | `fx` `clarity`, `clarity` |
+| Refraction | light bending through water, glass or crystal | `refractWave`, `refractLens` |
 
 ## Build it
 1. Write the script and time it on a real voice or a word list. One sentence per scene.

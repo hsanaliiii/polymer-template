@@ -13,15 +13,17 @@
   };
   /** shading untuk apa pun yang digambar draw(ctx) (sprite, properti). cx, cy, r = pusat & jari-jari objek (koordinat adegan) */
   const shadeDraw = (g, draw, o = {}) => { const p = typeof o.preset === 'string' ? { ...SHADE[o.preset], ...o } : { ...SHADE.day, ...o };
-    const { cx = W / 2, cy = H / 2, r = 300, light = [-0.7, -0.8], dark = 0.3, col = '40,30,70', rim = '255,240,210', rimA = 0.6, rimPx = 4, tint = null, tintA = 0.1, a = 1 } = p;
+    const { cx = W / 2, cy = H / 2, r = 300, light = [-0.7, -0.8], dark = 0.3, col = '40,30,70', rim = '255,240,210', rimA = 0.6, rimPx = 4, tint = null, tintA = 0.1, hi = 0, hiCol = null, a = 1 } = p;
     const c = g.canvas, s = shS(g), x = shC('f', c); x.setTransform(g.getTransform()); draw(x);
     const L = Math.hypot(light[0], light[1]) || 1, ux = light[0] / L, uy = light[1] / L;
     x.globalCompositeOperation = 'source-atop';
     if (tint && tintA > 0) { x.fillStyle = `rgba(${tint},${tintA})`; x.fillRect(cx - r * 2, cy - r * 2, r * 4, r * 4); }
     if (dark > 0) { const gr = x.createLinearGradient(cx + ux * r, cy + uy * r, cx - ux * r, cy - uy * r); gr.addColorStop(0, `rgba(${col},0)`); gr.addColorStop(0.42, `rgba(${col},0)`); gr.addColorStop(1, `rgba(${col},${dark})`); x.fillStyle = gr; x.fillRect(cx - r * 2, cy - r * 2, r * 4, r * 4); }
+    if (hi > 0) { const hx = cx + ux * r * 0.45, hy = cy + uy * r * 0.45, gr = x.createRadialGradient(hx, hy, 0, hx, hy, r * 0.75); gr.addColorStop(0, `rgba(${hiCol || rim},${hi})`); gr.addColorStop(1, `rgba(${hiCol || rim},0)`); x.fillStyle = gr; x.fillRect(cx - r * 2, cy - r * 2, r * 4, r * 4); }
     if (rimA > 0) { const y = shC('r', c), d = rimPx * s; y.drawImage(x.canvas, 0, 0); y.globalCompositeOperation = 'source-in'; y.fillStyle = `rgb(${rim})`; y.fillRect(0, 0, c.width, c.height); y.globalCompositeOperation = 'destination-out'; y.drawImage(x.canvas, -ux * d, -uy * d);
       x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = rimA; x.filter = `blur(${0.8 * s}px)`; x.drawImage(y.canvas, 0, 0); x.filter = 'none'; x.globalAlpha = 1; }
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha *= a; g.drawImage(x.canvas, 0, 0); g.restore(); };
+  /** HIGHLIGHT: opsi `hi` (0..0.6) di shadeDraw/shadeFig memberi sorot lembut di sisi yang menghadap cahaya, kebalikan dari shade */
   /** sprite karakter dengan shading. fo = opsi fig ({ t, flip, a }), so = opsi shading / preset */
   const shadeFig = (g, n, x, y, h, fo = {}, so = {}) => shadeDraw(g, (c) => fig(c, n, x, y, h, fo), { cx: x, cy: y - h / 2, r: h * 0.55, rimPx: Math.max(3, h / 110), ...(typeof so === 'string' ? { preset: so } : so) });
   /** bayangan kontak lembut di bawah kaki (oval buram) */
