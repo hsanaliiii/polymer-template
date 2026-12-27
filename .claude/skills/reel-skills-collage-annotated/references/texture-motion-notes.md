@@ -18,3 +18,11 @@ Asal: contoh "flat vs bertekstur" dari sesi HyperFrames milik user yang sama (De
 | Cutout otomatis BiRefNet_lite (Hugging Face, MIT; torch CPU, ~45 dtk/gambar) | cadangan saja; lembar pose user di latar putih sudah terpotong dengan `cutposes_hair.py` |
 
 Aturan tetap berlaku: gambar user ditempel apa adanya, transisi senyap, efek 1–2 per adegan, kartu fakta tetap datar.
+
+## Tambahan (susulan dari sesi yang sama)
+| Teknik | Pemakaian di kit ini |
+|---|---|
+| Rough Notation (MIT): underline, box, circle, highlight, strike, crossed-off, bracket bergaya tangan | tulis ulang sebagai helper kanvas (garis bergoyang berbenih tetap + dash beranimasi) untuk melingkari nama, menyorot tahun, mencoret; animasi bawaannya berbasis waktu nyata, jadi jangan dipakai langsung |
+| GSAP DrawSVG / MorphSVG / SplitText / Physics2D / Inertia (gratis) | padanannya: garis tergambar (`setLineDash`), morph bentuk (interpolasi titik poligon), judul per huruf, potongan kolase jatuh/terlempar dengan fisika tertutup (posisi = v·t + ½·g·t², deterministik) |
+| Depth Anything V2 Small (Apache-2.0, CPU) via transformers `pipeline("depth-estimation")` | opsional untuk latar ilustrasi saja: peta kedalaman → paralaks "foto hidup", kabut menurut kedalaman. Jangan dipakai untuk membengkokkan gambar karakter user. Butuh torch CPU + host Hugging Face; cek dulu |
+| Iconify (@iconify-json/game-icons, mdi, ph) | ikon penanda kolase (pedang, perisai, peta, mahkota). Cek lisensi per set; CC BY wajib kredit di deskripsi |
