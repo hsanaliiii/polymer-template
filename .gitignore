@@ -1,0 +1,4 @@
+
+# Ardi raw voice: regenerated from ardi.mp3 + parts by build-voice.mjs; not committed from Dec 2026 on (already-committed ones stay)
+videos/*/ardi.wav
+videos/*/mix.wav
