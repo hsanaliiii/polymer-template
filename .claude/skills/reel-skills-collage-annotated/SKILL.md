@@ -18,6 +18,7 @@ Vintage paper cut-outs, each moving part boxed like an object detector with its 
 - `kit/lens.js`: optional lens layer (background blur, auto focus, macro, bokeh). See "Lens layer" below.
 - `kit/optics.js`: optional optics layer (bloom, lens flare, specular, motion blur, glass, parallax, contrast/saturation, tint/tone, depth haze, grain, chromatic aberration, clarity, refraction). See "Optics layer" and the glossary below.
 - `kit/shade.js`: optional shading layer (directional light, shadow side, rim light, cast shadow, AO). See "Shading layer" below.
+- `kit/camera.js`: optional camera layer (push-in, depth stack, dolly zoom, camera shake, 3D card, orbit, light leak, focus rack). See "Camera layer" below.
 
 ## Art direction
 | Colour | Use |
@@ -168,6 +169,27 @@ Rules:
 - **Keep the user's characters readable.** `ca` above 4, `tone` above 0.35 and `post.saturate` below 0.6 start to hide the sprite.
 - **Cost.** `bloom`, `chroma`, `clarity`, `glassCard`, `refract*`, `post` and `hazeLayer` each copy the whole frame (chroma does it four times). Render at `scale=1.5` as usual and expect slower renders when they are used a lot.
 
+## Camera layer: 2.5D/3D camera moves, 3D cards, light leak (use only where it helps)
+`kit/camera.js` gives the flat collage a sense of depth and a moving camera. The ideas come from HyperFrames registry blocks (camera-rig-depth-stack, camera-dolly-zoom, camera-shake, organic-light-leak-overlay, orbit-card), rewritten for canvas 2D. Every function depends only on `t`, so seeking and rendering always give the same frame.
+
+| Function | What it does | Good for |
+|---|---|---|
+| `camPush(g, k, fn, { to, cx, cy, t0, dur })` | slow eased zoom towards a point over the beat | introducing a character, a reveal |
+| `depthStack(g, k, [[d, fn], ...], { push, pan, tilt })` | camera moves forward and sideways; near layers (d 0) move more than far ones (d 1) | openers, entering a place |
+| `dollyZoom(g, k, bgFn, fgFn, { amt, t0, dur, blur })` | background grows while the subject stays the same size (vertigo) | "realising", memory returning, shock |
+| `camShake(g, t, fn, { amp, rot, t0, dur })` / `shakeOff` | shake made from summed cosines, decays after `t0` | earthquakes, impacts, collapses |
+| `card3D(g, x, y, w, h, draw, { ry, rx, z, gloss, shadow })` | anything drawn in `draw(c)` (centred on 0,0) turned in real perspective, with a gloss sweep and a soft floor shadow | chapter cards, name tags, photos |
+| `orbitY(t, amp, speed)` | gently swinging angle for `card3D` | floating cards |
+| `lightLeak(g, t, { a, side, col })` | warm light leaking in from the frame edge (screen blend) | warm, nostalgic, family moments |
+| `focusRack(t, t0, dur, px)` | returns [front blur, back blur] while focus moves | pass to `bgBlur` / `dof` |
+
+Rules:
+- One camera move per scene at most, and never on a fact card. Keep `card3D` angles small for text (under about 0.5 rad) so it stays readable; flip a card by drawing the back face when `ry` passes π/2 (see `flipName` in videos/edith-lore/story.js).
+- Wrap the whole scene in the camera function, not the caption: captions stay still.
+- `camShake` only for 1 to 2.5 seconds after a named word (`t0: wAbs(i, 'gempa')`), then it settles.
+- `dollyZoom` pulls the background beyond the frame, so draw backgrounds that overfill (the usual -400 to 2400 fills).
+- Light leak works best through the after hook: `if (m?.leak) lightLeak(g, k.t, { a: 0.4 })`.
+
 ## Visual vocabulary: which tool makes which effect
 Use this table to turn a request in plain words into code.
 
@@ -180,6 +202,12 @@ Use this table to turn a request in plain words into code.
 | Lens flare | ghosts and streaks from light entering the lens | `optFx` `flare`, `lensFlare` |
 | Glow / Bloom | soft light bleeding out of bright areas | `optFx` `bloom`, `glowDot`, `glowAt` |
 | Specular | small sharp reflection point on shiny or wet surfaces | `optFx` `spec`, `specular` |
+| Push-in / dolly | camera moves closer to the subject | `camPush`, `depthStack` (`push`) |
+| Dolly zoom (vertigo) | background stretches while the subject stays still | `dollyZoom` |
+| Camera shake | handheld or impact wobble | `camShake`, `shakeOff` |
+| 3D card / orbit | flat card turned in perspective space | `card3D`, `orbitY` |
+| Light leak | warm light spilling in from the edge of the frame | `lightLeak` |
+| Focus rack | focus moves from front to back | `focusRack` + `bgBlur` / `dof` |
 | Ambient occlusion | soft dark where surfaces meet | `aoBand`, `shadeProp` (`ao`) |
 | Depth of field | how much of the image is sharp | lens `dof`, `bgBlur`, `afocus` |
 | Bokeh | soft discs of out-of-focus light | lens `bokeh` |

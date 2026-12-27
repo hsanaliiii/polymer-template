@@ -107,6 +107,7 @@
     "polish": "kit/polish.js: optional gradient grade, ambience (dust/embers/fog/rays) and glare per scene via after-hook; only where it helps",
     "lens": "kit/lens.js: optional background blur, auto focus (hunting focus pull), depth of field, macro shot with tilt-shift and foreground bokeh; only where it helps",
     "shade": "kit/shade.js: optional shading for sprites and props: directional shadow side, room tint, rim light, contact and cast shadows, prop volume, AO band, light pool, highlight, with presets day/warm/night/fire/abyss/holy; only where it helps",
-    "optics": "kit/optics.js: optional bloom/glow, lens flare, specular, motion blur, glass (gaussian blur), parallax, contrast/saturation, tint/tone, depth haze, vignette, grain, chromatic aberration, clarity, refraction; optFx(g, k, mood) hook; only where it helps"
+    "optics": "kit/optics.js: optional bloom/glow, lens flare, specular, motion blur, glass (gaussian blur), parallax, contrast/saturation, tint/tone, depth haze, vignette, grain, chromatic aberration, clarity, refraction; optFx(g, k, mood) hook; only where it helps",
+    "camera": "kit/camera.js: optional 2.5D/3D camera (push-in, depth stack, dolly zoom, camera shake), 3D cards with perspective, gloss and orbit, organic light leak, focus rack; learned from HyperFrames registry blocks; one move per scene, never on fact cards"
   }
 }
