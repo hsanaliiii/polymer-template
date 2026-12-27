@@ -183,7 +183,7 @@ Rules:
 | `lightLeak(g, t, { a, side, col })` | warm light leaking in from the frame edge (screen blend) | warm, nostalgic, family moments |
 | `focusRack(t, t0, dur, px)` | returns [front blur, back blur] while focus moves | pass to `bgBlur` / `dof` |
 
-Default for every new project (user request, Dec 2026), on top of the camera layer below:
+Default for every new project (user request, Dec 2026), on top of the camera layer below. Recipes (paper texture, grain hold, letter drop, elastic sticker pin, breathing, stop-motion jitter, hand-drawn circles and highlighter, sticker edge, tape) are in `references/texture-motion-notes.md`:
 - Texture: per-frame film grain (`optFx` `grain`), paper or card texture, light halftone, torn edges on cut-outs.
 - Motion inside the picture (not the camera): idle "breathing" on character sprites (scale about 1%, slight sway), stop-motion jitter on collage pieces (1 to 2 px every few frames, from t, not random), wave or displacement only on water, fire, cloth or heat in the background. Never warp the user's character art.
 - Sound: real CC0 SFX (Freesound) for paper, tape, scissors, page flips and per-scene ambience; Creative Commons music (Openverse) instead of procedural BGM when a track's licence fits, with credit in the description if required; BGM ducking under the voice, light reverb/EQ on the voice, SFX panned to the object's position. No ElevenLabs unless the user asks (quota).
