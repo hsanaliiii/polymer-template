@@ -44,7 +44,7 @@ Gaya: kolase beranotasi (desa Moniyan, Akademi Ulturia, aula upacara; biru petir
 | 32 | 3:34 | 5.9 s | Penutup | Tulis jawabanmu di kolom komentar. | kotak komentar, APA JAWABANMU? | melambai | chibi light elf with short silver hair, pointed ears, ice-blue crown, white long coat, dark blue suit with lightning lines, lightning staff (user reference sheet), expression: melambai — Ulturia academy at dusk; flat design 2.0, soft shadows, paper texture, original silhouettes, no official art | idle bernapas + jitter, tag/kartu muncul mengikuti kata; medium/wide, creep 3% | — | tanpa BGM |
 
 ## Musik & suara
-Tanpa BGM (bawaan). Ambience Freesound CC0 pelan dan stabil: malam, jangkrik pelan di desa, suasana ruangan akademi. Hanya 2 SFX pelan: guntur saat petir lepas kendali dan dentum saat bola petir menghantam lantai (Short: 1). Master −14 LUFS. Transisi fade senyap 0,3 dtk tanpa whoosh; tanpa SFX pada kata "komentar".
+Hening: tanpa BGM dan tanpa ambience, hanya narasi Ardi. SFX sekali-sekali: guntur saat petir lepas kendali dan dentum saat bola petir jatuh (Short: 1, guntur). Master −14 LUFS. Transisi fade senyap 0,3 dtk.
 
 ## Lapisan efek
 - Kamera: depth stack, camera push, camera shake hanya saat petir lepas kendali, kartu bab 3D, light leak di momen menerima diri.
