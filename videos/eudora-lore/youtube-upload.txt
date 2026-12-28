@@ -36,7 +36,11 @@ Kartu akhir: arahkan ke Short Eudora + video Lore Estes
 Komentar pin: "Kalau kamu jadi Eudora, kamu bakal tetap sembunyi atau potong rambut juga? ⚡"
 
 ==================== KREDIT AUDIO (CC0, opsional) ====================
+- "Scissors / cutting / hair cutting" oleh Breviceps — https://freesound.org/people/Breviceps/sounds/445965/
+- "Long Crackle 04.wav" oleh ironcross32 — https://freesound.org/people/ironcross32/sounds/582631/
+- "Shine Chime" oleh Qvantor — https://freesound.org/people/Qvantor/sounds/879797/
 - "Thunder Clap2" oleh roboroo — https://freesound.org/people/roboroo/sounds/436794/
+- "Thunder Clap" oleh roboroo — https://freesound.org/people/roboroo/sounds/436790/
 - "LASTING DEEP METALLIC BOOM" oleh ROHHSADOTCOM — https://freesound.org/people/ROHHSADOTCOM/sounds/826217/
 
 Suara narasi: Microsoft Edge TTS (id-ID-ArdiNeural).
