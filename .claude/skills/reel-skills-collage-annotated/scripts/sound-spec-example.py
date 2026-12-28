@@ -51,3 +51,7 @@ for i in range(1,6): ACC+= [(-1,('bab%d'%i,0.05),'boom',0,-9),(-1,('bab%d'%i,0.1
 
 # revisi: BGM stabil, tanpa ducking/dip, lebih pelan
 DUCK=0; AMBDUCK=0; DIPS=[]; MUSICG=0.22
+# revisi 2: tanpa BGM, SFX hanya aksen penting
+MUSICG=0.0
+ACC=[(0,'lautan','wave',0,-12),(9,'pesan','ping',0.4,-11),(11,'hoaks',stp,0,-8),(13,'dikecualikan',stp,0.4,-11),
+(20,'melesat','bigsplash',0.5,-9),(21,'lautan','wave',0,-7),(23,'menggeram','growl',-0.3,-10),(28,'hoaks','ping',0,-13)]
