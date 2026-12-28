@@ -43,7 +43,7 @@ globalThis.STORY = {
   id: 'midoriya-wni', title: 'What If Midoriya Izuku Menjadi Driver Ojol?', size: [1280, 720], fps: 30, beat: 6,
   voice: 'ardi.mp3 (edge-tts id-ID-ArdiNeural, rate -8%, per kalimat; kalimat terakhir -16%)',
   chapters: ${JSON.stringify(chapters)},
-  facts: ['Fiksi What If (ide cerita dari pengguna). Tanpa merek aplikasi ojol. Pesan keselamatan: mengantuk saat berkendara berbahaya, menepi dan istirahat. My Hero Academia © Kohei Horikoshi / Shueisha.'],
+  facts: ['Terinspirasi unggahan viral (Threads, mengutip ulang; belum diverifikasi media): suami driver ojol bekerja hingga 20 jam/hari demi janji membelikan rumah, penghasilan sekitar Rp150 ribu/hari, lalu dirawat karena stroke; istri menulis "Janji selangit, kerjanya cuma ngojol." Istri pergi = fiksi. Tanda stroke: wajah mencong, lengan lemas, bicara pelo, segera ke rumah sakit. My Hero Academia © Kohei Horikoshi / Shueisha.'],
   beats: ${JSON.stringify(out).replace(/\},\{"id"/g, '},\n    {"id"')},
 };
 `);
