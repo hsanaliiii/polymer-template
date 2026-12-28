@@ -1,4 +1,4 @@
-Kredit audio (Freesound, CC0 / domain publik). Tanpa BGM, tanpa ambience.
+Kredit audio (Freesound, CC0 / domain publik). BGM pelan & stabil, tanpa ambience.
 - "Boom Explosion" oleh BennettFilmTeacher — https://freesound.org/people/BennettFilmTeacher/sounds/523783/
 - "Scissors / cutting / hair cutting" oleh Breviceps — https://freesound.org/people/Breviceps/sounds/445965/
 - "DSGNStngr_basic trailer boom impact" oleh harrisonlace — https://freesound.org/people/harrisonlace/sounds/816376/
@@ -9,5 +9,6 @@ Kredit audio (Freesound, CC0 / domain publik). Tanpa BGM, tanpa ambience.
 - "Thunder Clap2" oleh roboroo — https://freesound.org/people/roboroo/sounds/436794/
 - "Thunder Clap" oleh roboroo — https://freesound.org/people/roboroo/sounds/436790/
 - "LASTING DEEP METALLIC BOOM" oleh ROHHSADOTCOM — https://freesound.org/people/ROHHSADOTCOM/sounds/826217/
+- "Good Morning Heaven (no drums)" oleh SondreDrakensson — https://freesound.org/people/SondreDrakensson/sounds/529601/
 
 Suara narasi: Microsoft Edge TTS (id-ID-ArdiNeural).
