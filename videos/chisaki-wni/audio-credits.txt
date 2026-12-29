@@ -1,4 +1,4 @@
-Kredit audio (Freesound, CC0 / domain publik). BGM pelan & stabil, tanpa ambience.
+Kredit audio (Freesound, CC0 / domain publik). Tanpa BGM, tanpa ambience; hanya SFX.
 - "place.wav" oleh 89o — https://freesound.org/people/89o/sounds/434130/
 - "Rumble 1" oleh _--Q--_ — https://freesound.org/people/_--Q--_/sounds/719865/
 - "Message Notification 4" oleh AnthonyRox — https://freesound.org/people/AnthonyRox/sounds/740423/
@@ -8,7 +8,6 @@ Kredit audio (Freesound, CC0 / domain publik). BGM pelan & stabil, tanpa ambienc
 - "Hidden Wall Opening" oleh ertfelda — https://freesound.org/people/ertfelda/sounds/243699/
 - "Metal Pole Hit" oleh Ev-Dawg — https://freesound.org/people/Ev-Dawg/sounds/336000/
 - "quick woosh" oleh florianreichelt — https://freesound.org/people/florianreichelt/sounds/683101/
-- "Jazzy Ambient Piano (Mansion)" oleh Hakren — https://freesound.org/people/Hakren/sounds/414557/
 - "DSGNStngr_basic trailer boom impact" oleh harrisonlace — https://freesound.org/people/harrisonlace/sounds/816376/
 - "Coin dropped on table 5" oleh HoseNoseSounds — https://freesound.org/people/HoseNoseSounds/sounds/510735/
 - "Parched Drawing Crispy Paper Shoji Pencil Stroke Scribble Long Steady" oleh leonelmail — https://freesound.org/people/leonelmail/sounds/461703/
