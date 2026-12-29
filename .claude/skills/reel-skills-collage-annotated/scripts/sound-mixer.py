@@ -65,7 +65,7 @@ buf_m=np.zeros((N,2),np.float32)
 segs=spec.MUSIC(ST,D)
 for i,(t0,t1,kind,idx,db) in enumerate(segs):
   r=MAN[kind][idx%len(MAN[kind])]; credits[r['id']]=r
-  a=dec(r['file'],'loudnorm=I=-18:TP=-2'); dur=t1-t0+2.0; out=np.zeros((int(dur*SR),2),np.float32); p=0; xf=int(2*SR)
+  a=dec(r['file'],getattr(spec,'MUSICAF','loudnorm=I=-18:TP=-2')); dur=t1-t0+2.0; out=np.zeros((int(dur*SR),2),np.float32); p=0; xf=int(2*SR)
   off=int(spec.MOFF.get(kind,0)*SR); a=a[off:]
   while p<len(out):
     seg=a[:len(out)-p].copy()
