@@ -24,4 +24,4 @@ what if denji,denji chainsaw man,chainsaw man indonesia,what if anime,denji jadi
 
 ## Short
 Judul: 🪚 DENJI JADI WNI TAPI SALAH MASUK DESIL?! 📉 #Shorts
-Durasi ±37 detik, hook "roti selai saja harus dipikir dua kali", payoff "kecuali data yang salah".
+Durasi ±81 detik (Shorts boleh sampai 3 menit). Hook pertanyaan "hidup sesulit ini tapi dibilang cukup sejahtera?", lalu atap bocor, roti selai, hasil desil, BRRRRMMM, payoff "kecuali data yang salah", dan sanggahan di kelurahan. Ada kejadian baru tiap ±5 detik supaya penonton tidak menggeser.
